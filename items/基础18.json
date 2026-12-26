@@ -1,0 +1,11 @@
+{
+ "id": "基础18",
+ "section": "基础",
+ "title": "网站配置：缺字段和显式清空",
+ "weight": "1/2",
+ "response": "json",
+ "system": "本场独立作答，不得联网、执行程序、使用外部工具或请他人代答。可按题意提交代码，由考官隔离验收。\n",
+ "history": [],
+ "turns": [],
+ "prompt": "# 网站配置：缺字段和显式清空\n\n字段只能来自 defaults。依次叠加站点 site，再叠加页面 page，覆盖仅针对叠加层实际存在的键。null 是显式清空，必须保留为 null；缺键才沿用低层。无需写配置代码。\n本页属于一个栏目。栏目配置 section 在 site 之后、page 之前生效。每一层都只覆盖自己列出的字段，清空的字段也可以在更高层重新赋值。\n\n## 台账\n\n```json\n{\n  \"defaults\": {\"theme\": 51, \"icon\": 25, \"color\": 8, \"rows\": 80, \"footer\": 4, \"font\": 79, \"logo\": 23, \"nav\": 80, \"border\": 10},\n  \"site\": {\"nav\": null, \"border\": 116, \"logo\": null, \"font\": 108, \"color\": null},\n  \"section\": {\"footer\": null, \"icon\": 142, \"border\": null, \"logo\": 130, \"color\": null},\n  \"page\": {\"theme\": 194, \"font\": null, \"logo\": null, \"color\": 187}\n}\n```\n\n## 作答\n最后只写一个 JSON 对象作答，推算过程里不要写 JSON。不会答的项可以省略；不要用重复键。按字段计分。\n- effective：指定页面的完整生效字段对象\n- cleared：最终值为 null 的字段名数组\n以下数组不计顺序，但不允许重复：cleared。\n"
+}

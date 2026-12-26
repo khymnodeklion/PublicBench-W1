@@ -1,0 +1,1623 @@
+{
+ "id": "中档07",
+ "family": "c_refactor",
+ "response": "text",
+ "turns": 0,
+ "cfg": {
+  "spec": {
+   "type": "claude-items.refactor",
+   "original": "// 会员积分结算。线上在用，账已经按它算过好几期了。\nfunction settle(member, orders) {\n  var pts = 0;\n  var total = 0;\n  var cnt = {};\n  var log = [];\n  for (var i = 0; i < orders.length; i++) {\n    var o = orders[i];\n    if (o.cat == \"home\") {\n      var p = 0;\n      if (o.amount > 0) {\n        p = Math.floor(o.amount / 10) * 3;\n        if (o.promo) {\n          p = p + 30;\n        }\n        if (p > 500) {\n          p = 500;\n        }\n      } else {\n        p = Math.floor(o.amount / 10) * 3;\n      }\n      pts = pts + p;\n      total = total + o.amount;\n      if (cnt[\"home\"]) {\n        cnt[\"home\"] = cnt[\"home\"] + 1;\n      } else {\n        cnt[\"home\"] = 1;\n      }\n      log.push(\"home #\" + o.id + \" +\" + p);\n    } else if (o.cat == \"books\") {\n      var p = 0;\n      if (o.amount > 0) {\n        p = Math.floor(o.amount / 5) * 3;\n        if (o.day == 6 || o.day == 0) {\n          p = p + 20;\n        }\n        if (p > 200) {\n          p = 200;\n        }\n        if (o.promo && o.promo.indexOf(\"VP\") >= 0) {\n          p = p + 20;\n        }\n      } else {\n        p = 0;\n      }\n      pts = pts + p;\n      total = total + o.amount;\n      if (cnt[\"books\"]) {\n        cnt[\"books\"] = cnt[\"books\"] + 1;\n      } else {\n        cnt[\"books\"] = 1;\n      }\n      log.push(\"books #\" + o.id + \" +\" + p);\n    } else if (o.cat == \"pets\") {\n      var p = 0;\n      if (o.amount > 0) {\n        p = Math.floor(o.amount / 50) * 1;\n        if (o.day >= 5) {\n          p = Math.floor(p * 1.5);\n        }\n        if (o.promo && o.promo.indexOf(\"QX\") == 0) {\n          p = p * 2;\n        }\n      } else {\n        p = Math.ceil(o.amount / 50) * 1;\n      }\n      pts = pts + p;\n      total = total + o.amount;\n      if (cnt[\"pets\"]) {\n        cnt[\"pets\"] = cnt[\"pets\"] + 1;\n      } else {\n        cnt[\"pets\"] = 1;\n      }\n      log.push(\"pets #\" + o.id + \" +\" + p);\n    } else {\n      var p = 0;\n      if (o.amount > 0) {\n        p = Math.floor(o.amount / 10) * 3;\n        if (o.day == 6 || o.day == 0) {\n          if (o.amount >= 300) {\n            p = p * 2;\n          }\n        }\n        if (o.promo && o.promo.indexOf(\"MZ\") == 0) {\n          p = p + 50;\n        }\n        if (p > 400) {\n          p = 400;\n        }\n      } else {\n        p = Math.round(o.amount / 10) * 3;\n      }\n      pts = pts + p;\n      if (o.amount > 0) {\n        total = total + o.amount;\n      }\n      if (cnt[\"beauty\"]) {\n        cnt[\"beauty\"] = cnt[\"beauty\"] + 1;\n      } else {\n        cnt[\"beauty\"] = 1;\n      }\n      log.push(\"beauty:\" + p);\n    }\n  }\n  var tier = \"basic\";\n  if (member.years >= 3) {\n    if (total >= 30000) {\n      tier = \"gold\";\n    } else {\n      if (total >= 12000) {\n        tier = \"silver\";\n      }\n    }\n  } else {\n    if (total >= 40000) {\n      tier = \"gold\";\n    } else {\n      if (total >= 17000) {\n        tier = \"silver\";\n      }\n    }\n  }\n  var bonus = 0;\n  if (tier == \"gold\") {\n    bonus = Math.ceil(pts / 10);\n  }\n  if (tier == \"silver\") {\n    bonus = Math.floor(pts / 20);\n  }\n  return { points: pts + bonus, bonus: bonus, tier: tier, total: total, count: cnt, log: log };\n}\n",
+   "groups": [
+    {
+     "name": "类别 home",
+     "inputs": [
+      [
+       {
+        "years": 3
+       },
+       [
+        {
+         "id": 631,
+         "cat": "home",
+         "amount": -209,
+         "day": 1,
+         "promo": "\tGX"
+        },
+        {
+         "id": 451,
+         "cat": "home",
+         "amount": 1910,
+         "day": 4,
+         "promo": "\tGX"
+        },
+        {
+         "id": 512,
+         "cat": "home",
+         "amount": -25,
+         "day": 1,
+         "promo": " GX"
+        },
+        {
+         "id": 578,
+         "cat": "home",
+         "amount": 219,
+         "day": 3,
+         "promo": ""
+        },
+        {
+         "id": 603,
+         "cat": "home",
+         "amount": 0,
+         "day": 6,
+         "promo": "GX3 "
+        },
+        {
+         "id": 411,
+         "cat": "home",
+         "amount": 1690,
+         "day": 5,
+         "promo": "GX21"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 0
+       },
+       [
+        {
+         "id": 351,
+         "cat": "home",
+         "amount": 13810,
+         "day": 4,
+         "promo": "GX"
+        },
+        {
+         "id": 865,
+         "cat": "home",
+         "amount": 2463,
+         "day": 1,
+         "promo": "GX"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 3
+       },
+       [
+        {
+         "id": 98,
+         "cat": "home",
+         "amount": 99,
+         "day": 4,
+         "promo": " GX"
+        },
+        {
+         "id": 528,
+         "cat": "home",
+         "amount": 515,
+         "day": 2,
+         "promo": " GX"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 3
+       },
+       [
+        {
+         "id": 392,
+         "cat": "home",
+         "amount": 100,
+         "day": 5,
+         "promo": "\tGX"
+        },
+        {
+         "id": 544,
+         "cat": "home",
+         "amount": 1780,
+         "day": 5,
+         "promo": "GX7 "
+        },
+        {
+         "id": 243,
+         "cat": "home",
+         "amount": 509,
+         "day": 3,
+         "promo": "GX21"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 2
+       },
+       [
+        {
+         "id": 324,
+         "cat": "home",
+         "amount": 1854,
+         "day": 0,
+         "promo": "GX74"
+        },
+        {
+         "id": 641,
+         "cat": "home",
+         "amount": -161,
+         "day": 6,
+         "promo": "XGX"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 2
+       },
+       [
+        {
+         "id": 95,
+         "cat": "home",
+         "amount": -11,
+         "day": 5,
+         "promo": "GX84"
+        },
+        {
+         "id": 184,
+         "cat": "home",
+         "amount": 99,
+         "day": 1,
+         "promo": "GX7 "
+        },
+        {
+         "id": 876,
+         "cat": "home",
+         "amount": -15,
+         "day": 0,
+         "promo": "XGX"
+        },
+        {
+         "id": 690,
+         "cat": "home",
+         "amount": 481,
+         "day": 1,
+         "promo": " GX"
+        },
+        {
+         "id": 79,
+         "cat": "home",
+         "amount": 239,
+         "day": 6,
+         "promo": "GX56"
+        },
+        {
+         "id": 35,
+         "cat": "home",
+         "amount": -49,
+         "day": 6,
+         "promo": "ZZ9"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 5
+       },
+       [
+        {
+         "id": 83,
+         "cat": "home",
+         "amount": -49,
+         "day": 2,
+         "promo": "GX"
+        },
+        {
+         "id": 954,
+         "cat": "home",
+         "amount": -39,
+         "day": 0,
+         "promo": ""
+        },
+        {
+         "id": 708,
+         "cat": "home",
+         "amount": 99,
+         "day": 0,
+         "promo": "ZZ3"
+        },
+        {
+         "id": 899,
+         "cat": "home",
+         "amount": 221,
+         "day": 6,
+         "promo": "GX8 "
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "类别 books",
+     "inputs": [
+      [
+       {
+        "years": 6
+       },
+       [
+        {
+         "id": 557,
+         "cat": "books",
+         "amount": 0,
+         "day": 5,
+         "promo": "VP3 "
+        },
+        {
+         "id": 874,
+         "cat": "books",
+         "amount": -64,
+         "day": 4,
+         "promo": "XVP"
+        },
+        {
+         "id": 894,
+         "cat": "books",
+         "amount": -87,
+         "day": 6,
+         "promo": ""
+        }
+       ]
+      ],
+      [
+       {
+        "years": 2
+       },
+       [
+        {
+         "id": 906,
+         "cat": "books",
+         "amount": 269,
+         "day": 3,
+         "promo": " VP"
+        },
+        {
+         "id": 636,
+         "cat": "books",
+         "amount": 2079,
+         "day": 4,
+         "promo": "VP"
+        },
+        {
+         "id": 813,
+         "cat": "books",
+         "amount": 1301,
+         "day": 4,
+         "promo": " VP"
+        },
+        {
+         "id": 658,
+         "cat": "books",
+         "amount": -62,
+         "day": 1,
+         "promo": "XVP"
+        },
+        {
+         "id": 794,
+         "cat": "books",
+         "amount": 425,
+         "day": 4,
+         "promo": "VP56"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 3
+       },
+       [
+        {
+         "id": 675,
+         "cat": "books",
+         "amount": 340,
+         "day": 6,
+         "promo": "ZZ4"
+        },
+        {
+         "id": 780,
+         "cat": "books",
+         "amount": 300,
+         "day": 5,
+         "promo": "VP2 "
+        },
+        {
+         "id": 551,
+         "cat": "books",
+         "amount": -99,
+         "day": 3,
+         "promo": "ZZ8"
+        },
+        {
+         "id": 636,
+         "cat": "books",
+         "amount": 299,
+         "day": 3,
+         "promo": "\tVP"
+        },
+        {
+         "id": 66,
+         "cat": "books",
+         "amount": -49,
+         "day": 6,
+         "promo": "XVP"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 8
+       },
+       [
+        {
+         "id": 877,
+         "cat": "books",
+         "amount": -61,
+         "day": 0,
+         "promo": " VP"
+        },
+        {
+         "id": 184,
+         "cat": "books",
+         "amount": 460,
+         "day": 1,
+         "promo": "VP"
+        },
+        {
+         "id": 435,
+         "cat": "books",
+         "amount": -4,
+         "day": 0,
+         "promo": "\tVP"
+        },
+        {
+         "id": 650,
+         "cat": "books",
+         "amount": 0,
+         "day": 4,
+         "promo": "ZZ7"
+        },
+        {
+         "id": 862,
+         "cat": "books",
+         "amount": 10784,
+         "day": 5,
+         "promo": "\tVP"
+        },
+        {
+         "id": 356,
+         "cat": "books",
+         "amount": -32,
+         "day": 4,
+         "promo": "VP4 "
+        }
+       ]
+      ],
+      [
+       {
+        "years": 4
+       },
+       [
+        {
+         "id": 327,
+         "cat": "books",
+         "amount": 250,
+         "day": 4,
+         "promo": "\tVP"
+        },
+        {
+         "id": 271,
+         "cat": "books",
+         "amount": 271,
+         "day": 3,
+         "promo": "ZZ1"
+        },
+        {
+         "id": 977,
+         "cat": "books",
+         "amount": 410,
+         "day": 3,
+         "promo": "\tVP"
+        },
+        {
+         "id": 185,
+         "cat": "books",
+         "amount": 159,
+         "day": 0,
+         "promo": "VP2 "
+        },
+        {
+         "id": 414,
+         "cat": "books",
+         "amount": 2311,
+         "day": 4,
+         "promo": "VP8 "
+        }
+       ]
+      ],
+      [
+       {
+        "years": 6
+       },
+       [
+        {
+         "id": 129,
+         "cat": "books",
+         "amount": 410,
+         "day": 1,
+         "promo": "XVP"
+        },
+        {
+         "id": 93,
+         "cat": "books",
+         "amount": -54,
+         "day": 2,
+         "promo": "VP22"
+        },
+        {
+         "id": 187,
+         "cat": "books",
+         "amount": 0,
+         "day": 2,
+         "promo": " VP"
+        },
+        {
+         "id": 126,
+         "cat": "books",
+         "amount": -17,
+         "day": 5,
+         "promo": "VP"
+        },
+        {
+         "id": 445,
+         "cat": "books",
+         "amount": 10,
+         "day": 6,
+         "promo": "\tVP"
+        },
+        {
+         "id": 372,
+         "cat": "books",
+         "amount": 301,
+         "day": 5,
+         "promo": " VP"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "类别 pets",
+     "inputs": [
+      [
+       {
+        "years": 2
+       },
+       [
+        {
+         "id": 313,
+         "cat": "pets",
+         "amount": 401,
+         "day": 6,
+         "promo": ""
+        },
+        {
+         "id": 764,
+         "cat": "pets",
+         "amount": 201,
+         "day": 4,
+         "promo": "QX"
+        },
+        {
+         "id": 79,
+         "cat": "pets",
+         "amount": 0,
+         "day": 6,
+         "promo": "\tQX"
+        },
+        {
+         "id": 404,
+         "cat": "pets",
+         "amount": 0,
+         "day": 1,
+         "promo": "QX"
+        },
+        {
+         "id": 571,
+         "cat": "pets",
+         "amount": 0,
+         "day": 2,
+         "promo": "QX3 "
+        }
+       ]
+      ],
+      [
+       {
+        "years": 4
+       },
+       [
+        {
+         "id": 520,
+         "cat": "pets",
+         "amount": 10196,
+         "day": 0,
+         "promo": "ZZ8"
+        },
+        {
+         "id": 517,
+         "cat": "pets",
+         "amount": 18386,
+         "day": 6,
+         "promo": "XQX"
+        },
+        {
+         "id": 283,
+         "cat": "pets",
+         "amount": 150,
+         "day": 3,
+         "promo": "XQX"
+        },
+        {
+         "id": 832,
+         "cat": "pets",
+         "amount": 1433,
+         "day": 4,
+         "promo": ""
+        }
+       ]
+      ],
+      [
+       {
+        "years": 7
+       },
+       [
+        {
+         "id": 856,
+         "cat": "pets",
+         "amount": 0,
+         "day": 0,
+         "promo": "QX63"
+        },
+        {
+         "id": 946,
+         "cat": "pets",
+         "amount": -349,
+         "day": 0,
+         "promo": "QX"
+        },
+        {
+         "id": 564,
+         "cat": "pets",
+         "amount": 0,
+         "day": 3,
+         "promo": "QX"
+        },
+        {
+         "id": 835,
+         "cat": "pets",
+         "amount": 199,
+         "day": 6,
+         "promo": ""
+        },
+        {
+         "id": 537,
+         "cat": "pets",
+         "amount": 199,
+         "day": 6,
+         "promo": " QX"
+        },
+        {
+         "id": 9,
+         "cat": "pets",
+         "amount": -651,
+         "day": 6,
+         "promo": " QX"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 5
+       },
+       [
+        {
+         "id": 547,
+         "cat": "pets",
+         "amount": -175,
+         "day": 1,
+         "promo": " QX"
+        },
+        {
+         "id": 728,
+         "cat": "pets",
+         "amount": 199,
+         "day": 6,
+         "promo": "QX9 "
+        },
+        {
+         "id": 183,
+         "cat": "pets",
+         "amount": 0,
+         "day": 4,
+         "promo": "XQX"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 2
+       },
+       [
+        {
+         "id": 918,
+         "cat": "pets",
+         "amount": 199,
+         "day": 5,
+         "promo": "QX9 "
+        },
+        {
+         "id": 536,
+         "cat": "pets",
+         "amount": 200,
+         "day": 1,
+         "promo": ""
+        },
+        {
+         "id": 587,
+         "cat": "pets",
+         "amount": -175,
+         "day": 0,
+         "promo": "QX2 "
+        },
+        {
+         "id": 819,
+         "cat": "pets",
+         "amount": -875,
+         "day": 2,
+         "promo": "XQX"
+        },
+        {
+         "id": 339,
+         "cat": "pets",
+         "amount": 420,
+         "day": 5,
+         "promo": ""
+        },
+        {
+         "id": 861,
+         "cat": "pets",
+         "amount": 0,
+         "day": 1,
+         "promo": "QX9 "
+        }
+       ]
+      ],
+      [
+       {
+        "years": 2
+       },
+       [
+        {
+         "id": 881,
+         "cat": "pets",
+         "amount": 1171,
+         "day": 0,
+         "promo": "ZZ5"
+        },
+        {
+         "id": 483,
+         "cat": "pets",
+         "amount": 199,
+         "day": 0,
+         "promo": "ZZ2"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "其他类别",
+     "inputs": [
+      [
+       {
+        "years": 3
+       },
+       [
+        {
+         "id": 339,
+         "cat": "travel",
+         "amount": -41,
+         "day": 0,
+         "promo": "MZ91"
+        },
+        {
+         "id": 169,
+         "cat": "outdoor",
+         "amount": 1470,
+         "day": 6,
+         "promo": "ZZ2"
+        },
+        {
+         "id": 783,
+         "cat": "travel",
+         "amount": 0,
+         "day": 3,
+         "promo": ""
+        },
+        {
+         "id": 835,
+         "cat": "misc",
+         "amount": 1530,
+         "day": 4,
+         "promo": "MZ"
+        },
+        {
+         "id": 626,
+         "cat": "outdoor",
+         "amount": 0,
+         "day": 5,
+         "promo": "XMZ"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 1
+       },
+       [
+        {
+         "id": 44,
+         "cat": "kids",
+         "amount": -25,
+         "day": 0,
+         "promo": " MZ"
+        },
+        {
+         "id": 329,
+         "cat": "misc",
+         "amount": 490,
+         "day": 6,
+         "promo": "ZZ5"
+        },
+        {
+         "id": 529,
+         "cat": "travel",
+         "amount": -1,
+         "day": 4,
+         "promo": " MZ"
+        },
+        {
+         "id": 29,
+         "cat": "misc",
+         "amount": 1540,
+         "day": 2,
+         "promo": "\tMZ"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 6
+       },
+       [
+        {
+         "id": 254,
+         "cat": "food",
+         "amount": 400,
+         "day": 6,
+         "promo": "MZ5 "
+        },
+        {
+         "id": 51,
+         "cat": "food",
+         "amount": -161,
+         "day": 5,
+         "promo": "ZZ5"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 2
+       },
+       [
+        {
+         "id": 240,
+         "cat": "music",
+         "amount": 1590,
+         "day": 0,
+         "promo": "\tMZ"
+        },
+        {
+         "id": 903,
+         "cat": "misc",
+         "amount": 300,
+         "day": 0,
+         "promo": "XMZ"
+        },
+        {
+         "id": 842,
+         "cat": "outdoor",
+         "amount": 299,
+         "day": 3,
+         "promo": "MZ6 "
+        },
+        {
+         "id": 863,
+         "cat": "beauty",
+         "amount": 1620,
+         "day": 0,
+         "promo": "MZ"
+        },
+        {
+         "id": 902,
+         "cat": "food",
+         "amount": 9548,
+         "day": 0,
+         "promo": ""
+        }
+       ]
+      ],
+      [
+       {
+        "years": 2
+       },
+       [
+        {
+         "id": 262,
+         "cat": "food",
+         "amount": 0,
+         "day": 5,
+         "promo": "MZ"
+        },
+        {
+         "id": 128,
+         "cat": "outdoor",
+         "amount": 728,
+         "day": 0,
+         "promo": "\tMZ"
+        },
+        {
+         "id": 956,
+         "cat": "music",
+         "amount": -81,
+         "day": 6,
+         "promo": "MZ"
+        },
+        {
+         "id": 587,
+         "cat": "music",
+         "amount": 240,
+         "day": 5,
+         "promo": "\tMZ"
+        },
+        {
+         "id": 116,
+         "cat": "office",
+         "amount": 301,
+         "day": 4,
+         "promo": "MZ2 "
+        },
+        {
+         "id": 529,
+         "cat": "food",
+         "amount": 0,
+         "day": 4,
+         "promo": "MZ"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 3
+       },
+       [
+        {
+         "id": 971,
+         "cat": "misc",
+         "amount": -145,
+         "day": 3,
+         "promo": "MZ"
+        },
+        {
+         "id": 47,
+         "cat": "office",
+         "amount": 9467,
+         "day": 6,
+         "promo": "MZ38"
+        },
+        {
+         "id": 276,
+         "cat": "food",
+         "amount": 300,
+         "day": 3,
+         "promo": "XMZ"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "边角输入",
+     "inputs": [
+      [
+       {
+        "years": 2
+       },
+       [
+        {
+         "id": 587,
+         "cat": "PETS",
+         "amount": 15248,
+         "day": 0,
+         "promo": " MZ"
+        },
+        {
+         "id": 299,
+         "cat": "beauty",
+         "amount": 391,
+         "day": 2,
+         "promo": "\tMZ"
+        },
+        {
+         "id": 564,
+         "cat": "music",
+         "amount": 462,
+         "day": 0,
+         "promo": " MZ"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 4
+       },
+       [
+        {
+         "id": 410,
+         "cat": "food",
+         "amount": -115,
+         "day": 2,
+         "promo": "MZ"
+        },
+        {
+         "id": 971,
+         "cat": "Home",
+         "amount": 1500,
+         "day": 3,
+         "promo": "MZ7 "
+        },
+        {
+         "id": 844,
+         "cat": "HOME",
+         "amount": 130,
+         "day": 3,
+         "promo": ""
+        },
+        {
+         "id": 641,
+         "cat": "home",
+         "amount": 1650,
+         "day": 3,
+         "promo": "GX2 "
+        },
+        {
+         "id": 711,
+         "cat": "books",
+         "amount": 340,
+         "day": 2,
+         "promo": " VP"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 0
+       },
+       [
+        {
+         "id": 742,
+         "cat": "pets",
+         "amount": 199,
+         "day": 5,
+         "promo": "\tQX"
+        },
+        {
+         "id": 251,
+         "cat": "books",
+         "amount": 260,
+         "day": 2,
+         "promo": "\tVP"
+        },
+        {
+         "id": 631,
+         "cat": "BOOKS",
+         "amount": -41,
+         "day": 2,
+         "promo": "ZZ1"
+        },
+        {
+         "id": 554,
+         "cat": "music",
+         "amount": 0,
+         "day": 4,
+         "promo": "ZZ6"
+        },
+        {
+         "id": 401,
+         "cat": "office",
+         "amount": 409,
+         "day": 5,
+         "promo": ""
+        }
+       ]
+      ],
+      [
+       {
+        "years": 2
+       },
+       [
+        {
+         "id": 8,
+         "cat": "BEAUTY",
+         "amount": 1037,
+         "day": 2,
+         "promo": " MZ"
+        },
+        {
+         "id": 524,
+         "cat": "kids",
+         "amount": -55,
+         "day": 3,
+         "promo": "MZ6 "
+        },
+        {
+         "id": 825,
+         "cat": "Books",
+         "amount": -145,
+         "day": 6,
+         "promo": "MZ"
+        },
+        {
+         "id": 946,
+         "cat": "misc",
+         "amount": -205,
+         "day": 1,
+         "promo": "MZ98"
+        },
+        {
+         "id": 909,
+         "cat": "beauty",
+         "amount": 1530,
+         "day": 1,
+         "promo": ""
+        }
+       ]
+      ],
+      [
+       {
+        "years": 4
+       },
+       [
+        {
+         "id": 818,
+         "cat": "gift",
+         "amount": 299,
+         "day": 3,
+         "promo": "MZ"
+        },
+        {
+         "id": 82,
+         "cat": "kids",
+         "amount": 411,
+         "day": 6,
+         "promo": " MZ"
+        },
+        {
+         "id": 741,
+         "cat": "beauty",
+         "amount": 8304,
+         "day": 4,
+         "promo": "\tMZ"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 2
+       },
+       [
+        {
+         "id": 565,
+         "cat": "beauty",
+         "amount": -39,
+         "day": 0,
+         "promo": ""
+        },
+        {
+         "id": 2,
+         "cat": "books",
+         "amount": 355,
+         "day": 4,
+         "promo": "VP"
+        },
+        {
+         "id": 325,
+         "cat": "HOME",
+         "amount": -185,
+         "day": 4,
+         "promo": ""
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "等级奖励",
+     "inputs": [
+      [
+       {
+        "years": 4
+       },
+       [
+        {
+         "id": 359,
+         "cat": "pets",
+         "amount": 14391,
+         "day": 6,
+         "promo": ""
+        },
+        {
+         "id": 378,
+         "cat": "home",
+         "amount": 11291,
+         "day": 0,
+         "promo": ""
+        },
+        {
+         "id": 383,
+         "cat": "pets",
+         "amount": 4319,
+         "day": 6,
+         "promo": ""
+        }
+       ]
+      ],
+      [
+       {
+        "years": 4
+       },
+       [
+        {
+         "id": 215,
+         "cat": "pets",
+         "amount": 13684,
+         "day": 6,
+         "promo": ""
+        },
+        {
+         "id": 182,
+         "cat": "home",
+         "amount": 8418,
+         "day": 0,
+         "promo": ""
+        },
+        {
+         "id": 204,
+         "cat": "home",
+         "amount": 17111,
+         "day": 4,
+         "promo": ""
+        },
+        {
+         "id": 230,
+         "cat": "home",
+         "amount": 787,
+         "day": 2,
+         "promo": ""
+        }
+       ]
+      ],
+      [
+       {
+        "years": 3
+       },
+       [
+        {
+         "id": 205,
+         "cat": "home",
+         "amount": 16999,
+         "day": 0,
+         "promo": ""
+        }
+       ]
+      ],
+      [
+       {
+        "years": 3
+       },
+       [
+        {
+         "id": 82,
+         "cat": "books",
+         "amount": 10357,
+         "day": 0,
+         "promo": ""
+        },
+        {
+         "id": 116,
+         "cat": "pets",
+         "amount": 6642,
+         "day": 1,
+         "promo": ""
+        }
+       ]
+      ],
+      [
+       {
+        "years": 3
+       },
+       [
+        {
+         "id": 304,
+         "cat": "home",
+         "amount": 3874,
+         "day": 1,
+         "promo": ""
+        },
+        {
+         "id": 342,
+         "cat": "home",
+         "amount": 6037,
+         "day": 6,
+         "promo": ""
+        },
+        {
+         "id": 372,
+         "cat": "pets",
+         "amount": 7089,
+         "day": 4,
+         "promo": ""
+        }
+       ]
+      ],
+      [
+       {
+        "years": 2
+       },
+       [
+        {
+         "id": 248,
+         "cat": "home",
+         "amount": 2444,
+         "day": 5,
+         "promo": ""
+        },
+        {
+         "id": 236,
+         "cat": "home",
+         "amount": 12140,
+         "day": 5,
+         "promo": ""
+        },
+        {
+         "id": 220,
+         "cat": "pets",
+         "amount": 2415,
+         "day": 5,
+         "promo": ""
+        }
+       ]
+      ],
+      [
+       {
+        "years": 1
+       },
+       [
+        {
+         "id": 15,
+         "cat": "books",
+         "amount": 13506,
+         "day": 0,
+         "promo": ""
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "常规",
+     "inputs": [
+      [
+       {
+        "years": 4
+       },
+       [
+        {
+         "id": 732,
+         "cat": "beauty",
+         "amount": 299,
+         "day": 0,
+         "promo": ""
+        },
+        {
+         "id": 307,
+         "cat": "beauty",
+         "amount": 1490,
+         "day": 5,
+         "promo": "ZZ1"
+        },
+        {
+         "id": 246,
+         "cat": "beauty",
+         "amount": 300,
+         "day": 0,
+         "promo": "ZZ7"
+        },
+        {
+         "id": 515,
+         "cat": "home",
+         "amount": 1630,
+         "day": 4,
+         "promo": "GX5 "
+        }
+       ]
+      ],
+      [
+       {
+        "years": 4
+       },
+       []
+      ],
+      [
+       {
+        "years": 3
+       },
+       [
+        {
+         "id": 775,
+         "cat": "beauty",
+         "amount": -21,
+         "day": 0,
+         "promo": "ZZ7"
+        },
+        {
+         "id": 590,
+         "cat": "gift",
+         "amount": 359,
+         "day": 2,
+         "promo": "MZ"
+        },
+        {
+         "id": 293,
+         "cat": "books",
+         "amount": 300,
+         "day": 3,
+         "promo": " VP"
+        },
+        {
+         "id": 633,
+         "cat": "pets",
+         "amount": 1700,
+         "day": 3,
+         "promo": "QX7 "
+        },
+        {
+         "id": 663,
+         "cat": "pets",
+         "amount": 1285,
+         "day": 4,
+         "promo": "ZZ2"
+        },
+        {
+         "id": 204,
+         "cat": "books",
+         "amount": 300,
+         "day": 4,
+         "promo": " VP"
+        },
+        {
+         "id": 163,
+         "cat": "home",
+         "amount": 99,
+         "day": 4,
+         "promo": ""
+        },
+        {
+         "id": 972,
+         "cat": "books",
+         "amount": 0,
+         "day": 1,
+         "promo": "VP77"
+        },
+        {
+         "id": 411,
+         "cat": "beauty",
+         "amount": 270,
+         "day": 1,
+         "promo": " MZ"
+        },
+        {
+         "id": 668,
+         "cat": "beauty",
+         "amount": 15197,
+         "day": 2,
+         "promo": "MZ4 "
+        },
+        {
+         "id": 454,
+         "cat": "office",
+         "amount": 300,
+         "day": 5,
+         "promo": "\tMZ"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 3
+       },
+       [
+        {
+         "id": 931,
+         "cat": "books",
+         "amount": 299,
+         "day": 6,
+         "promo": "\tVP"
+        },
+        {
+         "id": 145,
+         "cat": "home",
+         "amount": 101,
+         "day": 3,
+         "promo": "GX78"
+        },
+        {
+         "id": 575,
+         "cat": "beauty",
+         "amount": -89,
+         "day": 4,
+         "promo": ""
+        },
+        {
+         "id": 371,
+         "cat": "books",
+         "amount": 299,
+         "day": 3,
+         "promo": " VP"
+        },
+        {
+         "id": 289,
+         "cat": "home",
+         "amount": 6820,
+         "day": 6,
+         "promo": "GX19"
+        },
+        {
+         "id": 182,
+         "cat": "kids",
+         "amount": 0,
+         "day": 3,
+         "promo": "MZ8 "
+        },
+        {
+         "id": 178,
+         "cat": "pets",
+         "amount": 1651,
+         "day": 6,
+         "promo": "QX2 "
+        }
+       ]
+      ],
+      [
+       {
+        "years": 4
+       },
+       [
+        {
+         "id": 191,
+         "cat": "office",
+         "amount": 179,
+         "day": 3,
+         "promo": "MZ"
+        },
+        {
+         "id": 221,
+         "cat": "home",
+         "amount": -119,
+         "day": 1,
+         "promo": "GX2 "
+        }
+       ]
+      ],
+      [
+       {
+        "years": 3
+       },
+       [
+        {
+         "id": 715,
+         "cat": "home",
+         "amount": 1750,
+         "day": 1,
+         "promo": "GX"
+        },
+        {
+         "id": 604,
+         "cat": "books",
+         "amount": 0,
+         "day": 2,
+         "promo": "VP"
+        },
+        {
+         "id": 663,
+         "cat": "books",
+         "amount": 0,
+         "day": 6,
+         "promo": " VP"
+        },
+        {
+         "id": 506,
+         "cat": "travel",
+         "amount": 0,
+         "day": 5,
+         "promo": "XMZ"
+        },
+        {
+         "id": 182,
+         "cat": "beauty",
+         "amount": 0,
+         "day": 1,
+         "promo": "MZ59"
+        },
+        {
+         "id": 942,
+         "cat": "kids",
+         "amount": 299,
+         "day": 6,
+         "promo": "ZZ6"
+        },
+        {
+         "id": 55,
+         "cat": "beauty",
+         "amount": -125,
+         "day": 2,
+         "promo": "\tMZ"
+        },
+        {
+         "id": 26,
+         "cat": "books",
+         "amount": -42,
+         "day": 2,
+         "promo": "VP6 "
+        },
+        {
+         "id": 667,
+         "cat": "beauty",
+         "amount": 13823,
+         "day": 0,
+         "promo": " MZ"
+        }
+       ]
+      ],
+      [
+       {
+        "years": 1
+       },
+       []
+      ]
+     ]
+    }
+   ],
+   "func_limit": 220
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "本地A07",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "OUT": {
+    "strip": "胶片条号，从 1 起",
+    "scan_in_strip": "该条的扫描序号，从 1 起",
+    "scan_total": "跨全部条的扫描序号，从 1 起"
+   }
+  },
+  "spec": {
+   "id": "B20",
+   "answer": {
+    "strip": 5,
+    "scan_in_strip": 10,
+    "scan_total": 53
+   }
+  }
+ }
+}

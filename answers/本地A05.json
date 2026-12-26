@@ -1,0 +1,44 @@
+{
+ "id": "本地A05",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "OUT": {
+    "stale": "所有已失效段落的编号数组（含失效的独立译段本身）",
+    "rereview": "修复全部失效段落所需重签的最小集合（编号数组）",
+    "root_of_stale": "每个失效段落映射到其最初独立来源；失效独立段落映射到自己"
+   },
+   "SETS": [
+    "stale",
+    "rereview"
+   ]
+  },
+  "spec": {
+   "id": "M17",
+   "answer": {
+    "stale": [
+     "B",
+     "E",
+     "F",
+     "L"
+    ],
+    "rereview": [
+     "L"
+    ],
+    "root_of_stale": {
+     "L": "L",
+     "F": "L",
+     "E": "L",
+     "B": "L"
+    }
+   }
+  }
+ }
+}

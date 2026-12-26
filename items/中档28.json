@@ -1,0 +1,11 @@
+{
+ "id": "中档28",
+ "section": "中档",
+ "title": "潮汐闸窗：行程不许等待",
+ "weight": "2/3",
+ "response": "json",
+ "system": "本场独立作答，不得联网、执行程序、使用外部工具或请他人代答。可按题意提交代码，由考官隔离验收。\n",
+ "history": [],
+ "turns": [],
+ "prompt": "# 潮汐闸窗：行程不许等待\n\n整数分钟 t 出发。闸门 gate 每行 [offset,period,start,length]：到该闸时刻是 t+offset；若 (t+offset−start) 除 period 的最小非负余数小于 length，则窗口允许过闸，等于端长不许。没有等待或改速。只统计出发区间 search=[lo,hi] 两端都含。若不存在，earliest 与 latest 都填 null。\n\n## 台账\n\n```json\n{\n  \"gates\": [\n    [9, 5, 1, 4],\n    [13, 7, 2, 3],\n    [29, 11, 6, 3]\n  ],\n  \"search\": [66, 170]\n}\n```\n\n## 作答\n最后只写一个 JSON 对象作答，推算过程里不要写 JSON。不会答的项可以省略；不要用重复键。按字段计分。\n- count：所有闸都可过的整数出发时刻数\n- earliest：最早出发时刻\n- latest：最晚出发时刻\n- phase_count：以所有 period 的最小公倍数为一周期，其中合法余数的个数\n"
+}

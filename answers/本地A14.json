@@ -1,0 +1,43 @@
+{
+ "id": "本地A14",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "OUT": {
+    "evidence": "出现 report 的无条件概率",
+    "posterior": "已知 report 后 E 的条件概率",
+    "branches": "给定 report 后仍有可能发生的不同 k 值数组"
+   },
+   "RAT": [
+    "evidence",
+    "posterior"
+   ],
+   "SETS": [
+    "branches"
+   ],
+   "WEIGHTS": {
+    "evidence": 3,
+    "posterior": 5,
+    "branches": 1
+   }
+  },
+  "spec": {
+   "id": "Q02",
+   "answer": {
+    "evidence": "87/770",
+    "posterior": "6/29",
+    "branches": [
+     0,
+     1
+    ]
+   }
+  }
+ }
+}

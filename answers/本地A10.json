@@ -1,0 +1,34 @@
+{
+ "id": "本地A10",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "OUT": {
+    "missing": "漏登的钥匙号数组",
+    "count": "本班实际领出总数"
+   },
+   "SETS": [
+    "missing"
+   ]
+  },
+  "spec": {
+   "id": "B02",
+   "answer": {
+    "missing": [
+     113,
+     114,
+     185,
+     217
+    ],
+    "count": 9
+   }
+  }
+ }
+}

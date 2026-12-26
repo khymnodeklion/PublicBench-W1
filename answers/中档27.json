@@ -1,0 +1,33 @@
+{
+ "id": "中档27",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "OUT": {
+    "labeled": "槽位编号固定的合法着色数",
+    "classes": "合并允许的旋转后的等价类数",
+    "symmetry": "保持 marks 的旋转个数（含恒等）"
+   },
+   "WEIGHTS": {
+    "labeled": 2,
+    "classes": 5,
+    "symmetry": 1
+   }
+  },
+  "spec": {
+   "id": "Q01",
+   "answer": {
+    "labeled": 60,
+    "classes": 32,
+    "symmetry": 2
+   }
+  }
+ }
+}

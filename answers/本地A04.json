@@ -1,0 +1,51 @@
+{
+ "id": "本地A04",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "ID_FIELDS": [
+    "swapped",
+    "open"
+   ],
+   "OUT": {
+    "swapped": "接到了错误右端的左侧编号数组",
+    "open": "不通的左侧编号数组",
+    "free": "实测空着的右侧编号数组"
+   },
+   "SETS": [
+    "swapped",
+    "open",
+    "free"
+   ]
+  },
+  "spec": {
+   "id": "B10",
+   "answer": {
+    "swapped": [
+     "11",
+     "18",
+     "20",
+     "26",
+     "27",
+     "33",
+     "35"
+    ],
+    "open": [
+     "13",
+     "25"
+    ],
+    "free": [
+     75,
+     80
+    ]
+   }
+  }
+ }
+}

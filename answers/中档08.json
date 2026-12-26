@@ -1,0 +1,749 @@
+{
+ "id": "中档08",
+ "family": "c_table",
+ "response": "text",
+ "turns": 0,
+ "cfg": {
+  "spec": {
+   "type": "claude-items.page",
+   "params": {
+    "kind": "ticket",
+    "page_size": 8,
+    "num_key": "minutes",
+    "date_key": "opened",
+    "text_key": "title",
+    "null_key": "minutes",
+    "search": [
+     "title",
+     "owner"
+    ]
+   },
+   "data": [
+    {
+     "id": 2352,
+     "title": "Badge lost",
+     "owner": "Zhou Qiang",
+     "minutes": 22473,
+     "opened": "2022-10-08"
+    },
+    {
+     "id": 3785,
+     "title": "Disk full",
+     "owner": "Wu Wei",
+     "minutes": 967,
+     "opened": "2020-10-22"
+    },
+    {
+     "id": 9918,
+     "title": "Badge lost",
+     "owner": "Chen Fang",
+     "minutes": 41,
+     "opened": "2025-02-24"
+    },
+    {
+     "id": 9468,
+     "title": "Printer jam",
+     "owner": "Luo Fang",
+     "minutes": 23195,
+     "opened": "2022-02-15"
+    },
+    {
+     "id": 6834,
+     "title": "Email bounce",
+     "owner": "He Jie",
+     "minutes": 25950,
+     "opened": "2019-06-27"
+    },
+    {
+     "id": 4076,
+     "title": "Disk full",
+     "owner": "Guo Jie",
+     "minutes": 731,
+     "opened": "2019-04-20"
+    },
+    {
+     "id": 4257,
+     "title": "Badge lost",
+     "owner": "mcKay Ping",
+     "minutes": 24214,
+     "opened": "2025-07-24"
+    },
+    {
+     "id": 9542,
+     "title": "Email bounce",
+     "owner": "Zhao Hui",
+     "minutes": null,
+     "opened": "2025-07-08"
+    },
+    {
+     "id": 3674,
+     "title": "Email bounce",
+     "owner": "van Dijk Wei",
+     "minutes": 18764,
+     "opened": "2025-08-31"
+    },
+    {
+     "id": 3934,
+     "title": "login slow",
+     "owner": "Wu Xin",
+     "minutes": 527,
+     "opened": "2020-03-22"
+    },
+    {
+     "id": 5205,
+     "title": "login slow",
+     "owner": "Guo Qiang",
+     "minutes": 82,
+     "opened": "2019-04-20"
+    },
+    {
+     "id": 5839,
+     "title": "Login fails",
+     "owner": "Lin Jie",
+     "minutes": 11,
+     "opened": "2023-05-03"
+    },
+    {
+     "id": 4295,
+     "title": "Printer jam",
+     "owner": "Guo Lei",
+     "minutes": 13327,
+     "opened": "2023-10-10"
+    },
+    {
+     "id": 1452,
+     "title": "vpn reset",
+     "owner": "Liu Hui",
+     "minutes": 332,
+     "opened": "2019-08-17"
+    },
+    {
+     "id": 8339,
+     "title": "login slow",
+     "owner": "Chen Xin",
+     "minutes": 321,
+     "opened": "2019-02-09"
+    },
+    {
+     "id": 4668,
+     "title": "Printer jam",
+     "owner": "Huang Lei",
+     "minutes": 11739,
+     "opened": "2024-08-28"
+    },
+    {
+     "id": 8288,
+     "title": "VPN down",
+     "owner": "Huang Ying",
+     "minutes": 188,
+     "opened": "2024-09-22"
+    },
+    {
+     "id": 6371,
+     "title": "Badge lost",
+     "owner": "Zhang Xin",
+     "minutes": 755,
+     "opened": "2022-06-08"
+    },
+    {
+     "id": 5857,
+     "title": "Email bounce",
+     "owner": "Ma Wei",
+     "minutes": 363,
+     "opened": "2021-01-03"
+    },
+    {
+     "id": 9148,
+     "title": "login slow",
+     "owner": "Huang Jun",
+     "minutes": 27337,
+     "opened": "2024-12-07"
+    },
+    {
+     "id": 9328,
+     "title": "VPN down",
+     "owner": "Huang Tao",
+     "minutes": 29184,
+     "opened": "2022-04-13"
+    },
+    {
+     "id": 3794,
+     "title": "disk alert",
+     "owner": "Zhao Min",
+     "minutes": 10952,
+     "opened": "2019-04-24"
+    },
+    {
+     "id": 5525,
+     "title": "Badge lost",
+     "owner": "de Wit Jie",
+     "minutes": 777,
+     "opened": "2020-03-31"
+    },
+    {
+     "id": 3436,
+     "title": "disk alert",
+     "owner": "Wang Jun",
+     "minutes": null,
+     "opened": "2023-07-18"
+    },
+    {
+     "id": 7507,
+     "title": "vpn reset",
+     "owner": "Li Lei",
+     "minutes": 29184,
+     "opened": "2019-07-07"
+    },
+    {
+     "id": 2620,
+     "title": "Badge lost",
+     "owner": "Chen Yan",
+     "minutes": 96,
+     "opened": "2024-10-28"
+    },
+    {
+     "id": 7725,
+     "title": "login slow",
+     "owner": "Sun Yan",
+     "minutes": 73,
+     "opened": "2021-09-16"
+    },
+    {
+     "id": 8458,
+     "title": "vpn reset",
+     "owner": "Luo Ying",
+     "minutes": null,
+     "opened": "2025-01-28"
+    },
+    {
+     "id": 6167,
+     "title": "Badge lost",
+     "owner": "Guo Ping",
+     "minutes": 463,
+     "opened": "2025-03-25"
+    },
+    {
+     "id": 3437,
+     "title": "vpn reset",
+     "owner": "Guo Lei",
+     "minutes": 12213,
+     "opened": "2023-02-21"
+    },
+    {
+     "id": 1335,
+     "title": "vpn reset",
+     "owner": "Zhou Yan",
+     "minutes": 60,
+     "opened": "2023-04-11"
+    },
+    {
+     "id": 5840,
+     "title": "login slow",
+     "owner": "Liu Wei",
+     "minutes": 618,
+     "opened": "2021-12-13"
+    },
+    {
+     "id": 7316,
+     "title": "Printer jam",
+     "owner": "van Dijk Ping",
+     "minutes": 1396,
+     "opened": "2019-03-18"
+    },
+    {
+     "id": 2693,
+     "title": "Login fails",
+     "owner": "de Wit Ying",
+     "minutes": 45,
+     "opened": "2020-01-23"
+    }
+   ],
+   "scenarios": [
+    {
+     "name": "初始显示第 1 页、按 id 升序",
+     "steps": [],
+     "expect": {
+      "ids": [
+       "1335",
+       "1452",
+       "2352",
+       "2620",
+       "2693",
+       "3436",
+       "3437",
+       "3674"
+      ],
+      "page": "1/5",
+      "empty": false,
+      "prev_disabled": true,
+      "next_disabled": false
+     }
+    },
+    {
+     "name": "翻到最后一页",
+     "steps": [
+      [
+       "click",
+       "#next"
+      ],
+      [
+       "click",
+       "#next"
+      ],
+      [
+       "click",
+       "#next"
+      ],
+      [
+       "click",
+       "#next"
+      ]
+     ],
+     "expect": {
+      "ids": [
+       "9542",
+       "9918"
+      ],
+      "page": "5/5",
+      "empty": false,
+      "prev_disabled": false,
+      "next_disabled": true
+     }
+    },
+    {
+     "name": "翻页后再往回翻",
+     "steps": [
+      [
+       "click",
+       "#next"
+      ],
+      [
+       "click",
+       "#next"
+      ],
+      [
+       "click",
+       "#prev"
+      ]
+     ],
+     "expect": {
+      "ids": [
+       "3785",
+       "3794",
+       "3934",
+       "4076",
+       "4257",
+       "4295",
+       "4668",
+       "5205"
+      ],
+      "page": "2/5",
+      "empty": false,
+      "prev_disabled": false,
+      "next_disabled": false
+     }
+    },
+    {
+     "name": "数值列升序（按数值，不按字面）",
+     "steps": [
+      [
+       "click",
+       "th[data-key=\"minutes\"]"
+      ]
+     ],
+     "expect": {
+      "ids": [
+       "5839",
+       "9918",
+       "2693",
+       "1335",
+       "7725",
+       "5205",
+       "2620",
+       "8288"
+      ],
+      "page": "1/5",
+      "empty": false,
+      "prev_disabled": true,
+      "next_disabled": false
+     }
+    },
+    {
+     "name": "数值列再点一次变降序",
+     "steps": [
+      [
+       "click",
+       "th[data-key=\"minutes\"]"
+      ],
+      [
+       "click",
+       "th[data-key=\"minutes\"]"
+      ]
+     ],
+     "expect": {
+      "ids": [
+       "7507",
+       "9328",
+       "9148",
+       "6834",
+       "4257",
+       "9468",
+       "2352",
+       "3674"
+      ],
+      "page": "1/5",
+      "empty": false,
+      "prev_disabled": true,
+      "next_disabled": false
+     }
+    },
+    {
+     "name": "降序时空值仍在最后一页末尾",
+     "steps": [
+      [
+       "click",
+       "th[data-key=\"minutes\"]"
+      ],
+      [
+       "click",
+       "th[data-key=\"minutes\"]"
+      ],
+      [
+       "click",
+       "#next"
+      ],
+      [
+       "click",
+       "#next"
+      ],
+      [
+       "click",
+       "#next"
+      ],
+      [
+       "click",
+       "#next"
+      ]
+     ],
+     "expect": {
+      "ids": [
+       "8458",
+       "9542"
+      ],
+      "page": "5/5",
+      "empty": false,
+      "prev_disabled": false,
+      "next_disabled": true
+     }
+    },
+    {
+     "name": "日期列升序翻到最后一页",
+     "steps": [
+      [
+       "click",
+       "th[data-key=\"opened\"]"
+      ],
+      [
+       "click",
+       "#next"
+      ],
+      [
+       "click",
+       "#next"
+      ],
+      [
+       "click",
+       "#next"
+      ],
+      [
+       "click",
+       "#next"
+      ]
+     ],
+     "expect": {
+      "ids": [
+       "4257",
+       "3674"
+      ],
+      "page": "5/5",
+      "empty": false,
+      "prev_disabled": false,
+      "next_disabled": true
+     }
+    },
+    {
+     "name": "文本列升序，值相同按 id",
+     "steps": [
+      [
+       "click",
+       "th[data-key=\"title\"]"
+      ]
+     ],
+     "expect": {
+      "ids": [
+       "2352",
+       "2620",
+       "4257",
+       "5525",
+       "6167",
+       "6371",
+       "9918",
+       "3785"
+      ],
+      "page": "1/5",
+      "empty": false,
+      "prev_disabled": true,
+      "next_disabled": false
+     }
+    },
+    {
+     "name": "换一列从升序开始",
+     "steps": [
+      [
+       "click",
+       "th[data-key=\"minutes\"]"
+      ],
+      [
+       "click",
+       "th[data-key=\"opened\"]"
+      ]
+     ],
+     "expect": {
+      "ids": [
+       "8339",
+       "7316",
+       "4076",
+       "5205",
+       "3794",
+       "6834",
+       "7507",
+       "1452"
+      ],
+      "page": "1/5",
+      "empty": false,
+      "prev_disabled": true,
+      "next_disabled": false
+     }
+    },
+    {
+     "name": "搜索不分大小写、忽略前后空格，保持排序",
+     "steps": [
+      [
+       "click",
+       "th[data-key=\"minutes\"]"
+      ],
+      [
+       "fill",
+       "#q",
+       "  Ng "
+      ]
+     ],
+     "expect": {
+      "ids": [
+       "9918",
+       "2693",
+       "5205",
+       "8288",
+       "6167",
+       "6371",
+       "7316",
+       "4668"
+      ],
+      "page": "1/2",
+      "empty": false,
+      "prev_disabled": true,
+      "next_disabled": false
+     }
+    },
+    {
+     "name": "翻页后再搜索回到第 1 页",
+     "steps": [
+      [
+       "click",
+       "#next"
+      ],
+      [
+       "click",
+       "#next"
+      ],
+      [
+       "fill",
+       "#q",
+       "  Ng "
+      ]
+     ],
+     "expect": {
+      "ids": [
+       "2352",
+       "2693",
+       "3436",
+       "4257",
+       "4668",
+       "5205",
+       "6167",
+       "6371"
+      ],
+      "page": "1/2",
+      "empty": false,
+      "prev_disabled": true,
+      "next_disabled": false
+     }
+    },
+    {
+     "name": "翻页后再排序回到第 1 页",
+     "steps": [
+      [
+       "click",
+       "#next"
+      ],
+      [
+       "click",
+       "#next"
+      ],
+      [
+       "click",
+       "th[data-key=\"minutes\"]"
+      ]
+     ],
+     "expect": {
+      "ids": [
+       "5839",
+       "9918",
+       "2693",
+       "1335",
+       "7725",
+       "5205",
+       "2620",
+       "8288"
+      ],
+      "page": "1/5",
+      "empty": false,
+      "prev_disabled": true,
+      "next_disabled": false
+     }
+    },
+    {
+     "name": "第三次点同一列又是升序",
+     "steps": [
+      [
+       "click",
+       "th[data-key=\"opened\"]"
+      ],
+      [
+       "click",
+       "th[data-key=\"opened\"]"
+      ],
+      [
+       "click",
+       "th[data-key=\"opened\"]"
+      ]
+     ],
+     "expect": {
+      "ids": [
+       "8339",
+       "7316",
+       "4076",
+       "5205",
+       "3794",
+       "6834",
+       "7507",
+       "1452"
+      ],
+      "page": "1/5",
+      "empty": false,
+      "prev_disabled": true,
+      "next_disabled": false
+     }
+    },
+    {
+     "name": "只在「标题」里出现的关键词也能搜到",
+     "steps": [
+      [
+       "fill",
+       "#q",
+       " lEr  "
+      ]
+     ],
+     "expect": {
+      "ids": [
+       "3436",
+       "3794"
+      ],
+      "page": "1/1",
+      "empty": false,
+      "prev_disabled": true,
+      "next_disabled": true
+     }
+    },
+    {
+     "name": "只在「负责人」里出现的关键词也能搜到",
+     "steps": [
+      [
+       "fill",
+       "#q",
+       " iAn  "
+      ]
+     ],
+     "expect": {
+      "ids": [
+       "2352",
+       "5205"
+      ],
+      "page": "1/1",
+      "empty": false,
+      "prev_disabled": true,
+      "next_disabled": true
+     }
+    },
+    {
+     "name": "没有匹配时显示提示、不留数据行",
+     "steps": [
+      [
+       "fill",
+       "#q",
+       "zzqx无此记录"
+      ]
+     ],
+     "expect": {
+      "ids": [],
+      "page": "0/0",
+      "empty": true,
+      "prev_disabled": true,
+      "next_disabled": true
+     }
+    },
+    {
+     "name": "清空关键词恢复全部",
+     "steps": [
+      [
+       "fill",
+       "#q",
+       "zzqx"
+      ],
+      [
+       "fill",
+       "#q",
+       ""
+      ]
+     ],
+     "expect": {
+      "ids": [
+       "1335",
+       "1452",
+       "2352",
+       "2620",
+       "2693",
+       "3436",
+       "3437",
+       "3674"
+      ],
+      "page": "1/5",
+      "empty": false,
+      "prev_disabled": true,
+      "next_disabled": false
+     }
+    }
+   ]
+  }
+ }
+}

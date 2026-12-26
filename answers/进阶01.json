@@ -1,0 +1,9 @@
+{
+ "id": "进阶01",
+ "family": "gpub",
+ "response": "text",
+ "turns": 0,
+ "cfg": {
+  "key": "G01"
+ }
+}

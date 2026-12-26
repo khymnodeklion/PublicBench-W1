@@ -1,0 +1,35 @@
+{
+ "id": "本地A02",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "OUT": {
+    "lines": "最少行数",
+    "first_ends": "能达到最少行数的所有首行末字位置数组"
+   },
+   "SETS": [
+    "first_ends"
+   ],
+   "WEIGHTS": {
+    "lines": 1,
+    "first_ends": 3
+   }
+  },
+  "spec": {
+   "id": "M05",
+   "answer": {
+    "lines": 3,
+    "first_ends": [
+     4
+    ]
+   }
+  }
+ }
+}

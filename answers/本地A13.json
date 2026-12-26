@@ -1,0 +1,41 @@
+{
+ "id": "本地A13",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "OUT": {
+    "order": "从观众最近到最远的道具名数组",
+    "decisive": "决定性记录号数组"
+   },
+   "SETS": [
+    "decisive"
+   ]
+  },
+  "spec": {
+   "id": "M20",
+   "answer": {
+    "order": [
+     "E",
+     "A",
+     "C",
+     "H",
+     "F",
+     "G"
+    ],
+    "decisive": [
+     "r28",
+     "r32",
+     "r35",
+     "r44"
+    ]
+   }
+  }
+ }
+}

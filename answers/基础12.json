@@ -1,0 +1,31 @@
+{
+ "id": "基础12",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "OUT": {
+    "blocks": "修改块数量",
+    "first": "首个修改块的 [起点,终点]",
+    "changed": "所有不相同字符位置数"
+   }
+  },
+  "spec": {
+   "id": "B25",
+   "answer": {
+    "blocks": 9,
+    "first": [
+     4,
+     5
+    ],
+    "changed": 29
+   }
+  }
+ }
+}

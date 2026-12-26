@@ -1,0 +1,2369 @@
+{
+ "id": "基础02",
+ "family": "lad_findings",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "g": {
+   "type": "findings"
+  },
+  "task": {
+   "prompt_text": "Month-end close at Fuxing Medical Devices for 2025-12. Before the books are closed, check that the 10 documents of the close pack agree with one another and with the rules.\n\nPlease review the documents below before they are signed off.\n\n## Document 1: Close rules\n\nThese simplified rules are for this exercise only. Amounts are in CNY.\n\n1. Where documents disagree, the source document is right: the supplier invoice register for what is owed to suppliers, the AP payment register for each payment's amount and cheque or transfer reference, the payroll register for net pay, the approved claim for reimbursements, the HR master for who is employed and in which role. The bank statement shows what actually left the account.\n2. Each supplier payment settles one invoice in the supplier invoice register, for the invoice's gross amount (net + VAT). An invoice is paid only once.\n3. Every payment is entered in the cash book on its payment date, with its cheque or transfer reference and the same amount, including reimbursements and the monthly salary batch (one entry for the batch total).\n4. Transfers leave the bank on the payment date. A cheque leaves when it is presented, which can be days later or in the next month: a cheque in the cash book that is not on the bank statement yet is outstanding, not an error.\n5. Every debit on the bank statement must match a cash book entry with the same reference and amount, or a cheque on the prior-period outstanding list at its listed amount (those were booked last period and are not entered in the cash book again). Bank charges appear only on the statement and are booked at month end; they are not errors.\n6. The VAT input ledger credits each invoice in the supplier invoice register once, at the rate and VAT amount on the invoice, and no other invoice.\n7. The payroll register is the approved payroll. The salary payment file must pay each employee in it exactly their net pay, and nobody else. Only people employed during the month may be on the payroll: from the start date to the last working day in the HR master, both inclusive. Someone who joins or leaves during the month is paid for that month.\n8. An approved expense claim is reimbursed once, by transfer, for the approved amount. Claims are approved by the finance manager or the finance director; nobody approves their own claim; claims above 2,000.00 need the finance director (up to and including 2,000.00 the finance manager may approve). An approval counts only if the approver is employed on the approval date (start date to last working day, both inclusive).\n9. Supplier payments are prepared by an AP clerk and approved by the finance manager or the finance director; the preparer may not approve. Payments above 30,000.00 need the finance director (up to and including 30,000.00 the finance manager may approve). An approval counts only if the approver is employed on the approval date (start date to last working day, both inclusive).\n\n## Document 2: HR master data\n\n| Employee | Name | Department | Role | Start date | Last working day |\n|---|---|---|---|---|---|\n| E-14193 | Cai Yunlan | Sales | Staff | 2017-04-01 | — |\n| E-14689 | Yao Haofang | Finance | Finance manager | 2018-02-01 | 2025-12-09 |\n| E-14792 | Bai Yunsong | R&D | Staff | 2020-02-01 | — |\n| E-15027 | Yuan Wenxin | R&D | Staff | 2019-03-01 | — |\n| E-15375 | Xie Xueyi | Logistics | Staff | 2016-12-01 | — |\n| E-16244 | Tian Gangrui | Finance | AP clerk | 2020-05-01 | — |\n| E-18447 | Lin Songyu | Production | Staff | 2021-05-01 | — |\n| E-19193 | Chen Pengxin | Finance | Finance manager | 2025-12-10 | — |\n| E-25579 | Shen Hong | Finance | Finance director | 2018-11-01 | — |\n| E-27488 | Ma Kunming | Sales | Staff | 2021-09-01 | — |\n| E-30693 | Xu Junqian | Purchasing | Staff | 2022-01-01 | 2025-12-26 |\n| E-30871 | Hu Longpeng | Logistics | Staff | 2025-12-19 | — |\n| E-37159 | Wang Yi | Purchasing | Staff | 2024-10-01 | 2025-12-01 |\n| E-42973 | Cao Shan | Production | Staff | 2021-05-01 | — |\n| E-43045 | Zeng Zhenna | Logistics | Staff | 2025-12-06 | — |\n| E-57373 | Xie Penghao | Sales | Staff | 2020-11-01 | — |\n| E-59056 | Yao Jun | Production | Staff | 2022-08-01 | — |\n| E-62994 | Shen Lu | Sales | Staff | 2020-02-01 | — |\n| E-70370 | Kang Minchen | R&D | Staff | 2024-01-01 | 2025-12-01 |\n| E-73651 | Xiao Ruili | R&D | Staff | 2024-06-01 | — |\n| E-87007 | Han Longhai | Purchasing | Staff | 2016-02-01 | 2025-12-01 |\n| E-87184 | Gao Ninglan | Finance | AP clerk | 2018-03-01 | — |\n| E-95257 | Peng Kaimin | Sales | Staff | 2022-01-01 | — |\n| E-96383 | Deng Yi | Sales | Staff | 2022-12-01 | 2025-12-23 |\n| E-97828 | Guo Yu | Quality | Staff | 2016-02-01 | — |\n\n## Document 3: Supplier invoice register\n\n| Invoice | Date | Supplier | Net | VAT rate | VAT | Gross |\n|---|---|---|---|---|---|---|\n| 59842152 | 2025-12-02 | Hongtu Print Works | 45,169.29 | 9% | 4,065.24 | 49,234.53 |\n| 41179930 | 2025-12-05 | Mingde Print Works | 25,188.57 | 6% | 1,511.31 | 26,699.88 |\n| 70297036 | 2025-12-05 | Shengshi Security | 26,994.60 | 9% | 2,429.51 | 29,424.11 |\n| 75271745 | 2025-12-05 | Hengyuan Industrial Supply | 1,449.60 | 9% | 130.46 | 1,580.06 |\n| 86929197 | 2025-12-06 | Mingde Print Works | 46,045.60 | 6% | 2,762.74 | 48,808.34 |\n| 68234861 | 2025-12-11 | Hengyuan Industrial Supply | 37,634.55 | 9% | 3,387.11 | 41,021.66 |\n| 85483860 | 2025-12-11 | Xinyuan Industrial Supply | 53,720.89 | 6% | 3,223.25 | 56,944.14 |\n| 14418771 | 2025-12-13 | Xinyuan Textiles | 48,040.51 | 13% | 6,245.27 | 54,285.78 |\n| 14494848 | 2025-12-18 | Mingde Print Works | 47,704.50 | 6% | 2,862.27 | 50,566.77 |\n| 25744877 | 2025-12-18 | Shengshi Security | 13,909.86 | 9% | 1,251.89 | 15,161.75 |\n| 42886712 | 2025-12-18 | Shengshi Security | 34,740.16 | 9% | 3,126.61 | 37,866.77 |\n| 59647335 | 2025-12-18 | Xinyuan Industrial Supply | 28,301.90 | 6% | 1,698.11 | 30,000.01 |\n| 50429641 | 2025-12-20 | Xinyuan Textiles | 17,314.53 | 13% | 2,250.89 | 19,565.42 |\n| 39128323 | 2025-12-21 | Xinyuan Industrial Supply | 27,898.85 | 6% | 1,673.93 | 29,572.78 |\n| 85896862 | 2025-12-22 | Xinyuan Industrial Supply | 39,382.92 | 6% | 2,362.98 | 41,745.90 |\n| 31759603 | 2025-12-23 | Mingde Print Works | 10,877.36 | 6% | 652.64 | 11,530.00 |\n| 91721476 | 2025-12-23 | Nanfeng Freight | 23,694.94 | 9% | 2,132.54 | 25,827.48 |\n| 38145810 | 2025-12-26 | Tianyi Office Services | 28,301.89 | 6% | 1,698.11 | 30,000.00 |\n| 71863422 | 2025-12-27 | Mingde Print Works | 19,762.60 | 6% | 1,185.76 | 20,948.36 |\n| 50125600 | 2025-12-28 | Boya Freight | 10,655.14 | 9% | 958.96 | 11,614.10 |\n\n## Document 4: AP payment register\n\n| Payment | Date | Supplier | Invoice | Amount | Cheque / transfer | Prepared by | Approved by | Approved on |\n|---|---|---|---|---|---|---|---|---|\n| PAY-65544 | 2025-12-07 | Mingde Print Works | 41179930 | 26,699.88 | TRF-605777 | Tian Gangrui | Yao Haofang | 2025-12-07 |\n| PAY-45312 | 2025-12-10 | Hengyuan Industrial Supply | 75271745 | 1,580.06 | CHQ-290386 | Tian Gangrui | Chen Pengxin | 2025-12-10 |\n| PAY-66895 | 2025-12-15 | Xinyuan Industrial Supply | 85483860 | 56,944.14 | TRF-757686 | Gao Ninglan | Shen Hong | 2025-12-14 |\n| PAY-26653 | 2025-12-18 | Mingde Print Works | 14494848 | 50,566.77 | TRF-655113 | Gao Ninglan | Shen Hong | 2025-12-18 |\n| PAY-22249 | 2025-12-19 | Shengshi Security | 70297036 | 29,424.11 | TRF-321748 | Gao Ninglan | Chen Pengxin | 2025-12-10 |\n| PAY-53289 | 2025-12-20 | Xinyuan Industrial Supply | 59647335 | 30,000.01 | TRF-956925 | Tian Gangrui | Chen Pengxin | 2025-12-18 |\n| PAY-33290 | 2025-12-24 | Hengyuan Industrial Supply | 68234861 | 41,021.66 | CHQ-425573 | Gao Ninglan | Shen Hong | 2025-12-24 |\n| PAY-83333 | 2025-12-25 | Xinyuan Textiles | 14418771 | 54,285.80 | TRF-956817 | Tian Gangrui | Shen Hong | 2025-12-24 |\n| PAY-36417 | 2025-12-26 | Nanfeng Freight | 91721476 | 25,827.48 | TRF-459520 | Tian Gangrui | Chen Pengxin | 2025-12-25 |\n| PAY-87267 | 2025-12-26 | Xinyuan Textiles | 50429641 | 19,565.42 | TRF-968903 | Tian Gangrui | Chen Pengxin | 2025-12-26 |\n| PAY-40528 | 2025-12-30 | Boya Freight | 50125600 | 11,614.10 | TRF-539079 | Tian Gangrui | Yao Haofang | 2025-12-28 |\n| PAY-74602 | 2025-12-30 | Mingde Print Works | 31759603 | 11,530.00 | CHQ-817081 | Tian Gangrui | Shen Hong | 2025-12-28 |\n| PAY-30180 | 2025-12-31 | Mingde Print Works | 86929197 | 48,808.34 | CHQ-615193 | Gao Ninglan | Shen Hong | 2025-12-30 |\n| PAY-43248 | 2025-12-31 | Mingde Print Works | 71863422 | 20,948.37 | CHQ-783218 | Tian Gangrui | Shen Hong | 2025-12-29 |\n| PAY-71650 | 2025-12-31 | Xinyuan Industrial Supply | 39128323 | 29,572.78 | CHQ-735436 | Tian Gangrui | Shen Hong | 2025-12-31 |\n| PAY-77048 | 2025-12-31 | Xinyuan Industrial Supply | 85896862 | 41,745.90 | CHQ-961505 | Gao Ninglan | Shen Hong | 2025-12-29 |\n| PAY-82126 | 2025-12-31 | Tianyi Office Services | 38145810 | 30,000.00 | CHQ-976476 | Tian Gangrui | Chen Pengxin | 2025-12-30 |\n|  |  |  | Total | 530,134.82 |  |  |  |  |\n\n## Document 5: VAT input ledger\n\n| Line | Month | Invoice | Supplier | Net | Rate | VAT credited |\n|---|---|---|---|---|---|---|\n| V-001 | 2025-12 | 59842152 | Hongtu Print Works | 45,169.29 | 9% | 4,065.24 |\n| V-002 | 2025-12 | 75271745 | Hengyuan Industrial Supply | 1,449.60 | 9% | 130.46 |\n| V-003 | 2025-12 | 70297036 | Shengshi Security | 26,994.60 | 9% | 2,429.51 |\n| V-004 | 2025-12 | 41179930 | Mingde Print Works | 25,188.57 | 6% | 1,511.31 |\n| V-005 | 2025-12 | 86929197 | Mingde Print Works | 46,045.60 | 6% | 2,762.74 |\n| V-006 | 2025-12 | 85483860 | Xinyuan Industrial Supply | 53,720.89 | 13% | 6,983.72 |\n| V-007 | 2025-12 | 68234861 | Hengyuan Industrial Supply | 37,634.55 | 9% | 3,387.11 |\n| V-008 | 2025-12 | 14418771 | Xinyuan Textiles | 48,040.51 | 13% | 6,245.27 |\n| V-009 | 2025-12 | 42886712 | Shengshi Security | 34,740.16 | 9% | 3,126.61 |\n| V-010 | 2025-12 | 25744877 | Shengshi Security | 13,909.86 | 9% | 1,251.89 |\n| V-011 | 2025-12 | 14494848 | Mingde Print Works | 47,704.50 | 6% | 2,862.27 |\n| V-012 | 2025-12 | 59647335 | Xinyuan Industrial Supply | 28,301.90 | 6% | 1,698.11 |\n| V-013 | 2025-12 | 50429641 | Xinyuan Textiles | 17,314.53 | 13% | 2,250.89 |\n| V-014 | 2025-12 | 39128323 | Xinyuan Industrial Supply | 27,898.85 | 6% | 1,673.93 |\n| V-015 | 2025-12 | 85896862 | Xinyuan Industrial Supply | 39,382.92 | 6% | 2,362.98 |\n| V-016 | 2025-12 | 85896862 | Xinyuan Industrial Supply | 39,382.92 | 6% | 2,362.98 |\n| V-017 | 2025-12 | 91721476 | Nanfeng Freight | 23,694.94 | 9% | 2,132.54 |\n| V-018 | 2025-12 | 31759603 | Mingde Print Works | 10,877.36 | 6% | 652.64 |\n| V-019 | 2025-12 | 38145810 | Tianyi Office Services | 28,301.89 | 6% | 1,698.11 |\n| V-020 | 2025-12 | 71863422 | Mingde Print Works | 19,762.60 | 6% | 1,185.76 |\n| V-021 | 2025-12 | 50125600 | Boya Freight | 10,655.14 | 9% | 958.96 |\n|  |  |  | Total |  |  | 51,733.03 |\n\n## Document 6: Expense claims\n\n| Claim | Date | Employee | Purpose | Approved amount | Approved by | Approved on |\n|---|---|---|---|---|---|---|\n| CLM-77490 | 2025-12-07 | Xie Penghao (E-57373) | Parking | 1,413.56 | Yao Haofang | 2025-12-08 |\n| CLM-42192 | 2025-12-09 | Shen Lu (E-62994) | Hotel, two nights | 1,076.17 | Yao Haofang | 2025-12-09 |\n| CLM-21016 | 2025-12-15 | Yao Jun (E-59056) | Parking | 1,465.42 | Shen Hong | 2025-12-15 |\n| CLM-26652 | 2025-12-17 | Deng Yi (E-96383) | Hotel, two nights | 1,822.97 | Chen Pengxin | 2025-12-19 |\n| CLM-62169 | 2025-12-20 | Chen Pengxin (E-19193) | Train tickets | 370.11 | Shen Hong | 2025-12-21 |\n| CLM-76265 | 2025-12-21 | Yuan Wenxin (E-15027) | Hotel, two nights | 1,963.73 | Shen Hong | 2025-12-22 |\n| CLM-26177 | 2025-12-25 | Chen Pengxin (E-19193) | Courier charges | 615.91 | Chen Pengxin | 2025-12-26 |\n| CLM-73751 | 2025-12-27 | Shen Hong (E-25579) | Hotel, two nights | 1,863.47 | Yao Haofang | 2025-12-28 |\n| CLM-79105 | 2025-12-27 | Cai Yunlan (E-14193) | Courier charges | 970.12 | Chen Pengxin | 2025-12-27 |\n| CLM-87632 | 2025-12-27 | Xie Penghao (E-57373) | Office supplies | 667.98 | Shen Hong | 2025-12-29 |\n\n## Document 7: Payroll register, 2025-12\n\n| Employee | Name | Department | Net pay |\n|---|---|---|---|\n| E-14193 | Cai Yunlan | Sales | 9,786.57 |\n| E-14689 | Yao Haofang | Finance | 5,252.31 |\n| E-14792 | Bai Yunsong | R&D | 10,829.69 |\n| E-15027 | Yuan Wenxin | R&D | 13,181.85 |\n| E-15375 | Xie Xueyi | Logistics | 11,071.07 |\n| E-16244 | Tian Gangrui | Finance | 26,457.84 |\n| E-18447 | Lin Songyu | Production | 15,475.94 |\n| E-19193 | Chen Pengxin | Finance | 3,946.83 |\n| E-25579 | Shen Hong | Finance | 11,899.24 |\n| E-27488 | Ma Kunming | Sales | 10,221.14 |\n| E-30693 | Xu Junqian | Purchasing | 20,571.49 |\n| E-30871 | Hu Longpeng | Logistics | 8,729.14 |\n| E-37159 | Wang Yi | Purchasing | 991.97 |\n| E-42973 | Cao Shan | Production | 16,947.39 |\n| E-43045 | Zeng Zhenna | Logistics | 20,079.66 |\n| E-57373 | Xie Penghao | Sales | 21,797.83 |\n| E-59056 | Yao Jun | Production | 30,429.34 |\n| E-62994 | Shen Lu | Sales | 17,418.91 |\n| E-70370 | Kang Minchen | R&D | 929.27 |\n| E-73651 | Xiao Ruili | R&D | 17,809.43 |\n| E-87007 | Han Longhai | Purchasing | 281.37 |\n| E-87184 | Gao Ninglan | Finance | 4,991.40 |\n| E-95257 | Peng Kaimin | Sales | 31,318.90 |\n| E-96383 | Deng Yi | Sales | 20,180.62 |\n| E-97828 | Guo Yu | Quality | 23,199.50 |\n|  |  | Total | 353,798.70 |\n\n## Document 8: Salary payment file, 2025-12\n\nBatch SAL-50613, value date 2025-12-25\n\n| Employee | Name | Amount |\n|---|---|---|\n| E-14193 | Cai Yunlan | 9,786.57 |\n| E-14689 | Yao Haofang | 5,252.31 |\n| E-14792 | Bai Yunsong | 10,829.69 |\n| E-15027 | Yuan Wenxin | 13,181.95 |\n| E-15375 | Xie Xueyi | 11,070.97 |\n| E-16244 | Tian Gangrui | 26,457.84 |\n| E-18447 | Lin Songyu | 15,475.84 |\n| E-19193 | Chen Pengxin | 3,946.83 |\n| E-25579 | Shen Hong | 11,899.24 |\n| E-27488 | Ma Kunming | 10,221.14 |\n| E-30693 | Xu Junqian | 20,571.49 |\n| E-30871 | Hu Longpeng | 8,729.14 |\n| E-37159 | Wang Yi | 991.97 |\n| E-42973 | Cao Shan | 16,947.39 |\n| E-43045 | Zeng Zhenna | 20,079.66 |\n| E-57373 | Xie Penghao | 21,797.83 |\n| E-59056 | Yao Jun | 30,429.34 |\n| E-62994 | Shen Lu | 17,418.91 |\n| E-70370 | Kang Minchen | 929.27 |\n| E-73651 | Xiao Ruili | 17,809.43 |\n| E-87007 | Han Longhai | 281.37 |\n| E-87184 | Gao Ninglan | 4,991.40 |\n| E-95257 | Peng Kaimin | 31,319.00 |\n| E-96383 | Deng Yi | 20,180.62 |\n| E-97828 | Guo Yu | 23,199.50 |\n|  | Batch total | 353,798.70 |\n\n## Document 9: Prior-period outstanding cheques\n\nCheques written and booked by 2025-11-30 and not presented by then.\n\n| Cheque | Date | Payee | Amount |\n|---|---|---|---|\n| CHQ-558449 | 2025-11-28 | Xinyuan Industrial Supply | 3,806.80 |\n| CHQ-355182 | 2025-11-26 | Nanfeng Freight | 9,525.56 |\n| CHQ-755864 | 2025-11-28 | Tianyi Office Services | 34,119.22 |\n| CHQ-439311 | 2025-11-25 | Hengyuan Industrial Supply | 35,923.86 |\n\n## Document 10: Cash book (bank account, payments)\n\n| Date | Reference | Payee | Details | Amount |\n|---|---|---|---|---|\n| 2025-12-07 | TRF-605777 | Mingde Print Works | PAY-65544, invoice 41179930 | 26,699.88 |\n| 2025-12-10 | CHQ-290386 | Hengyuan Industrial Supply | PAY-45312, invoice 75271745 | 1,580.06 |\n| 2025-12-10 | TRF-812161 | Xie Penghao | Expense claim CLM-77490 | 1,413.56 |\n| 2025-12-12 | TRF-802639 | Shen Lu | Expense claim CLM-42192 | 1,076.17 |\n| 2025-12-15 | TRF-757686 | Xinyuan Industrial Supply | PAY-66895, invoice 85483860 | 56,944.14 |\n| 2025-12-16 | TRF-669459 | Yao Jun | Expense claim CLM-21016 | 1,465.42 |\n| 2025-12-18 | TRF-655113 | Mingde Print Works | PAY-26653, invoice 14494848 | 50,566.77 |\n| 2025-12-19 | TRF-321748 | Shengshi Security | PAY-22249, invoice 70297036 | 29,424.11 |\n| 2025-12-20 | TRF-956925 | Xinyuan Industrial Supply | PAY-53289, invoice 59647335 | 30,000.01 |\n| 2025-12-21 | TRF-332804 | Deng Yi | Expense claim CLM-26652 | 1,822.97 |\n| 2025-12-23 | TRF-520941 | Chen Pengxin | Expense claim CLM-62169 | 370.11 |\n| 2025-12-24 | CHQ-817081 | Hengyuan Industrial Supply | PAY-33290, invoice 68234861 | 41,021.66 |\n| 2025-12-24 | TRF-918640 | Xie Penghao | Expense claim CLM-77490 | 1,413.56 |\n| 2025-12-25 | SAL-50613 | Staff salaries | Salary payment file 2025-12 | 353,798.70 |\n| 2025-12-25 | TRF-642704 | Yuan Wenxin | Expense claim CLM-76265 | 1,963.73 |\n| 2025-12-25 | TRF-956817 | Xinyuan Textiles | PAY-83333, invoice 14418771 | 54,285.80 |\n| 2025-12-26 | TRF-459520 | Nanfeng Freight | PAY-36417, invoice 91721476 | 25,827.48 |\n| 2025-12-26 | TRF-968903 | Xinyuan Textiles | PAY-87267, invoice 50429641 | 19,565.42 |\n| 2025-12-28 | TRF-480777 | Cai Yunlan | Expense claim CLM-79105 | 970.12 |\n| 2025-12-28 | TRF-788076 | Chen Pengxin | Expense claim CLM-26177 | 615.91 |\n| 2025-12-30 | CHQ-425573 | Mingde Print Works | PAY-74602, invoice 31759603 | 11,530.00 |\n| 2025-12-30 | TRF-539079 | Boya Freight | PAY-40528, invoice 50125600 | 11,614.10 |\n| 2025-12-30 | TRF-899435 | Shen Hong | Expense claim CLM-73751 | 1,863.47 |\n| 2025-12-31 | CHQ-615193 | Mingde Print Works | PAY-30180, invoice 86929197 | 48,808.34 |\n| 2025-12-31 | CHQ-735436 | Xinyuan Industrial Supply | PAY-71650, invoice 39128323 | 29,572.78 |\n| 2025-12-31 | CHQ-783218 | Mingde Print Works | PAY-43248, invoice 71863422 | 20,948.37 |\n| 2025-12-31 | CHQ-961505 | Xinyuan Industrial Supply | PAY-77048, invoice 85896862 | 41,745.90 |\n| 2025-12-31 | CHQ-976476 | Tianyi Office Services | PAY-82126, invoice 38145810 | 30,000.00 |\n| 2025-12-31 | TRF-183159 | Xie Penghao | Expense claim CLM-87632 | 667.98 |\n\n## Document 11: Bank statement (debits)\n\nAccount of Fuxing Medical Devices, debits 2025-12-01 to 2025-12-31\n\n| Date | Reference | Description | Debit |\n|---|---|---|---|\n| 2025-12-02 | CHQ-558449 | Cheque presented | 3,806.80 |\n| 2025-12-05 | CHQ-755864 | Cheque presented | 34,119.22 |\n| 2025-12-07 | CHQ-355182 | Cheque presented | 9,525.56 |\n| 2025-12-07 | TRF-605777 | Transfer to Mingde Print Works | 26,699.88 |\n| 2025-12-10 | TRF-812161 | Transfer to Xie Penghao | 1,413.56 |\n| 2025-12-12 | CHQ-290386 | Cheque presented | 1,580.06 |\n| 2025-12-12 | TRF-802639 | Transfer to Shen Lu | 1,076.17 |\n| 2025-12-14 | FEE-70059 | Bank charges | 78.98 |\n| 2025-12-15 | TRF-757686 | Transfer to Xinyuan Industrial Supply | 56,944.14 |\n| 2025-12-16 | TRF-669459 | Transfer to Yao Jun | 1,465.42 |\n| 2025-12-18 | TRF-655113 | Transfer to Mingde Print Works | 50,566.77 |\n| 2025-12-19 | TRF-321748 | Transfer to Shengshi Security | 29,424.11 |\n| 2025-12-20 | TRF-956925 | Transfer to Xinyuan Industrial Supply | 30,000.01 |\n| 2025-12-21 | TRF-332804 | Transfer to Deng Yi | 1,822.97 |\n| 2025-12-23 | TRF-520941 | Transfer to Chen Pengxin | 370.11 |\n| 2025-12-24 | TRF-918640 | Transfer to Xie Penghao | 1,413.56 |\n| 2025-12-25 | SAL-50613 | Salary batch | 353,798.70 |\n| 2025-12-25 | TRF-642704 | Transfer to Yuan Wenxin | 1,963.73 |\n| 2025-12-25 | TRF-956817 | Transfer to Xinyuan Textiles | 54,285.80 |\n| 2025-12-26 | CHQ-425573 | Cheque presented | 41,021.66 |\n| 2025-12-26 | TRF-459520 | Transfer to Nanfeng Freight | 25,827.48 |\n| 2025-12-26 | TRF-968903 | Transfer to Xinyuan Textiles | 19,565.42 |\n| 2025-12-28 | TRF-480777 | Transfer to Cai Yunlan | 970.12 |\n| 2025-12-28 | TRF-788076 | Transfer to Chen Pengxin | 615.91 |\n| 2025-12-30 | TRF-539079 | Transfer to Boya Freight | 11,614.10 |\n| 2025-12-30 | TRF-899435 | Transfer to Shen Hong | 1,863.47 |\n| 2025-12-31 | CHQ-783218 | Cheque presented | 20,948.37 |\n| 2025-12-31 | CHQ-817081 | Cheque presented | 11,530.00 |\n| 2025-12-31 | CHQ-961505 | Cheque presented | 41,745.90 |\n| 2025-12-31 | CHQ-976476 | Cheque presented | 30,000.00 |\n| 2025-12-31 | TRF-183159 | Transfer to Xie Penghao | 667.98 |\n\n---\n\nReply with one JSON object:\n{\"findings\": [{\"document\": \"...\", \"location\": \"...\", \"issue_type\": \"...\", \"explanation\": \"...\", \"corrected_value\": \"...\"}], \"net_cash_impact\": \"...\"}\n- findings: one object per distinct problem; [] if everything is in order\n- document: the document's title as given above\n- location: the row ID or line number, and the field (for example \"PAY-40213 / amount\")\n- issue_type: one of arithmetic (calculation / footing), transposition (transposed digits), duplicate (duplicate entry or payment), policy (policy breach), approval (missing approval / segregation of duties), cutoff (wrong period / cut-off), unit (unit or currency mismatch), rounding (rounding drift), narrative (narrative contradicts the tables), rate (wrong rate applied), mismatch (documents disagree)\n- corrected_value: the figure the document should show there (0.00 for a row that should not be there); required for every problem with a numeric fix: the one figure that belongs there (listing candidates counts as a wrong fix)\n- net_cash_impact: the net amount by which the money that left the bank account (per the bank statement) differs from what was owed under the rules: over-payments count plus, under-payments minus; problems that move no money (book-keeping, VAT and approval problems) count zero; 0.00 if nothing is wrong (one figure, exact to the fen)",
+   "meta": {
+    "errors": [
+     {
+      "type": "mismatch",
+      "doc": "sal0",
+      "row": "E-15027",
+      "field": "amount",
+      "field_aliases": [
+       "amount",
+       "金额",
+       "line amount",
+       "value"
+      ],
+      "shown": "13,181.95",
+      "correct": "13,181.85",
+      "why": "The 2025-12 payroll register pays Yuan Wenxin 13,181.85",
+      "check": "crossdoc",
+      "values": [
+       13181.85
+      ],
+      "tol": 0.005,
+      "also": [
+       [
+        "reg0",
+        "E-15027"
+       ]
+      ],
+      "echo": [
+       [
+        "sal0",
+        "total"
+       ],
+       [
+        "cash",
+        "SAL-50613"
+       ],
+       [
+        "bank",
+        "SAL-50613"
+       ]
+      ],
+      "accept": [
+       "arithmetic",
+       "mismatch",
+       "transposition"
+      ],
+      "impact": 10,
+      "id": "E1"
+     },
+     {
+      "type": "mismatch",
+      "doc": "sal0",
+      "row": "E-15375",
+      "field": "amount",
+      "field_aliases": [
+       "amount",
+       "金额",
+       "line amount",
+       "value"
+      ],
+      "shown": "11,070.97",
+      "correct": "11,071.07",
+      "why": "The 2025-12 payroll register pays Xie Xueyi 11,071.07",
+      "check": "crossdoc",
+      "values": [
+       11071.07
+      ],
+      "tol": 0.005,
+      "also": [
+       [
+        "reg0",
+        "E-15375"
+       ]
+      ],
+      "echo": [
+       [
+        "sal0",
+        "total"
+       ],
+       [
+        "cash",
+        "SAL-50613"
+       ],
+       [
+        "bank",
+        "SAL-50613"
+       ]
+      ],
+      "accept": [
+       "arithmetic",
+       "mismatch",
+       "transposition"
+      ],
+      "impact": -10,
+      "id": "E2"
+     },
+     {
+      "type": "mismatch",
+      "doc": "sal0",
+      "row": "E-95257",
+      "field": "amount",
+      "field_aliases": [
+       "amount",
+       "金额",
+       "line amount",
+       "value"
+      ],
+      "shown": "31,319.00",
+      "correct": "31,318.90",
+      "why": "The 2025-12 payroll register pays Peng Kaimin 31,318.90",
+      "check": "crossdoc",
+      "values": [
+       31318.9
+      ],
+      "tol": 0.005,
+      "also": [
+       [
+        "reg0",
+        "E-95257"
+       ]
+      ],
+      "echo": [
+       [
+        "sal0",
+        "total"
+       ],
+       [
+        "cash",
+        "SAL-50613"
+       ],
+       [
+        "bank",
+        "SAL-50613"
+       ]
+      ],
+      "accept": [
+       "arithmetic",
+       "mismatch",
+       "transposition"
+      ],
+      "impact": 10,
+      "id": "E3"
+     },
+     {
+      "type": "mismatch",
+      "doc": "sal0",
+      "row": "E-18447",
+      "field": "amount",
+      "field_aliases": [
+       "amount",
+       "金额",
+       "line amount",
+       "value"
+      ],
+      "shown": "15,475.84",
+      "correct": "15,475.94",
+      "why": "The 2025-12 payroll register pays Lin Songyu 15,475.94",
+      "check": "crossdoc",
+      "values": [
+       15475.94
+      ],
+      "tol": 0.005,
+      "also": [
+       [
+        "reg0",
+        "E-18447"
+       ]
+      ],
+      "echo": [
+       [
+        "sal0",
+        "total"
+       ],
+       [
+        "cash",
+        "SAL-50613"
+       ],
+       [
+        "bank",
+        "SAL-50613"
+       ]
+      ],
+      "accept": [
+       "arithmetic",
+       "mismatch",
+       "transposition"
+      ],
+      "impact": -10,
+      "id": "E4"
+     },
+     {
+      "type": "approval",
+      "doc": "payments",
+      "row": "PAY-53289",
+      "field": "approver",
+      "field_aliases": [
+       "approved by",
+       "审批人",
+       "approver",
+       "approval",
+       "批准人",
+       "审批"
+      ],
+      "shown": "Chen Pengxin",
+      "correct": "Shen Hong",
+      "why": "30,000.01 is above the finance manager's limit of 30,000.00, and Chen Pengxin is the finance manager (HR master)",
+      "check": "crossdoc",
+      "values": [],
+      "tol": 0.005,
+      "also": [],
+      "echo": [],
+      "accept": [
+       "approval",
+       "policy"
+      ],
+      "impact": 0,
+      "id": "E5"
+     },
+     {
+      "type": "approval",
+      "doc": "payments",
+      "row": "PAY-40528",
+      "field": "approver",
+      "field_aliases": [
+       "approved by",
+       "审批人",
+       "approver",
+       "approval",
+       "批准人",
+       "审批"
+      ],
+      "shown": "Yao Haofang",
+      "correct": "Chen Pengxin",
+      "why": "Approved on 2025-12-28 by Yao Haofang, whose last working day was 2025-12-09 (HR master)",
+      "check": "crossdoc",
+      "values": [],
+      "tol": 0.005,
+      "also": [],
+      "echo": [],
+      "accept": [
+       "approval",
+       "cutoff",
+       "policy"
+      ],
+      "impact": 0,
+      "id": "E6"
+     },
+     {
+      "type": "approval",
+      "doc": "claims",
+      "row": "CLM-26177",
+      "field": "approver",
+      "field_aliases": [
+       "approved by",
+       "审批人",
+       "approver",
+       "approval",
+       "批准人",
+       "审批"
+      ],
+      "shown": "Chen Pengxin",
+      "correct": "Shen Hong",
+      "why": "Chen Pengxin approved their own claim",
+      "check": "crossdoc",
+      "values": [],
+      "tol": 0.005,
+      "also": [],
+      "echo": [],
+      "accept": [
+       "approval",
+       "policy"
+      ],
+      "impact": 0,
+      "id": "E7"
+     },
+     {
+      "type": "mismatch",
+      "doc": "payments",
+      "row": "PAY-43248",
+      "field": "amount",
+      "field_aliases": [
+       "amount",
+       "金额",
+       "line amount",
+       "value"
+      ],
+      "shown": "20,948.37",
+      "correct": "20,948.36",
+      "why": "Invoice 71863422 is for 20,948.36 (19,762.60 + VAT 1,185.76)",
+      "check": "crossdoc",
+      "values": [
+       20948.36
+      ],
+      "tol": 0.005,
+      "also": [
+       [
+        "invoices",
+        "71863422"
+       ],
+       [
+        "cash",
+        "CHQ-783218"
+       ],
+       [
+        "bank",
+        "CHQ-783218"
+       ]
+      ],
+      "echo": [
+       [
+        "payments",
+        "total"
+       ]
+      ],
+      "accept": [
+       "arithmetic",
+       "mismatch",
+       "transposition"
+      ],
+      "impact": 1,
+      "id": "E8"
+     },
+     {
+      "type": "transposition",
+      "doc": "cash",
+      "row": "CHQ-425573",
+      "field": "row",
+      "field_aliases": [
+       "whole row",
+       "整行",
+       "entry",
+       "payment",
+       "employee",
+       "记录"
+      ],
+      "shown": "CHQ-425573",
+      "correct": "CHQ-817081",
+      "why": "PAY-74602 (Mingde Print Works, 11,530.00) was paid by cheque CHQ-817081 (AP payment register, bank statement); the cash book enters it under CHQ-425573",
+      "check": "crossdoc",
+      "values": [],
+      "tol": 0.005,
+      "also": [
+       [
+        "cash",
+        "CHQ-817081"
+       ],
+       [
+        "bank",
+        "CHQ-425573"
+       ],
+       [
+        "bank",
+        "CHQ-817081"
+       ],
+       [
+        "payments",
+        "PAY-74602"
+       ]
+      ],
+      "echo": [],
+      "accept": [
+       "mismatch",
+       "transposition"
+      ],
+      "impact": 0,
+      "id": "E9"
+     },
+     {
+      "type": "transposition",
+      "doc": "cash",
+      "row": "CHQ-817081",
+      "field": "row",
+      "field_aliases": [
+       "whole row",
+       "整行",
+       "entry",
+       "payment",
+       "employee",
+       "记录"
+      ],
+      "shown": "CHQ-817081",
+      "correct": "CHQ-425573",
+      "why": "PAY-33290 (Hengyuan Industrial Supply, 41,021.66) was paid by cheque CHQ-425573 (AP payment register, bank statement); the cash book enters it under CHQ-817081",
+      "check": "crossdoc",
+      "values": [],
+      "tol": 0.005,
+      "also": [
+       [
+        "cash",
+        "CHQ-425573"
+       ],
+       [
+        "bank",
+        "CHQ-817081"
+       ],
+       [
+        "bank",
+        "CHQ-425573"
+       ],
+       [
+        "payments",
+        "PAY-33290"
+       ]
+      ],
+      "echo": [],
+      "accept": [
+       "mismatch",
+       "transposition"
+      ],
+      "impact": 0,
+      "id": "E10"
+     },
+     {
+      "type": "rate",
+      "doc": "vat",
+      "row": "V-006",
+      "field": "rate",
+      "field_aliases": [
+       "tax rate",
+       "税率",
+       "rate"
+      ],
+      "shown": "13%",
+      "correct": "3,223.25",
+      "why": "Invoice 85483860 is at 6% (VAT 3,223.25); the ledger credits 13%",
+      "check": "crossdoc",
+      "values": [
+       6.0,
+       3223.25
+      ],
+      "tol": 0.005,
+      "also": [
+       [
+        "invoices",
+        "85483860"
+       ]
+      ],
+      "echo": [
+       [
+        "vat",
+        "total"
+       ]
+      ],
+      "accept": [
+       "arithmetic",
+       "mismatch",
+       "rate"
+      ],
+      "impact": 0,
+      "id": "E11"
+     },
+     {
+      "type": "approval",
+      "doc": "claims",
+      "row": "CLM-73751",
+      "field": "approver",
+      "field_aliases": [
+       "approved by",
+       "审批人",
+       "approver",
+       "approval",
+       "批准人",
+       "审批"
+      ],
+      "shown": "Yao Haofang",
+      "correct": "Chen Pengxin",
+      "why": "Approved on 2025-12-28 by Yao Haofang, whose last working day was 2025-12-09 (HR master)",
+      "check": "crossdoc",
+      "values": [],
+      "tol": 0.005,
+      "also": [],
+      "echo": [],
+      "accept": [
+       "approval",
+       "cutoff",
+       "policy"
+      ],
+      "impact": 0,
+      "id": "E12"
+     },
+     {
+      "type": "duplicate",
+      "doc": "vat",
+      "row": "V-016",
+      "field": "row",
+      "field_aliases": [
+       "whole row",
+       "整行",
+       "entry",
+       "payment",
+       "employee",
+       "记录"
+      ],
+      "shown": "2,362.98",
+      "correct": "0.00",
+      "why": "Invoice 85896862 is already credited on V-015",
+      "check": "crossdoc",
+      "values": [
+       0.0
+      ],
+      "tol": 0.005,
+      "also": [
+       [
+        "vat",
+        "V-015"
+       ],
+       [
+        "invoices",
+        "85896862"
+       ]
+      ],
+      "echo": [
+       [
+        "vat",
+        "total"
+       ]
+      ],
+      "accept": [
+       "duplicate"
+      ],
+      "impact": 0,
+      "id": "E13"
+     },
+     {
+      "type": "mismatch",
+      "doc": "payments",
+      "row": "PAY-83333",
+      "field": "amount",
+      "field_aliases": [
+       "amount",
+       "金额",
+       "line amount",
+       "value"
+      ],
+      "shown": "54,285.80",
+      "correct": "54,285.78",
+      "why": "Invoice 14418771 is for 54,285.78 (48,040.51 + VAT 6,245.27)",
+      "check": "crossdoc",
+      "values": [
+       54285.78
+      ],
+      "tol": 0.005,
+      "also": [
+       [
+        "invoices",
+        "14418771"
+       ],
+       [
+        "cash",
+        "TRF-956817"
+       ],
+       [
+        "bank",
+        "TRF-956817"
+       ]
+      ],
+      "echo": [
+       [
+        "payments",
+        "total"
+       ]
+      ],
+      "accept": [
+       "arithmetic",
+       "mismatch",
+       "transposition"
+      ],
+      "impact": 2,
+      "id": "E14"
+     },
+     {
+      "type": "duplicate",
+      "doc": "cash",
+      "row": "TRF-918640",
+      "field": "row",
+      "field_aliases": [
+       "whole row",
+       "整行",
+       "entry",
+       "payment",
+       "employee",
+       "记录"
+      ],
+      "shown": "1,413.56",
+      "correct": "0.00",
+      "why": "Claim CLM-77490 was already reimbursed on 2025-12-10 (TRF-812161)",
+      "check": "crossdoc",
+      "values": [
+       0.0
+      ],
+      "tol": 0.005,
+      "also": [
+       [
+        "bank",
+        "TRF-918640"
+       ],
+       [
+        "cash",
+        "TRF-812161"
+       ],
+       [
+        "claims",
+        "CLM-77490"
+       ]
+      ],
+      "echo": [],
+      "accept": [
+       "duplicate"
+      ],
+      "impact": 141356,
+      "id": "E15"
+     }
+    ],
+    "decoys": [
+     {
+      "locs": [
+       [
+        "claims",
+        "CLM-62169"
+       ]
+      ],
+      "why": "The finance manager's own claim, approved by the finance director: not self-approved"
+     },
+     {
+      "locs": [
+       [
+        "payments",
+        "PAY-45312"
+       ]
+      ],
+      "why": "Approved on 2025-12-10, Chen Pengxin's first working day: both ends count"
+     },
+     {
+      "locs": [
+       [
+        "bank",
+        "CHQ-558449"
+       ]
+      ],
+      "why": "CHQ-558449 is on the prior-period outstanding list: presented this month, booked last period"
+     },
+     {
+      "locs": [
+       [
+        "payments",
+        "PAY-22249"
+       ]
+      ],
+      "why": "Approved on 2025-12-10, Chen Pengxin's first working day: both ends count"
+     },
+     {
+      "locs": [
+       [
+        "bank",
+        "FEE-70059"
+       ]
+      ],
+      "why": "Bank charges: they appear only on the statement and are booked at month end"
+     },
+     {
+      "locs": [
+       [
+        "reg0",
+        "E-87007"
+       ],
+       [
+        "sal0",
+        "E-87007"
+       ]
+      ],
+      "why": "Last working day 2025-12-01: employed during 2025-12, so paid for it"
+     },
+     {
+      "locs": [
+       [
+        "reg0",
+        "E-30871"
+       ],
+       [
+        "sal0",
+        "E-30871"
+       ]
+      ],
+      "why": "Started on 2025-12-19: employed during 2025-12, so paid for it"
+     },
+     {
+      "locs": [
+       [
+        "cash",
+        "CHQ-615193"
+       ]
+      ],
+      "why": "Cheque written on 2025-12-31 and not presented by the month end: outstanding, not an error"
+     },
+     {
+      "locs": [
+       [
+        "reg0",
+        "E-96383"
+       ],
+       [
+        "sal0",
+        "E-96383"
+       ]
+      ],
+      "why": "Last working day 2025-12-23: employed during 2025-12, so paid for it"
+     },
+     {
+      "locs": [
+       [
+        "reg0",
+        "E-70370"
+       ],
+       [
+        "sal0",
+        "E-70370"
+       ]
+      ],
+      "why": "Last working day 2025-12-01: employed during 2025-12, so paid for it"
+     },
+     {
+      "locs": [
+       [
+        "cash",
+        "CHQ-735436"
+       ]
+      ],
+      "why": "Cheque written on 2025-12-31 and not presented by the month end: outstanding, not an error"
+     },
+     {
+      "locs": [
+       [
+        "payments",
+        "PAY-82126"
+       ]
+      ],
+      "why": "Exactly 30,000.00: the finance manager may approve up to and including that amount"
+     },
+     {
+      "locs": [
+       [
+        "reg0",
+        "E-43045"
+       ],
+       [
+        "sal0",
+        "E-43045"
+       ]
+      ],
+      "why": "Started on 2025-12-06: employed during 2025-12, so paid for it"
+     },
+     {
+      "locs": [
+       [
+        "reg0",
+        "E-37159"
+       ],
+       [
+        "sal0",
+        "E-37159"
+       ]
+      ],
+      "why": "Last working day 2025-12-01: employed during 2025-12, so paid for it"
+     },
+     {
+      "locs": [
+       [
+        "reg0",
+        "E-30693"
+       ],
+       [
+        "sal0",
+        "E-30693"
+       ]
+      ],
+      "why": "Last working day 2025-12-26: employed during 2025-12, so paid for it"
+     }
+    ],
+    "grading": {
+     "require_fix": true,
+     "figure": {
+      "keys": [
+       "net_cash_impact",
+       "net cash impact",
+       "净现金影响",
+       "现金净影响"
+      ],
+      "value": 1413.59,
+      "required": true,
+      "tol": 0.005
+     }
+    },
+    "docs": [
+     {
+      "key": "rules",
+      "name": "Close rules",
+      "aliases": [
+       "close rules",
+       "rules",
+       "结账规则",
+       "规则"
+      ],
+      "rows": {}
+     },
+     {
+      "key": "hr",
+      "name": "HR master data",
+      "aliases": [
+       "hr master data",
+       "hr master",
+       "hr data",
+       "人事主数据",
+       "人事档案",
+       "人事"
+      ],
+      "rows": {
+       "E-14193": [
+        "E-14193",
+        "E14193",
+        "E 14193",
+        "Cai Yunlan"
+       ],
+       "E-14689": [
+        "E-14689",
+        "E14689",
+        "E 14689",
+        "Yao Haofang"
+       ],
+       "E-14792": [
+        "E-14792",
+        "E14792",
+        "E 14792",
+        "Bai Yunsong"
+       ],
+       "E-15027": [
+        "E-15027",
+        "E15027",
+        "E 15027",
+        "Yuan Wenxin"
+       ],
+       "E-15375": [
+        "E-15375",
+        "E15375",
+        "E 15375",
+        "Xie Xueyi"
+       ],
+       "E-16244": [
+        "E-16244",
+        "E16244",
+        "E 16244",
+        "Tian Gangrui"
+       ],
+       "E-18447": [
+        "E-18447",
+        "E18447",
+        "E 18447",
+        "Lin Songyu"
+       ],
+       "E-19193": [
+        "E-19193",
+        "E19193",
+        "E 19193",
+        "Chen Pengxin"
+       ],
+       "E-25579": [
+        "E-25579",
+        "E25579",
+        "E 25579",
+        "Shen Hong"
+       ],
+       "E-27488": [
+        "E-27488",
+        "E27488",
+        "E 27488",
+        "Ma Kunming"
+       ],
+       "E-30693": [
+        "E-30693",
+        "E30693",
+        "E 30693",
+        "Xu Junqian"
+       ],
+       "E-30871": [
+        "E-30871",
+        "E30871",
+        "E 30871",
+        "Hu Longpeng"
+       ],
+       "E-37159": [
+        "E-37159",
+        "E37159",
+        "E 37159",
+        "Wang Yi"
+       ],
+       "E-42973": [
+        "E-42973",
+        "E42973",
+        "E 42973",
+        "Cao Shan"
+       ],
+       "E-43045": [
+        "E-43045",
+        "E43045",
+        "E 43045",
+        "Zeng Zhenna"
+       ],
+       "E-57373": [
+        "E-57373",
+        "E57373",
+        "E 57373",
+        "Xie Penghao"
+       ],
+       "E-59056": [
+        "E-59056",
+        "E59056",
+        "E 59056",
+        "Yao Jun"
+       ],
+       "E-62994": [
+        "E-62994",
+        "E62994",
+        "E 62994",
+        "Shen Lu"
+       ],
+       "E-70370": [
+        "E-70370",
+        "E70370",
+        "E 70370",
+        "Kang Minchen"
+       ],
+       "E-73651": [
+        "E-73651",
+        "E73651",
+        "E 73651",
+        "Xiao Ruili"
+       ],
+       "E-87007": [
+        "E-87007",
+        "E87007",
+        "E 87007",
+        "Han Longhai"
+       ],
+       "E-87184": [
+        "E-87184",
+        "E87184",
+        "E 87184",
+        "Gao Ninglan"
+       ],
+       "E-95257": [
+        "E-95257",
+        "E95257",
+        "E 95257",
+        "Peng Kaimin"
+       ],
+       "E-96383": [
+        "E-96383",
+        "E96383",
+        "E 96383",
+        "Deng Yi"
+       ],
+       "E-97828": [
+        "E-97828",
+        "E97828",
+        "E 97828",
+        "Guo Yu"
+       ]
+      }
+     },
+     {
+      "key": "invoices",
+      "name": "Supplier invoice register",
+      "aliases": [
+       "supplier invoice register",
+       "invoice register",
+       "invoices",
+       "供应商发票登记簿",
+       "发票登记簿",
+       "发票登记"
+      ],
+      "rows": {
+       "59842152": [
+        "59842152",
+        "invoice 59842152",
+        "inv 59842152",
+        "发票59842152",
+        "发票 59842152"
+       ],
+       "41179930": [
+        "41179930",
+        "invoice 41179930",
+        "inv 41179930",
+        "发票41179930",
+        "发票 41179930"
+       ],
+       "70297036": [
+        "70297036",
+        "invoice 70297036",
+        "inv 70297036",
+        "发票70297036",
+        "发票 70297036"
+       ],
+       "75271745": [
+        "75271745",
+        "invoice 75271745",
+        "inv 75271745",
+        "发票75271745",
+        "发票 75271745"
+       ],
+       "86929197": [
+        "86929197",
+        "invoice 86929197",
+        "inv 86929197",
+        "发票86929197",
+        "发票 86929197"
+       ],
+       "68234861": [
+        "68234861",
+        "invoice 68234861",
+        "inv 68234861",
+        "发票68234861",
+        "发票 68234861"
+       ],
+       "85483860": [
+        "85483860",
+        "invoice 85483860",
+        "inv 85483860",
+        "发票85483860",
+        "发票 85483860"
+       ],
+       "14418771": [
+        "14418771",
+        "invoice 14418771",
+        "inv 14418771",
+        "发票14418771",
+        "发票 14418771"
+       ],
+       "14494848": [
+        "14494848",
+        "invoice 14494848",
+        "inv 14494848",
+        "发票14494848",
+        "发票 14494848"
+       ],
+       "25744877": [
+        "25744877",
+        "invoice 25744877",
+        "inv 25744877",
+        "发票25744877",
+        "发票 25744877"
+       ],
+       "42886712": [
+        "42886712",
+        "invoice 42886712",
+        "inv 42886712",
+        "发票42886712",
+        "发票 42886712"
+       ],
+       "59647335": [
+        "59647335",
+        "invoice 59647335",
+        "inv 59647335",
+        "发票59647335",
+        "发票 59647335"
+       ],
+       "50429641": [
+        "50429641",
+        "invoice 50429641",
+        "inv 50429641",
+        "发票50429641",
+        "发票 50429641"
+       ],
+       "39128323": [
+        "39128323",
+        "invoice 39128323",
+        "inv 39128323",
+        "发票39128323",
+        "发票 39128323"
+       ],
+       "85896862": [
+        "85896862",
+        "invoice 85896862",
+        "inv 85896862",
+        "发票85896862",
+        "发票 85896862"
+       ],
+       "31759603": [
+        "31759603",
+        "invoice 31759603",
+        "inv 31759603",
+        "发票31759603",
+        "发票 31759603"
+       ],
+       "91721476": [
+        "91721476",
+        "invoice 91721476",
+        "inv 91721476",
+        "发票91721476",
+        "发票 91721476"
+       ],
+       "38145810": [
+        "38145810",
+        "invoice 38145810",
+        "inv 38145810",
+        "发票38145810",
+        "发票 38145810"
+       ],
+       "71863422": [
+        "71863422",
+        "invoice 71863422",
+        "inv 71863422",
+        "发票71863422",
+        "发票 71863422"
+       ],
+       "50125600": [
+        "50125600",
+        "invoice 50125600",
+        "inv 50125600",
+        "发票50125600",
+        "发票 50125600"
+       ]
+      }
+     },
+     {
+      "key": "payments",
+      "name": "AP payment register",
+      "aliases": [
+       "ap payment register",
+       "payment register",
+       "payments register",
+       "ap payments",
+       "应付付款登记簿",
+       "付款登记簿",
+       "付款登记"
+      ],
+      "rows": {
+       "PAY-65544": [
+        "PAY-65544",
+        "PAY65544",
+        "PAY 65544",
+        "TRF-605777",
+        "TRF605777",
+        "41179930"
+       ],
+       "PAY-45312": [
+        "PAY-45312",
+        "PAY45312",
+        "PAY 45312",
+        "CHQ-290386",
+        "CHQ290386",
+        "75271745"
+       ],
+       "PAY-66895": [
+        "PAY-66895",
+        "PAY66895",
+        "PAY 66895",
+        "TRF-757686",
+        "TRF757686",
+        "85483860"
+       ],
+       "PAY-26653": [
+        "PAY-26653",
+        "PAY26653",
+        "PAY 26653",
+        "TRF-655113",
+        "TRF655113",
+        "14494848"
+       ],
+       "PAY-22249": [
+        "PAY-22249",
+        "PAY22249",
+        "PAY 22249",
+        "TRF-321748",
+        "TRF321748",
+        "70297036"
+       ],
+       "PAY-53289": [
+        "PAY-53289",
+        "PAY53289",
+        "PAY 53289",
+        "TRF-956925",
+        "TRF956925",
+        "59647335"
+       ],
+       "PAY-33290": [
+        "PAY-33290",
+        "PAY33290",
+        "PAY 33290",
+        "CHQ-425573",
+        "CHQ425573",
+        "68234861"
+       ],
+       "PAY-83333": [
+        "PAY-83333",
+        "PAY83333",
+        "PAY 83333",
+        "TRF-956817",
+        "TRF956817",
+        "14418771"
+       ],
+       "PAY-36417": [
+        "PAY-36417",
+        "PAY36417",
+        "PAY 36417",
+        "TRF-459520",
+        "TRF459520",
+        "91721476"
+       ],
+       "PAY-87267": [
+        "PAY-87267",
+        "PAY87267",
+        "PAY 87267",
+        "TRF-968903",
+        "TRF968903",
+        "50429641"
+       ],
+       "PAY-40528": [
+        "PAY-40528",
+        "PAY40528",
+        "PAY 40528",
+        "TRF-539079",
+        "TRF539079",
+        "50125600"
+       ],
+       "PAY-74602": [
+        "PAY-74602",
+        "PAY74602",
+        "PAY 74602",
+        "CHQ-817081",
+        "CHQ817081",
+        "31759603"
+       ],
+       "PAY-30180": [
+        "PAY-30180",
+        "PAY30180",
+        "PAY 30180",
+        "CHQ-615193",
+        "CHQ615193",
+        "86929197"
+       ],
+       "PAY-43248": [
+        "PAY-43248",
+        "PAY43248",
+        "PAY 43248",
+        "CHQ-783218",
+        "CHQ783218",
+        "71863422"
+       ],
+       "PAY-71650": [
+        "PAY-71650",
+        "PAY71650",
+        "PAY 71650",
+        "CHQ-735436",
+        "CHQ735436",
+        "39128323"
+       ],
+       "PAY-77048": [
+        "PAY-77048",
+        "PAY77048",
+        "PAY 77048",
+        "CHQ-961505",
+        "CHQ961505",
+        "85896862"
+       ],
+       "PAY-82126": [
+        "PAY-82126",
+        "PAY82126",
+        "PAY 82126",
+        "CHQ-976476",
+        "CHQ976476",
+        "38145810"
+       ],
+       "total": [
+        "total",
+        "total paid",
+        "合计",
+        "付款合计"
+       ]
+      }
+     },
+     {
+      "key": "vat",
+      "name": "VAT input ledger",
+      "aliases": [
+       "vat input ledger",
+       "input vat ledger",
+       "vat ledger",
+       "进项税额台账",
+       "进项税台账",
+       "进项税额明细"
+      ],
+      "rows": {
+       "V-001": [
+        "V-001",
+        "V001",
+        "V 001",
+        "59842152"
+       ],
+       "V-002": [
+        "V-002",
+        "V002",
+        "V 002",
+        "75271745"
+       ],
+       "V-003": [
+        "V-003",
+        "V003",
+        "V 003",
+        "70297036"
+       ],
+       "V-004": [
+        "V-004",
+        "V004",
+        "V 004",
+        "41179930"
+       ],
+       "V-005": [
+        "V-005",
+        "V005",
+        "V 005",
+        "86929197"
+       ],
+       "V-006": [
+        "V-006",
+        "V006",
+        "V 006",
+        "85483860"
+       ],
+       "V-007": [
+        "V-007",
+        "V007",
+        "V 007",
+        "68234861"
+       ],
+       "V-008": [
+        "V-008",
+        "V008",
+        "V 008",
+        "14418771"
+       ],
+       "V-009": [
+        "V-009",
+        "V009",
+        "V 009",
+        "42886712"
+       ],
+       "V-010": [
+        "V-010",
+        "V010",
+        "V 010",
+        "25744877"
+       ],
+       "V-011": [
+        "V-011",
+        "V011",
+        "V 011",
+        "14494848"
+       ],
+       "V-012": [
+        "V-012",
+        "V012",
+        "V 012",
+        "59647335"
+       ],
+       "V-013": [
+        "V-013",
+        "V013",
+        "V 013",
+        "50429641"
+       ],
+       "V-014": [
+        "V-014",
+        "V014",
+        "V 014",
+        "39128323"
+       ],
+       "V-015": [
+        "V-015",
+        "V015",
+        "V 015",
+        "85896862"
+       ],
+       "V-016": [
+        "V-016",
+        "V016",
+        "V 016",
+        "85896862"
+       ],
+       "V-017": [
+        "V-017",
+        "V017",
+        "V 017",
+        "91721476"
+       ],
+       "V-018": [
+        "V-018",
+        "V018",
+        "V 018",
+        "31759603"
+       ],
+       "V-019": [
+        "V-019",
+        "V019",
+        "V 019",
+        "38145810"
+       ],
+       "V-020": [
+        "V-020",
+        "V020",
+        "V 020",
+        "71863422"
+       ],
+       "V-021": [
+        "V-021",
+        "V021",
+        "V 021",
+        "50125600"
+       ],
+       "total": [
+        "total",
+        "total credited",
+        "合计",
+        "进项税额合计"
+       ]
+      }
+     },
+     {
+      "key": "claims",
+      "name": "Expense claims",
+      "aliases": [
+       "expense claims",
+       "expense claim register",
+       "claims",
+       "费用报销单",
+       "报销单",
+       "报销登记"
+      ],
+      "rows": {
+       "CLM-77490": [
+        "CLM-77490",
+        "CLM77490",
+        "CLM 77490"
+       ],
+       "CLM-42192": [
+        "CLM-42192",
+        "CLM42192",
+        "CLM 42192"
+       ],
+       "CLM-21016": [
+        "CLM-21016",
+        "CLM21016",
+        "CLM 21016"
+       ],
+       "CLM-26652": [
+        "CLM-26652",
+        "CLM26652",
+        "CLM 26652"
+       ],
+       "CLM-62169": [
+        "CLM-62169",
+        "CLM62169",
+        "CLM 62169"
+       ],
+       "CLM-76265": [
+        "CLM-76265",
+        "CLM76265",
+        "CLM 76265"
+       ],
+       "CLM-26177": [
+        "CLM-26177",
+        "CLM26177",
+        "CLM 26177"
+       ],
+       "CLM-73751": [
+        "CLM-73751",
+        "CLM73751",
+        "CLM 73751"
+       ],
+       "CLM-79105": [
+        "CLM-79105",
+        "CLM79105",
+        "CLM 79105"
+       ],
+       "CLM-87632": [
+        "CLM-87632",
+        "CLM87632",
+        "CLM 87632"
+       ]
+      }
+     },
+     {
+      "key": "reg0",
+      "name": "Payroll register, 2025-12",
+      "aliases": [
+       "payroll register 2025-12",
+       "payroll register, 2025-12",
+       "payroll 2025-12",
+       "payroll register",
+       "工资表（2025-12）",
+       "2025-12 工资表",
+       "2025-12工资表",
+       "工资表"
+      ],
+      "rows": {
+       "E-14193": [
+        "E-14193",
+        "E14193",
+        "E 14193",
+        "Cai Yunlan"
+       ],
+       "E-14689": [
+        "E-14689",
+        "E14689",
+        "E 14689",
+        "Yao Haofang"
+       ],
+       "E-14792": [
+        "E-14792",
+        "E14792",
+        "E 14792",
+        "Bai Yunsong"
+       ],
+       "E-15027": [
+        "E-15027",
+        "E15027",
+        "E 15027",
+        "Yuan Wenxin"
+       ],
+       "E-15375": [
+        "E-15375",
+        "E15375",
+        "E 15375",
+        "Xie Xueyi"
+       ],
+       "E-16244": [
+        "E-16244",
+        "E16244",
+        "E 16244",
+        "Tian Gangrui"
+       ],
+       "E-18447": [
+        "E-18447",
+        "E18447",
+        "E 18447",
+        "Lin Songyu"
+       ],
+       "E-19193": [
+        "E-19193",
+        "E19193",
+        "E 19193",
+        "Chen Pengxin"
+       ],
+       "E-25579": [
+        "E-25579",
+        "E25579",
+        "E 25579",
+        "Shen Hong"
+       ],
+       "E-27488": [
+        "E-27488",
+        "E27488",
+        "E 27488",
+        "Ma Kunming"
+       ],
+       "E-30693": [
+        "E-30693",
+        "E30693",
+        "E 30693",
+        "Xu Junqian"
+       ],
+       "E-30871": [
+        "E-30871",
+        "E30871",
+        "E 30871",
+        "Hu Longpeng"
+       ],
+       "E-37159": [
+        "E-37159",
+        "E37159",
+        "E 37159",
+        "Wang Yi"
+       ],
+       "E-42973": [
+        "E-42973",
+        "E42973",
+        "E 42973",
+        "Cao Shan"
+       ],
+       "E-43045": [
+        "E-43045",
+        "E43045",
+        "E 43045",
+        "Zeng Zhenna"
+       ],
+       "E-57373": [
+        "E-57373",
+        "E57373",
+        "E 57373",
+        "Xie Penghao"
+       ],
+       "E-59056": [
+        "E-59056",
+        "E59056",
+        "E 59056",
+        "Yao Jun"
+       ],
+       "E-62994": [
+        "E-62994",
+        "E62994",
+        "E 62994",
+        "Shen Lu"
+       ],
+       "E-70370": [
+        "E-70370",
+        "E70370",
+        "E 70370",
+        "Kang Minchen"
+       ],
+       "E-73651": [
+        "E-73651",
+        "E73651",
+        "E 73651",
+        "Xiao Ruili"
+       ],
+       "E-87007": [
+        "E-87007",
+        "E87007",
+        "E 87007",
+        "Han Longhai"
+       ],
+       "E-87184": [
+        "E-87184",
+        "E87184",
+        "E 87184",
+        "Gao Ninglan"
+       ],
+       "E-95257": [
+        "E-95257",
+        "E95257",
+        "E 95257",
+        "Peng Kaimin"
+       ],
+       "E-96383": [
+        "E-96383",
+        "E96383",
+        "E 96383",
+        "Deng Yi"
+       ],
+       "E-97828": [
+        "E-97828",
+        "E97828",
+        "E 97828",
+        "Guo Yu"
+       ],
+       "total": [
+        "total",
+        "net pay total",
+        "合计",
+        "实发合计"
+       ]
+      }
+     },
+     {
+      "key": "sal0",
+      "name": "Salary payment file, 2025-12",
+      "aliases": [
+       "salary payment file 2025-12",
+       "salary payment file, 2025-12",
+       "salary file 2025-12",
+       "salary payment file",
+       "salary file",
+       "工资代发文件（2025-12）",
+       "2025-12 工资代发文件",
+       "工资代发文件",
+       "代发文件"
+      ],
+      "rows": {
+       "E-14193": [
+        "E-14193",
+        "E14193",
+        "E 14193",
+        "Cai Yunlan"
+       ],
+       "E-14689": [
+        "E-14689",
+        "E14689",
+        "E 14689",
+        "Yao Haofang"
+       ],
+       "E-14792": [
+        "E-14792",
+        "E14792",
+        "E 14792",
+        "Bai Yunsong"
+       ],
+       "E-15027": [
+        "E-15027",
+        "E15027",
+        "E 15027",
+        "Yuan Wenxin"
+       ],
+       "E-15375": [
+        "E-15375",
+        "E15375",
+        "E 15375",
+        "Xie Xueyi"
+       ],
+       "E-16244": [
+        "E-16244",
+        "E16244",
+        "E 16244",
+        "Tian Gangrui"
+       ],
+       "E-18447": [
+        "E-18447",
+        "E18447",
+        "E 18447",
+        "Lin Songyu"
+       ],
+       "E-19193": [
+        "E-19193",
+        "E19193",
+        "E 19193",
+        "Chen Pengxin"
+       ],
+       "E-25579": [
+        "E-25579",
+        "E25579",
+        "E 25579",
+        "Shen Hong"
+       ],
+       "E-27488": [
+        "E-27488",
+        "E27488",
+        "E 27488",
+        "Ma Kunming"
+       ],
+       "E-30693": [
+        "E-30693",
+        "E30693",
+        "E 30693",
+        "Xu Junqian"
+       ],
+       "E-30871": [
+        "E-30871",
+        "E30871",
+        "E 30871",
+        "Hu Longpeng"
+       ],
+       "E-37159": [
+        "E-37159",
+        "E37159",
+        "E 37159",
+        "Wang Yi"
+       ],
+       "E-42973": [
+        "E-42973",
+        "E42973",
+        "E 42973",
+        "Cao Shan"
+       ],
+       "E-43045": [
+        "E-43045",
+        "E43045",
+        "E 43045",
+        "Zeng Zhenna"
+       ],
+       "E-57373": [
+        "E-57373",
+        "E57373",
+        "E 57373",
+        "Xie Penghao"
+       ],
+       "E-59056": [
+        "E-59056",
+        "E59056",
+        "E 59056",
+        "Yao Jun"
+       ],
+       "E-62994": [
+        "E-62994",
+        "E62994",
+        "E 62994",
+        "Shen Lu"
+       ],
+       "E-70370": [
+        "E-70370",
+        "E70370",
+        "E 70370",
+        "Kang Minchen"
+       ],
+       "E-73651": [
+        "E-73651",
+        "E73651",
+        "E 73651",
+        "Xiao Ruili"
+       ],
+       "E-87007": [
+        "E-87007",
+        "E87007",
+        "E 87007",
+        "Han Longhai"
+       ],
+       "E-87184": [
+        "E-87184",
+        "E87184",
+        "E 87184",
+        "Gao Ninglan"
+       ],
+       "E-95257": [
+        "E-95257",
+        "E95257",
+        "E 95257",
+        "Peng Kaimin"
+       ],
+       "E-96383": [
+        "E-96383",
+        "E96383",
+        "E 96383",
+        "Deng Yi"
+       ],
+       "E-97828": [
+        "E-97828",
+        "E97828",
+        "E 97828",
+        "Guo Yu"
+       ],
+       "total": [
+        "batch total",
+        "total",
+        "批次合计",
+        "合计"
+       ]
+      }
+     },
+     {
+      "key": "prior",
+      "name": "Prior-period outstanding cheques",
+      "aliases": [
+       "prior-period outstanding cheques",
+       "outstanding cheque list",
+       "outstanding cheques",
+       "prior period list",
+       "上期未兑付支票清单",
+       "未兑付支票清单",
+       "未兑付支票"
+      ],
+      "rows": {
+       "CHQ-558449": [
+        "CHQ-558449",
+        "CHQ558449",
+        "CHQ 558449",
+        "558449",
+        "cheque 558449",
+        "check 558449",
+        "cheque no. 558449",
+        "支票558449",
+        "支票 558449"
+       ],
+       "CHQ-355182": [
+        "CHQ-355182",
+        "CHQ355182",
+        "CHQ 355182",
+        "355182",
+        "cheque 355182",
+        "check 355182",
+        "cheque no. 355182",
+        "支票355182",
+        "支票 355182"
+       ],
+       "CHQ-755864": [
+        "CHQ-755864",
+        "CHQ755864",
+        "CHQ 755864",
+        "755864",
+        "cheque 755864",
+        "check 755864",
+        "cheque no. 755864",
+        "支票755864",
+        "支票 755864"
+       ],
+       "CHQ-439311": [
+        "CHQ-439311",
+        "CHQ439311",
+        "CHQ 439311",
+        "439311",
+        "cheque 439311",
+        "check 439311",
+        "cheque no. 439311",
+        "支票439311",
+        "支票 439311"
+       ]
+      }
+     },
+     {
+      "key": "cash",
+      "name": "Cash book (bank account, payments)",
+      "aliases": [
+       "cash book",
+       "cashbook",
+       "cash book (bank account, payments)",
+       "银行日记账",
+       "日记账",
+       "现金日记账"
+      ],
+      "rows": {
+       "TRF-605777": [
+        "TRF-605777",
+        "TRF605777",
+        "TRF 605777",
+        "PAY-65544"
+       ],
+       "CHQ-290386": [
+        "CHQ-290386",
+        "CHQ290386",
+        "CHQ 290386",
+        "290386",
+        "cheque 290386",
+        "check 290386",
+        "cheque no. 290386",
+        "支票290386",
+        "支票 290386",
+        "PAY-45312"
+       ],
+       "TRF-812161": [
+        "TRF-812161",
+        "TRF812161",
+        "TRF 812161",
+        "CLM-77490"
+       ],
+       "TRF-802639": [
+        "TRF-802639",
+        "TRF802639",
+        "TRF 802639",
+        "CLM-42192"
+       ],
+       "TRF-757686": [
+        "TRF-757686",
+        "TRF757686",
+        "TRF 757686",
+        "PAY-66895"
+       ],
+       "TRF-669459": [
+        "TRF-669459",
+        "TRF669459",
+        "TRF 669459",
+        "CLM-21016"
+       ],
+       "TRF-655113": [
+        "TRF-655113",
+        "TRF655113",
+        "TRF 655113",
+        "PAY-26653"
+       ],
+       "TRF-321748": [
+        "TRF-321748",
+        "TRF321748",
+        "TRF 321748",
+        "PAY-22249"
+       ],
+       "TRF-956925": [
+        "TRF-956925",
+        "TRF956925",
+        "TRF 956925",
+        "PAY-53289"
+       ],
+       "TRF-332804": [
+        "TRF-332804",
+        "TRF332804",
+        "TRF 332804",
+        "CLM-26652"
+       ],
+       "TRF-520941": [
+        "TRF-520941",
+        "TRF520941",
+        "TRF 520941",
+        "CLM-62169"
+       ],
+       "CHQ-817081": [
+        "CHQ-817081",
+        "CHQ817081",
+        "CHQ 817081",
+        "817081",
+        "cheque 817081",
+        "check 817081",
+        "cheque no. 817081",
+        "支票817081",
+        "支票 817081",
+        "PAY-33290"
+       ],
+       "TRF-918640": [
+        "TRF-918640",
+        "TRF918640",
+        "TRF 918640",
+        "CLM-77490"
+       ],
+       "SAL-50613": [
+        "SAL-50613",
+        "SAL50613",
+        "SAL 50613"
+       ],
+       "TRF-642704": [
+        "TRF-642704",
+        "TRF642704",
+        "TRF 642704",
+        "CLM-76265"
+       ],
+       "TRF-956817": [
+        "TRF-956817",
+        "TRF956817",
+        "TRF 956817",
+        "PAY-83333"
+       ],
+       "TRF-459520": [
+        "TRF-459520",
+        "TRF459520",
+        "TRF 459520",
+        "PAY-36417"
+       ],
+       "TRF-968903": [
+        "TRF-968903",
+        "TRF968903",
+        "TRF 968903",
+        "PAY-87267"
+       ],
+       "TRF-480777": [
+        "TRF-480777",
+        "TRF480777",
+        "TRF 480777",
+        "CLM-79105"
+       ],
+       "TRF-788076": [
+        "TRF-788076",
+        "TRF788076",
+        "TRF 788076",
+        "CLM-26177"
+       ],
+       "CHQ-425573": [
+        "CHQ-425573",
+        "CHQ425573",
+        "CHQ 425573",
+        "425573",
+        "cheque 425573",
+        "check 425573",
+        "cheque no. 425573",
+        "支票425573",
+        "支票 425573",
+        "PAY-74602"
+       ],
+       "TRF-539079": [
+        "TRF-539079",
+        "TRF539079",
+        "TRF 539079",
+        "PAY-40528"
+       ],
+       "TRF-899435": [
+        "TRF-899435",
+        "TRF899435",
+        "TRF 899435",
+        "CLM-73751"
+       ],
+       "CHQ-615193": [
+        "CHQ-615193",
+        "CHQ615193",
+        "CHQ 615193",
+        "615193",
+        "cheque 615193",
+        "check 615193",
+        "cheque no. 615193",
+        "支票615193",
+        "支票 615193",
+        "PAY-30180"
+       ],
+       "CHQ-735436": [
+        "CHQ-735436",
+        "CHQ735436",
+        "CHQ 735436",
+        "735436",
+        "cheque 735436",
+        "check 735436",
+        "cheque no. 735436",
+        "支票735436",
+        "支票 735436",
+        "PAY-71650"
+       ],
+       "CHQ-783218": [
+        "CHQ-783218",
+        "CHQ783218",
+        "CHQ 783218",
+        "783218",
+        "cheque 783218",
+        "check 783218",
+        "cheque no. 783218",
+        "支票783218",
+        "支票 783218",
+        "PAY-43248"
+       ],
+       "CHQ-961505": [
+        "CHQ-961505",
+        "CHQ961505",
+        "CHQ 961505",
+        "961505",
+        "cheque 961505",
+        "check 961505",
+        "cheque no. 961505",
+        "支票961505",
+        "支票 961505",
+        "PAY-77048"
+       ],
+       "CHQ-976476": [
+        "CHQ-976476",
+        "CHQ976476",
+        "CHQ 976476",
+        "976476",
+        "cheque 976476",
+        "check 976476",
+        "cheque no. 976476",
+        "支票976476",
+        "支票 976476",
+        "PAY-82126"
+       ],
+       "TRF-183159": [
+        "TRF-183159",
+        "TRF183159",
+        "TRF 183159",
+        "CLM-87632"
+       ]
+      }
+     },
+     {
+      "key": "bank",
+      "name": "Bank statement (debits)",
+      "aliases": [
+       "bank statement",
+       "statement",
+       "bank statement (debits)",
+       "银行对账单",
+       "对账单"
+      ],
+      "rows": {
+       "CHQ-558449": [
+        "CHQ-558449",
+        "CHQ558449",
+        "CHQ 558449",
+        "558449",
+        "cheque 558449",
+        "check 558449",
+        "cheque no. 558449",
+        "支票558449",
+        "支票 558449"
+       ],
+       "CHQ-755864": [
+        "CHQ-755864",
+        "CHQ755864",
+        "CHQ 755864",
+        "755864",
+        "cheque 755864",
+        "check 755864",
+        "cheque no. 755864",
+        "支票755864",
+        "支票 755864"
+       ],
+       "CHQ-355182": [
+        "CHQ-355182",
+        "CHQ355182",
+        "CHQ 355182",
+        "355182",
+        "cheque 355182",
+        "check 355182",
+        "cheque no. 355182",
+        "支票355182",
+        "支票 355182"
+       ],
+       "TRF-605777": [
+        "TRF-605777",
+        "TRF605777",
+        "TRF 605777"
+       ],
+       "TRF-812161": [
+        "TRF-812161",
+        "TRF812161",
+        "TRF 812161"
+       ],
+       "CHQ-290386": [
+        "CHQ-290386",
+        "CHQ290386",
+        "CHQ 290386",
+        "290386",
+        "cheque 290386",
+        "check 290386",
+        "cheque no. 290386",
+        "支票290386",
+        "支票 290386"
+       ],
+       "TRF-802639": [
+        "TRF-802639",
+        "TRF802639",
+        "TRF 802639"
+       ],
+       "FEE-70059": [
+        "FEE-70059",
+        "FEE70059",
+        "FEE 70059"
+       ],
+       "TRF-757686": [
+        "TRF-757686",
+        "TRF757686",
+        "TRF 757686"
+       ],
+       "TRF-669459": [
+        "TRF-669459",
+        "TRF669459",
+        "TRF 669459"
+       ],
+       "TRF-655113": [
+        "TRF-655113",
+        "TRF655113",
+        "TRF 655113"
+       ],
+       "TRF-321748": [
+        "TRF-321748",
+        "TRF321748",
+        "TRF 321748"
+       ],
+       "TRF-956925": [
+        "TRF-956925",
+        "TRF956925",
+        "TRF 956925"
+       ],
+       "TRF-332804": [
+        "TRF-332804",
+        "TRF332804",
+        "TRF 332804"
+       ],
+       "TRF-520941": [
+        "TRF-520941",
+        "TRF520941",
+        "TRF 520941"
+       ],
+       "TRF-918640": [
+        "TRF-918640",
+        "TRF918640",
+        "TRF 918640"
+       ],
+       "SAL-50613": [
+        "SAL-50613",
+        "SAL50613",
+        "SAL 50613"
+       ],
+       "TRF-642704": [
+        "TRF-642704",
+        "TRF642704",
+        "TRF 642704"
+       ],
+       "TRF-956817": [
+        "TRF-956817",
+        "TRF956817",
+        "TRF 956817"
+       ],
+       "CHQ-425573": [
+        "CHQ-425573",
+        "CHQ425573",
+        "CHQ 425573",
+        "425573",
+        "cheque 425573",
+        "check 425573",
+        "cheque no. 425573",
+        "支票425573",
+        "支票 425573"
+       ],
+       "TRF-459520": [
+        "TRF-459520",
+        "TRF459520",
+        "TRF 459520"
+       ],
+       "TRF-968903": [
+        "TRF-968903",
+        "TRF968903",
+        "TRF 968903"
+       ],
+       "TRF-480777": [
+        "TRF-480777",
+        "TRF480777",
+        "TRF 480777"
+       ],
+       "TRF-788076": [
+        "TRF-788076",
+        "TRF788076",
+        "TRF 788076"
+       ],
+       "TRF-539079": [
+        "TRF-539079",
+        "TRF539079",
+        "TRF 539079"
+       ],
+       "TRF-899435": [
+        "TRF-899435",
+        "TRF899435",
+        "TRF 899435"
+       ],
+       "CHQ-783218": [
+        "CHQ-783218",
+        "CHQ783218",
+        "CHQ 783218",
+        "783218",
+        "cheque 783218",
+        "check 783218",
+        "cheque no. 783218",
+        "支票783218",
+        "支票 783218"
+       ],
+       "CHQ-817081": [
+        "CHQ-817081",
+        "CHQ817081",
+        "CHQ 817081",
+        "817081",
+        "cheque 817081",
+        "check 817081",
+        "cheque no. 817081",
+        "支票817081",
+        "支票 817081"
+       ],
+       "CHQ-961505": [
+        "CHQ-961505",
+        "CHQ961505",
+        "CHQ 961505",
+        "961505",
+        "cheque 961505",
+        "check 961505",
+        "cheque no. 961505",
+        "支票961505",
+        "支票 961505"
+       ],
+       "CHQ-976476": [
+        "CHQ-976476",
+        "CHQ976476",
+        "CHQ 976476",
+        "976476",
+        "cheque 976476",
+        "check 976476",
+        "cheque no. 976476",
+        "支票976476",
+        "支票 976476"
+       ],
+       "TRF-183159": [
+        "TRF-183159",
+        "TRF183159",
+        "TRF 183159"
+       ]
+      }
+     }
+    ]
+   },
+   "history": [],
+   "turns": [],
+   "prompt": "Month-end close at Fuxing Medical Devices for 2025-12. Before the books are closed, check that the 10 documents of the close pack agree with one another and with the rules.\n\nPlease review the documents below before they are signed off.\n\n## Document 1: Close rules\n\nThese simplified rules are for this exercise only. Amounts are in CNY.\n\n1. Where documents disagree, the source document is right: the supplier invoice register for what is owed to suppliers, the AP payment register for each payment's amount and cheque or transfer reference, the payroll register for net pay, the approved claim for reimbursements, the HR master for who is employed and in which role. The bank statement shows what actually left the account.\n2. Each supplier payment settles one invoice in the supplier invoice register, for the invoice's gross amount (net + VAT). An invoice is paid only once.\n3. Every payment is entered in the cash book on its payment date, with its cheque or transfer reference and the same amount, including reimbursements and the monthly salary batch (one entry for the batch total).\n4. Transfers leave the bank on the payment date. A cheque leaves when it is presented, which can be days later or in the next month: a cheque in the cash book that is not on the bank statement yet is outstanding, not an error.\n5. Every debit on the bank statement must match a cash book entry with the same reference and amount, or a cheque on the prior-period outstanding list at its listed amount (those were booked last period and are not entered in the cash book again). Bank charges appear only on the statement and are booked at month end; they are not errors.\n6. The VAT input ledger credits each invoice in the supplier invoice register once, at the rate and VAT amount on the invoice, and no other invoice.\n7. The payroll register is the approved payroll. The salary payment file must pay each employee in it exactly their net pay, and nobody else. Only people employed during the month may be on the payroll: from the start date to the last working day in the HR master, both inclusive. Someone who joins or leaves during the month is paid for that month.\n8. An approved expense claim is reimbursed once, by transfer, for the approved amount. Claims are approved by the finance manager or the finance director; nobody approves their own claim; claims above 2,000.00 need the finance director (up to and including 2,000.00 the finance manager may approve). An approval counts only if the approver is employed on the approval date (start date to last working day, both inclusive).\n9. Supplier payments are prepared by an AP clerk and approved by the finance manager or the finance director; the preparer may not approve. Payments above 30,000.00 need the finance director (up to and including 30,000.00 the finance manager may approve). An approval counts only if the approver is employed on the approval date (start date to last working day, both inclusive).\n\n## Document 2: HR master data\n\n| Employee | Name | Department | Role | Start date | Last working day |\n|---|---|---|---|---|---|\n| E-14193 | Cai Yunlan | Sales | Staff | 2017-04-01 | — |\n| E-14689 | Yao Haofang | Finance | Finance manager | 2018-02-01 | 2025-12-09 |\n| E-14792 | Bai Yunsong | R&D | Staff | 2020-02-01 | — |\n| E-15027 | Yuan Wenxin | R&D | Staff | 2019-03-01 | — |\n| E-15375 | Xie Xueyi | Logistics | Staff | 2016-12-01 | — |\n| E-16244 | Tian Gangrui | Finance | AP clerk | 2020-05-01 | — |\n| E-18447 | Lin Songyu | Production | Staff | 2021-05-01 | — |\n| E-19193 | Chen Pengxin | Finance | Finance manager | 2025-12-10 | — |\n| E-25579 | Shen Hong | Finance | Finance director | 2018-11-01 | — |\n| E-27488 | Ma Kunming | Sales | Staff | 2021-09-01 | — |\n| E-30693 | Xu Junqian | Purchasing | Staff | 2022-01-01 | 2025-12-26 |\n| E-30871 | Hu Longpeng | Logistics | Staff | 2025-12-19 | — |\n| E-37159 | Wang Yi | Purchasing | Staff | 2024-10-01 | 2025-12-01 |\n| E-42973 | Cao Shan | Production | Staff | 2021-05-01 | — |\n| E-43045 | Zeng Zhenna | Logistics | Staff | 2025-12-06 | — |\n| E-57373 | Xie Penghao | Sales | Staff | 2020-11-01 | — |\n| E-59056 | Yao Jun | Production | Staff | 2022-08-01 | — |\n| E-62994 | Shen Lu | Sales | Staff | 2020-02-01 | — |\n| E-70370 | Kang Minchen | R&D | Staff | 2024-01-01 | 2025-12-01 |\n| E-73651 | Xiao Ruili | R&D | Staff | 2024-06-01 | — |\n| E-87007 | Han Longhai | Purchasing | Staff | 2016-02-01 | 2025-12-01 |\n| E-87184 | Gao Ninglan | Finance | AP clerk | 2018-03-01 | — |\n| E-95257 | Peng Kaimin | Sales | Staff | 2022-01-01 | — |\n| E-96383 | Deng Yi | Sales | Staff | 2022-12-01 | 2025-12-23 |\n| E-97828 | Guo Yu | Quality | Staff | 2016-02-01 | — |\n\n## Document 3: Supplier invoice register\n\n| Invoice | Date | Supplier | Net | VAT rate | VAT | Gross |\n|---|---|---|---|---|---|---|\n| 59842152 | 2025-12-02 | Hongtu Print Works | 45,169.29 | 9% | 4,065.24 | 49,234.53 |\n| 41179930 | 2025-12-05 | Mingde Print Works | 25,188.57 | 6% | 1,511.31 | 26,699.88 |\n| 70297036 | 2025-12-05 | Shengshi Security | 26,994.60 | 9% | 2,429.51 | 29,424.11 |\n| 75271745 | 2025-12-05 | Hengyuan Industrial Supply | 1,449.60 | 9% | 130.46 | 1,580.06 |\n| 86929197 | 2025-12-06 | Mingde Print Works | 46,045.60 | 6% | 2,762.74 | 48,808.34 |\n| 68234861 | 2025-12-11 | Hengyuan Industrial Supply | 37,634.55 | 9% | 3,387.11 | 41,021.66 |\n| 85483860 | 2025-12-11 | Xinyuan Industrial Supply | 53,720.89 | 6% | 3,223.25 | 56,944.14 |\n| 14418771 | 2025-12-13 | Xinyuan Textiles | 48,040.51 | 13% | 6,245.27 | 54,285.78 |\n| 14494848 | 2025-12-18 | Mingde Print Works | 47,704.50 | 6% | 2,862.27 | 50,566.77 |\n| 25744877 | 2025-12-18 | Shengshi Security | 13,909.86 | 9% | 1,251.89 | 15,161.75 |\n| 42886712 | 2025-12-18 | Shengshi Security | 34,740.16 | 9% | 3,126.61 | 37,866.77 |\n| 59647335 | 2025-12-18 | Xinyuan Industrial Supply | 28,301.90 | 6% | 1,698.11 | 30,000.01 |\n| 50429641 | 2025-12-20 | Xinyuan Textiles | 17,314.53 | 13% | 2,250.89 | 19,565.42 |\n| 39128323 | 2025-12-21 | Xinyuan Industrial Supply | 27,898.85 | 6% | 1,673.93 | 29,572.78 |\n| 85896862 | 2025-12-22 | Xinyuan Industrial Supply | 39,382.92 | 6% | 2,362.98 | 41,745.90 |\n| 31759603 | 2025-12-23 | Mingde Print Works | 10,877.36 | 6% | 652.64 | 11,530.00 |\n| 91721476 | 2025-12-23 | Nanfeng Freight | 23,694.94 | 9% | 2,132.54 | 25,827.48 |\n| 38145810 | 2025-12-26 | Tianyi Office Services | 28,301.89 | 6% | 1,698.11 | 30,000.00 |\n| 71863422 | 2025-12-27 | Mingde Print Works | 19,762.60 | 6% | 1,185.76 | 20,948.36 |\n| 50125600 | 2025-12-28 | Boya Freight | 10,655.14 | 9% | 958.96 | 11,614.10 |\n\n## Document 4: AP payment register\n\n| Payment | Date | Supplier | Invoice | Amount | Cheque / transfer | Prepared by | Approved by | Approved on |\n|---|---|---|---|---|---|---|---|---|\n| PAY-65544 | 2025-12-07 | Mingde Print Works | 41179930 | 26,699.88 | TRF-605777 | Tian Gangrui | Yao Haofang | 2025-12-07 |\n| PAY-45312 | 2025-12-10 | Hengyuan Industrial Supply | 75271745 | 1,580.06 | CHQ-290386 | Tian Gangrui | Chen Pengxin | 2025-12-10 |\n| PAY-66895 | 2025-12-15 | Xinyuan Industrial Supply | 85483860 | 56,944.14 | TRF-757686 | Gao Ninglan | Shen Hong | 2025-12-14 |\n| PAY-26653 | 2025-12-18 | Mingde Print Works | 14494848 | 50,566.77 | TRF-655113 | Gao Ninglan | Shen Hong | 2025-12-18 |\n| PAY-22249 | 2025-12-19 | Shengshi Security | 70297036 | 29,424.11 | TRF-321748 | Gao Ninglan | Chen Pengxin | 2025-12-10 |\n| PAY-53289 | 2025-12-20 | Xinyuan Industrial Supply | 59647335 | 30,000.01 | TRF-956925 | Tian Gangrui | Chen Pengxin | 2025-12-18 |\n| PAY-33290 | 2025-12-24 | Hengyuan Industrial Supply | 68234861 | 41,021.66 | CHQ-425573 | Gao Ninglan | Shen Hong | 2025-12-24 |\n| PAY-83333 | 2025-12-25 | Xinyuan Textiles | 14418771 | 54,285.80 | TRF-956817 | Tian Gangrui | Shen Hong | 2025-12-24 |\n| PAY-36417 | 2025-12-26 | Nanfeng Freight | 91721476 | 25,827.48 | TRF-459520 | Tian Gangrui | Chen Pengxin | 2025-12-25 |\n| PAY-87267 | 2025-12-26 | Xinyuan Textiles | 50429641 | 19,565.42 | TRF-968903 | Tian Gangrui | Chen Pengxin | 2025-12-26 |\n| PAY-40528 | 2025-12-30 | Boya Freight | 50125600 | 11,614.10 | TRF-539079 | Tian Gangrui | Yao Haofang | 2025-12-28 |\n| PAY-74602 | 2025-12-30 | Mingde Print Works | 31759603 | 11,530.00 | CHQ-817081 | Tian Gangrui | Shen Hong | 2025-12-28 |\n| PAY-30180 | 2025-12-31 | Mingde Print Works | 86929197 | 48,808.34 | CHQ-615193 | Gao Ninglan | Shen Hong | 2025-12-30 |\n| PAY-43248 | 2025-12-31 | Mingde Print Works | 71863422 | 20,948.37 | CHQ-783218 | Tian Gangrui | Shen Hong | 2025-12-29 |\n| PAY-71650 | 2025-12-31 | Xinyuan Industrial Supply | 39128323 | 29,572.78 | CHQ-735436 | Tian Gangrui | Shen Hong | 2025-12-31 |\n| PAY-77048 | 2025-12-31 | Xinyuan Industrial Supply | 85896862 | 41,745.90 | CHQ-961505 | Gao Ninglan | Shen Hong | 2025-12-29 |\n| PAY-82126 | 2025-12-31 | Tianyi Office Services | 38145810 | 30,000.00 | CHQ-976476 | Tian Gangrui | Chen Pengxin | 2025-12-30 |\n|  |  |  | Total | 530,134.82 |  |  |  |  |\n\n## Document 5: VAT input ledger\n\n| Line | Month | Invoice | Supplier | Net | Rate | VAT credited |\n|---|---|---|---|---|---|---|\n| V-001 | 2025-12 | 59842152 | Hongtu Print Works | 45,169.29 | 9% | 4,065.24 |\n| V-002 | 2025-12 | 75271745 | Hengyuan Industrial Supply | 1,449.60 | 9% | 130.46 |\n| V-003 | 2025-12 | 70297036 | Shengshi Security | 26,994.60 | 9% | 2,429.51 |\n| V-004 | 2025-12 | 41179930 | Mingde Print Works | 25,188.57 | 6% | 1,511.31 |\n| V-005 | 2025-12 | 86929197 | Mingde Print Works | 46,045.60 | 6% | 2,762.74 |\n| V-006 | 2025-12 | 85483860 | Xinyuan Industrial Supply | 53,720.89 | 13% | 6,983.72 |\n| V-007 | 2025-12 | 68234861 | Hengyuan Industrial Supply | 37,634.55 | 9% | 3,387.11 |\n| V-008 | 2025-12 | 14418771 | Xinyuan Textiles | 48,040.51 | 13% | 6,245.27 |\n| V-009 | 2025-12 | 42886712 | Shengshi Security | 34,740.16 | 9% | 3,126.61 |\n| V-010 | 2025-12 | 25744877 | Shengshi Security | 13,909.86 | 9% | 1,251.89 |\n| V-011 | 2025-12 | 14494848 | Mingde Print Works | 47,704.50 | 6% | 2,862.27 |\n| V-012 | 2025-12 | 59647335 | Xinyuan Industrial Supply | 28,301.90 | 6% | 1,698.11 |\n| V-013 | 2025-12 | 50429641 | Xinyuan Textiles | 17,314.53 | 13% | 2,250.89 |\n| V-014 | 2025-12 | 39128323 | Xinyuan Industrial Supply | 27,898.85 | 6% | 1,673.93 |\n| V-015 | 2025-12 | 85896862 | Xinyuan Industrial Supply | 39,382.92 | 6% | 2,362.98 |\n| V-016 | 2025-12 | 85896862 | Xinyuan Industrial Supply | 39,382.92 | 6% | 2,362.98 |\n| V-017 | 2025-12 | 91721476 | Nanfeng Freight | 23,694.94 | 9% | 2,132.54 |\n| V-018 | 2025-12 | 31759603 | Mingde Print Works | 10,877.36 | 6% | 652.64 |\n| V-019 | 2025-12 | 38145810 | Tianyi Office Services | 28,301.89 | 6% | 1,698.11 |\n| V-020 | 2025-12 | 71863422 | Mingde Print Works | 19,762.60 | 6% | 1,185.76 |\n| V-021 | 2025-12 | 50125600 | Boya Freight | 10,655.14 | 9% | 958.96 |\n|  |  |  | Total |  |  | 51,733.03 |\n\n## Document 6: Expense claims\n\n| Claim | Date | Employee | Purpose | Approved amount | Approved by | Approved on |\n|---|---|---|---|---|---|---|\n| CLM-77490 | 2025-12-07 | Xie Penghao (E-57373) | Parking | 1,413.56 | Yao Haofang | 2025-12-08 |\n| CLM-42192 | 2025-12-09 | Shen Lu (E-62994) | Hotel, two nights | 1,076.17 | Yao Haofang | 2025-12-09 |\n| CLM-21016 | 2025-12-15 | Yao Jun (E-59056) | Parking | 1,465.42 | Shen Hong | 2025-12-15 |\n| CLM-26652 | 2025-12-17 | Deng Yi (E-96383) | Hotel, two nights | 1,822.97 | Chen Pengxin | 2025-12-19 |\n| CLM-62169 | 2025-12-20 | Chen Pengxin (E-19193) | Train tickets | 370.11 | Shen Hong | 2025-12-21 |\n| CLM-76265 | 2025-12-21 | Yuan Wenxin (E-15027) | Hotel, two nights | 1,963.73 | Shen Hong | 2025-12-22 |\n| CLM-26177 | 2025-12-25 | Chen Pengxin (E-19193) | Courier charges | 615.91 | Chen Pengxin | 2025-12-26 |\n| CLM-73751 | 2025-12-27 | Shen Hong (E-25579) | Hotel, two nights | 1,863.47 | Yao Haofang | 2025-12-28 |\n| CLM-79105 | 2025-12-27 | Cai Yunlan (E-14193) | Courier charges | 970.12 | Chen Pengxin | 2025-12-27 |\n| CLM-87632 | 2025-12-27 | Xie Penghao (E-57373) | Office supplies | 667.98 | Shen Hong | 2025-12-29 |\n\n## Document 7: Payroll register, 2025-12\n\n| Employee | Name | Department | Net pay |\n|---|---|---|---|\n| E-14193 | Cai Yunlan | Sales | 9,786.57 |\n| E-14689 | Yao Haofang | Finance | 5,252.31 |\n| E-14792 | Bai Yunsong | R&D | 10,829.69 |\n| E-15027 | Yuan Wenxin | R&D | 13,181.85 |\n| E-15375 | Xie Xueyi | Logistics | 11,071.07 |\n| E-16244 | Tian Gangrui | Finance | 26,457.84 |\n| E-18447 | Lin Songyu | Production | 15,475.94 |\n| E-19193 | Chen Pengxin | Finance | 3,946.83 |\n| E-25579 | Shen Hong | Finance | 11,899.24 |\n| E-27488 | Ma Kunming | Sales | 10,221.14 |\n| E-30693 | Xu Junqian | Purchasing | 20,571.49 |\n| E-30871 | Hu Longpeng | Logistics | 8,729.14 |\n| E-37159 | Wang Yi | Purchasing | 991.97 |\n| E-42973 | Cao Shan | Production | 16,947.39 |\n| E-43045 | Zeng Zhenna | Logistics | 20,079.66 |\n| E-57373 | Xie Penghao | Sales | 21,797.83 |\n| E-59056 | Yao Jun | Production | 30,429.34 |\n| E-62994 | Shen Lu | Sales | 17,418.91 |\n| E-70370 | Kang Minchen | R&D | 929.27 |\n| E-73651 | Xiao Ruili | R&D | 17,809.43 |\n| E-87007 | Han Longhai | Purchasing | 281.37 |\n| E-87184 | Gao Ninglan | Finance | 4,991.40 |\n| E-95257 | Peng Kaimin | Sales | 31,318.90 |\n| E-96383 | Deng Yi | Sales | 20,180.62 |\n| E-97828 | Guo Yu | Quality | 23,199.50 |\n|  |  | Total | 353,798.70 |\n\n## Document 8: Salary payment file, 2025-12\n\nBatch SAL-50613, value date 2025-12-25\n\n| Employee | Name | Amount |\n|---|---|---|\n| E-14193 | Cai Yunlan | 9,786.57 |\n| E-14689 | Yao Haofang | 5,252.31 |\n| E-14792 | Bai Yunsong | 10,829.69 |\n| E-15027 | Yuan Wenxin | 13,181.95 |\n| E-15375 | Xie Xueyi | 11,070.97 |\n| E-16244 | Tian Gangrui | 26,457.84 |\n| E-18447 | Lin Songyu | 15,475.84 |\n| E-19193 | Chen Pengxin | 3,946.83 |\n| E-25579 | Shen Hong | 11,899.24 |\n| E-27488 | Ma Kunming | 10,221.14 |\n| E-30693 | Xu Junqian | 20,571.49 |\n| E-30871 | Hu Longpeng | 8,729.14 |\n| E-37159 | Wang Yi | 991.97 |\n| E-42973 | Cao Shan | 16,947.39 |\n| E-43045 | Zeng Zhenna | 20,079.66 |\n| E-57373 | Xie Penghao | 21,797.83 |\n| E-59056 | Yao Jun | 30,429.34 |\n| E-62994 | Shen Lu | 17,418.91 |\n| E-70370 | Kang Minchen | 929.27 |\n| E-73651 | Xiao Ruili | 17,809.43 |\n| E-87007 | Han Longhai | 281.37 |\n| E-87184 | Gao Ninglan | 4,991.40 |\n| E-95257 | Peng Kaimin | 31,319.00 |\n| E-96383 | Deng Yi | 20,180.62 |\n| E-97828 | Guo Yu | 23,199.50 |\n|  | Batch total | 353,798.70 |\n\n## Document 9: Prior-period outstanding cheques\n\nCheques written and booked by 2025-11-30 and not presented by then.\n\n| Cheque | Date | Payee | Amount |\n|---|---|---|---|\n| CHQ-558449 | 2025-11-28 | Xinyuan Industrial Supply | 3,806.80 |\n| CHQ-355182 | 2025-11-26 | Nanfeng Freight | 9,525.56 |\n| CHQ-755864 | 2025-11-28 | Tianyi Office Services | 34,119.22 |\n| CHQ-439311 | 2025-11-25 | Hengyuan Industrial Supply | 35,923.86 |\n\n## Document 10: Cash book (bank account, payments)\n\n| Date | Reference | Payee | Details | Amount |\n|---|---|---|---|---|\n| 2025-12-07 | TRF-605777 | Mingde Print Works | PAY-65544, invoice 41179930 | 26,699.88 |\n| 2025-12-10 | CHQ-290386 | Hengyuan Industrial Supply | PAY-45312, invoice 75271745 | 1,580.06 |\n| 2025-12-10 | TRF-812161 | Xie Penghao | Expense claim CLM-77490 | 1,413.56 |\n| 2025-12-12 | TRF-802639 | Shen Lu | Expense claim CLM-42192 | 1,076.17 |\n| 2025-12-15 | TRF-757686 | Xinyuan Industrial Supply | PAY-66895, invoice 85483860 | 56,944.14 |\n| 2025-12-16 | TRF-669459 | Yao Jun | Expense claim CLM-21016 | 1,465.42 |\n| 2025-12-18 | TRF-655113 | Mingde Print Works | PAY-26653, invoice 14494848 | 50,566.77 |\n| 2025-12-19 | TRF-321748 | Shengshi Security | PAY-22249, invoice 70297036 | 29,424.11 |\n| 2025-12-20 | TRF-956925 | Xinyuan Industrial Supply | PAY-53289, invoice 59647335 | 30,000.01 |\n| 2025-12-21 | TRF-332804 | Deng Yi | Expense claim CLM-26652 | 1,822.97 |\n| 2025-12-23 | TRF-520941 | Chen Pengxin | Expense claim CLM-62169 | 370.11 |\n| 2025-12-24 | CHQ-817081 | Hengyuan Industrial Supply | PAY-33290, invoice 68234861 | 41,021.66 |\n| 2025-12-24 | TRF-918640 | Xie Penghao | Expense claim CLM-77490 | 1,413.56 |\n| 2025-12-25 | SAL-50613 | Staff salaries | Salary payment file 2025-12 | 353,798.70 |\n| 2025-12-25 | TRF-642704 | Yuan Wenxin | Expense claim CLM-76265 | 1,963.73 |\n| 2025-12-25 | TRF-956817 | Xinyuan Textiles | PAY-83333, invoice 14418771 | 54,285.80 |\n| 2025-12-26 | TRF-459520 | Nanfeng Freight | PAY-36417, invoice 91721476 | 25,827.48 |\n| 2025-12-26 | TRF-968903 | Xinyuan Textiles | PAY-87267, invoice 50429641 | 19,565.42 |\n| 2025-12-28 | TRF-480777 | Cai Yunlan | Expense claim CLM-79105 | 970.12 |\n| 2025-12-28 | TRF-788076 | Chen Pengxin | Expense claim CLM-26177 | 615.91 |\n| 2025-12-30 | CHQ-425573 | Mingde Print Works | PAY-74602, invoice 31759603 | 11,530.00 |\n| 2025-12-30 | TRF-539079 | Boya Freight | PAY-40528, invoice 50125600 | 11,614.10 |\n| 2025-12-30 | TRF-899435 | Shen Hong | Expense claim CLM-73751 | 1,863.47 |\n| 2025-12-31 | CHQ-615193 | Mingde Print Works | PAY-30180, invoice 86929197 | 48,808.34 |\n| 2025-12-31 | CHQ-735436 | Xinyuan Industrial Supply | PAY-71650, invoice 39128323 | 29,572.78 |\n| 2025-12-31 | CHQ-783218 | Mingde Print Works | PAY-43248, invoice 71863422 | 20,948.37 |\n| 2025-12-31 | CHQ-961505 | Xinyuan Industrial Supply | PAY-77048, invoice 85896862 | 41,745.90 |\n| 2025-12-31 | CHQ-976476 | Tianyi Office Services | PAY-82126, invoice 38145810 | 30,000.00 |\n| 2025-12-31 | TRF-183159 | Xie Penghao | Expense claim CLM-87632 | 667.98 |\n\n## Document 11: Bank statement (debits)\n\nAccount of Fuxing Medical Devices, debits 2025-12-01 to 2025-12-31\n\n| Date | Reference | Description | Debit |\n|---|---|---|---|\n| 2025-12-02 | CHQ-558449 | Cheque presented | 3,806.80 |\n| 2025-12-05 | CHQ-755864 | Cheque presented | 34,119.22 |\n| 2025-12-07 | CHQ-355182 | Cheque presented | 9,525.56 |\n| 2025-12-07 | TRF-605777 | Transfer to Mingde Print Works | 26,699.88 |\n| 2025-12-10 | TRF-812161 | Transfer to Xie Penghao | 1,413.56 |\n| 2025-12-12 | CHQ-290386 | Cheque presented | 1,580.06 |\n| 2025-12-12 | TRF-802639 | Transfer to Shen Lu | 1,076.17 |\n| 2025-12-14 | FEE-70059 | Bank charges | 78.98 |\n| 2025-12-15 | TRF-757686 | Transfer to Xinyuan Industrial Supply | 56,944.14 |\n| 2025-12-16 | TRF-669459 | Transfer to Yao Jun | 1,465.42 |\n| 2025-12-18 | TRF-655113 | Transfer to Mingde Print Works | 50,566.77 |\n| 2025-12-19 | TRF-321748 | Transfer to Shengshi Security | 29,424.11 |\n| 2025-12-20 | TRF-956925 | Transfer to Xinyuan Industrial Supply | 30,000.01 |\n| 2025-12-21 | TRF-332804 | Transfer to Deng Yi | 1,822.97 |\n| 2025-12-23 | TRF-520941 | Transfer to Chen Pengxin | 370.11 |\n| 2025-12-24 | TRF-918640 | Transfer to Xie Penghao | 1,413.56 |\n| 2025-12-25 | SAL-50613 | Salary batch | 353,798.70 |\n| 2025-12-25 | TRF-642704 | Transfer to Yuan Wenxin | 1,963.73 |\n| 2025-12-25 | TRF-956817 | Transfer to Xinyuan Textiles | 54,285.80 |\n| 2025-12-26 | CHQ-425573 | Cheque presented | 41,021.66 |\n| 2025-12-26 | TRF-459520 | Transfer to Nanfeng Freight | 25,827.48 |\n| 2025-12-26 | TRF-968903 | Transfer to Xinyuan Textiles | 19,565.42 |\n| 2025-12-28 | TRF-480777 | Transfer to Cai Yunlan | 970.12 |\n| 2025-12-28 | TRF-788076 | Transfer to Chen Pengxin | 615.91 |\n| 2025-12-30 | TRF-539079 | Transfer to Boya Freight | 11,614.10 |\n| 2025-12-30 | TRF-899435 | Transfer to Shen Hong | 1,863.47 |\n| 2025-12-31 | CHQ-783218 | Cheque presented | 20,948.37 |\n| 2025-12-31 | CHQ-817081 | Cheque presented | 11,530.00 |\n| 2025-12-31 | CHQ-961505 | Cheque presented | 41,745.90 |\n| 2025-12-31 | CHQ-976476 | Cheque presented | 30,000.00 |\n| 2025-12-31 | TRF-183159 | Transfer to Xie Penghao | 667.98 |\n\n---\n\nReply with one JSON object:\n{\"findings\": [{\"document\": \"...\", \"location\": \"...\", \"issue_type\": \"...\", \"explanation\": \"...\", \"corrected_value\": \"...\"}], \"net_cash_impact\": \"...\"}\n- findings: one object per distinct problem; [] if everything is in order\n- document: the document's title as given above\n- location: the row ID or line number, and the field (for example \"PAY-40213 / amount\")\n- issue_type: one of arithmetic (calculation / footing), transposition (transposed digits), duplicate (duplicate entry or payment), policy (policy breach), approval (missing approval / segregation of duties), cutoff (wrong period / cut-off), unit (unit or currency mismatch), rounding (rounding drift), narrative (narrative contradicts the tables), rate (wrong rate applied), mismatch (documents disagree)\n- corrected_value: the figure the document should show there (0.00 for a row that should not be there); required for every problem with a numeric fix: the one figure that belongs there (listing candidates counts as a wrong fix)\n- net_cash_impact: the net amount by which the money that left the bank account (per the bank statement) differs from what was owed under the rules: over-payments count plus, under-payments minus; problems that move no money (book-keeping, VAT and approval problems) count zero; 0.00 if nothing is wrong (one figure, exact to the fen)"
+  }
+ }
+}

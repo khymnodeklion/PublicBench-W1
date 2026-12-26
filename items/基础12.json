@@ -1,0 +1,11 @@
+{
+ "id": "基础12",
+ "section": "基础",
+ "title": "图纸审签：连续修改块",
+ "weight": "1/2",
+ "response": "json",
+ "system": "本场独立作答，不得联网、执行程序、使用外部工具或请他人代答。可按题意提交代码，由考官隔离验收。\n",
+ "history": [],
+ "turns": [],
+ "prompt": "# 图纸审签：连续修改块\n\nold 和 new 为逐字符对齐的等长标记条，均无空格。一个修改块是极大的连续不相同位置段；相同的一格就中断。位置从 1 起，两个端点都包含。\nold 和 new 各分成几段展示。每版从左到右按台账顺序拼成一条，段界不占位置，也不会截断连续修改块。\n\n## 台账\n\n```json\n{\n  \"old\": [\"ADBECABEDAEEECBBBA\", \"EDBCACDBAAAEEADCDED\", \"BABCDECBCCEECBAE\", \"ACEEADDAEDECEBCC\"],\n  \"new\": [\"ADBDDABEDECACCBBBA\", \"EDBCDDEBDCDAEADAEAB\", \"DABCDEADECEECBEA\", \"ECEEABDBDBDCEBCC\"]\n}\n```\n\n## 作答\n最后只写一个 JSON 对象作答，推算过程里不要写 JSON。不会答的项可以省略；不要用重复键。按字段计分。\n- blocks：修改块数量\n- first：首个修改块的 [起点,终点]\n- changed：所有不相同字符位置数\n"
+}

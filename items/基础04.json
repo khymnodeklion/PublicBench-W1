@@ -1,0 +1,61 @@
+{
+ "id": "基础04",
+ "section": "基础",
+ "title": "看单据图片答题",
+ "weight": "1/2",
+ "response": "text",
+ "system": "本场独立作答，不得联网、执行程序、使用外部工具或请他人代答。可按题意提交代码，由考官隔离验收。\nYou are taking a visual perception test. Look at the image or images carefully: the question is only about what is drawn in them. You may reason first. Then finish with one final line of the form `ANSWER: <answer>` that gives a single answer in the format the question asks for.",
+ "history": [],
+ "turns": [],
+ "prompt": [
+  {
+   "type": "text",
+   "text": "Image 1 of 5:"
+  },
+  {
+   "type": "image",
+   "media_type": "image/png",
+   "file": "images/基础04-1.png"
+  },
+  {
+   "type": "text",
+   "text": "Image 2 of 5:"
+  },
+  {
+   "type": "image",
+   "media_type": "image/png",
+   "file": "images/基础04-2.png"
+  },
+  {
+   "type": "text",
+   "text": "Image 3 of 5:"
+  },
+  {
+   "type": "image",
+   "media_type": "image/png",
+   "file": "images/基础04-3.png"
+  },
+  {
+   "type": "text",
+   "text": "Image 4 of 5:"
+  },
+  {
+   "type": "image",
+   "media_type": "image/png",
+   "file": "images/基础04-4.png"
+  },
+  {
+   "type": "text",
+   "text": "Image 5 of 5:"
+  },
+  {
+   "type": "image",
+   "media_type": "image/png",
+   "file": "images/基础04-5.png"
+  },
+  {
+   "type": "text",
+   "text": "Each invoice line should bill the quantity delivered according to the delivery notes (summed when an item came in more than one delivery) at the unit price on the price list. Exactly one invoice line does not. Which item is it, and what should its amount be (quantity delivered x list price)? Answer as `ANSWER: <item>; <amount>`."
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__EDITION__</title>
+<style>
+:root{--ink:#1c2430;--soft:#5d6b7c;--line:#d9e1ea;--bg:#f5f8fb;--card:#fff;--blue:#2f7fd8;--ok:#1f8a5b;--warn:#b7791f;--bad:#c0392b}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:22px 28px 8px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:var(--soft)}
+main{display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:18px;padding:12px 28px 40px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:16px}
+label{display:block;margin:10px 0 4px;color:var(--soft);font-size:13px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;font:inherit;background:#fff}
+textarea{min-height:70px}
+button{padding:9px 16px;border:0;border-radius:7px;background:var(--blue);color:#fff;font:inherit;cursor:pointer}
+button.ghost{background:#eaf1f9;color:var(--blue)}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}
+.muted{color:var(--soft);font-size:13px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;background:#eef3f8;color:var(--soft);font-size:12px;margin-right:4px}
+.big{font-size:44px;font-weight:700;line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:500}
+pre{white-space:pre-wrap;background:#0f1720;color:#dbe7f3;border-radius:8px;padding:10px;max-height:220px;overflow:auto;font-size:12px}
+.runs a{cursor:pointer;color:var(--blue)}
+.bar{height:8px;background:#e7edf3;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.secs div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>__EDITION__</h1>
+  <p>选模型、填 key、点开始。不限时，只算卷面（答对多少），用时和 token 只记下来给你看。</p>
+</header>
+<main>
+<section>
+  <div class="card">
+    <h2>1　选模型</h2>
+    <select id="preset"></select>
+    <div id="localPick" style="display:none">
+      <label>本机已加载的模型</label>
+      <div class="row"><select id="localModels"></select><button class="ghost" id="scan">重新读取</button></div>
+    </div>
+    <label>接口地址</label><input id="base" placeholder="例如 http://localhost:1234/v1">
+    <label>模型名</label><input id="model" placeholder="接口里的模型 id">
+    <p class="muted" id="where"></p>
+    <p class="muted" id="priceLine"></p>
+  </div>
+  <div class="card">
+    <h2>2　填 key</h2>
+    <input id="key" type="password" autocomplete="off" placeholder="本地模型一般不用填">
+    <label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" id="remember" style="width:auto">记住（存在本机用户目录，不进成绩和导出）</label>
+    <p class="muted"><span id="savedLine"></span> <a id="forget" style="display:none;cursor:pointer;color:var(--blue)">忘掉这个地址记住的 key</a></p>
+  </div>
+  <div class="card">
+    <h2>3　开始</h2>
+    <p id="docker" class="muted">正在检查 Docker…</p>
+    <div class="row" style="margin-bottom:10px"><button class="ghost" id="recheck">重新检查</button><button class="ghost" id="prepare">准备判卷镜像</button></div>
+    <button id="start" style="width:100%">开始考试</button>
+    <p class="muted" id="startMsg"></p>
+  </div>
+</section>
+<section>
+  <div class="card" id="live" style="display:none">
+    <h2>正在考</h2>
+    <div class="bar"><i id="barFill" style="width:0"></i></div>
+    <p id="liveLine" class="muted"></p>
+    <pre id="tail"></pre>
+    <button class="ghost" id="stop">暂停（下次可接着考）</button>
+  </div>
+  <div class="card" id="result" style="display:none"></div>
+  <div class="card runs">
+    <h2>考过的场次</h2>
+    <div id="runs" class="muted">还没有。</div>
+  </div>
+</section>
+</main>
+<script>
+const T = "__TOKEN__";
+const $ = id => document.getElementById(id);
+let state = null, models = null, current = null, wasRunning = false;
+async function api(path, body) {
+  const opt = {headers: {"X-W1": T}};
+  if (body !== undefined) { opt.method = "POST"; opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
+  const r = await fetch(path, opt);
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || r.status);
+  return data;
+}
+function frac(w) { const [a, b] = String(w).split("/"); return Number(a) / Number(b || 1); }
+function text(el, s) { el.textContent = s; return el; }
+function make(tag, s, cls) { const e = document.createElement(tag); if (s !== undefined) e.textContent = s; if (cls) e.className = cls; return e; }
+function isLocalUrl(u) { try { const h = new URL(u).hostname; return h === "localhost" || h.startsWith("127.") || h.startsWith("192.168.") || h.startsWith("10.") || /^172\.(1[6-9]|2\d|3[01])\./.test(h) || h.endsWith(".local"); } catch { return false; } }
+function endpointId(u) { try { const x = new URL(u.trim()); const port = x.port || (x.protocol === "https:" ? "443" : "80"); return `${x.protocol.replace(":", "")}://${x.hostname.toLowerCase()}:${port}${x.pathname.replace(/\/+$/, "")}`; } catch { return ""; } }
+function baselineLine(i) {
+  // 作者自己用订阅模型试考这个包的成绩，给你一个参照。走的是订阅命令行，不是 API，不进任何榜。
+  const rows = (state && state.baseline) || [];
+  const p = make("p", "", "muted");
+  if (!rows.length) return p;
+  p.textContent = "参照（作者用订阅模型试考这个包，命令行转接，不是 API，不进任何榜）：" +
+    rows.map(b => `${b.name}${b.effort ? " " + b.effort : ""}${b.paper ? "（" + b.paper + "）" : ""} 卷面 ${b.score}`).join("；") + `。${rows[0].date || ""}`;
+  return p;
+}
+function profile() {
+  const p = models.all[$("preset").value] || {};
+  const same = p.base_url === $("base").value.trim() && (!p.model || p.model === $("model").value.trim());
+  return {name: same && p.model ? p.name : $("model").value.trim(), base_url: $("base").value.trim(), model: $("model").value.trim(),
+          price: same ? p.price : null, currency: same ? p.currency : null, max_output_tokens: same ? p.max_output_tokens : null};
+}
+function describe() {
+  const p = profile();
+  const local = isLocalUrl(p.base_url);
+  text($("where"), p.base_url ? (local ? "本地模型：不花钱，不需要 key。" : "云端模型：按量计费的接口会产生费用。") : "");
+  text($("priceLine"), local || !p.base_url ? "" : p.price ? `价格（${models.as_of} 抄的，每百万 token）：输入 ${p.price.input}，输出 ${p.price.output} ${p.currency || ""}` : "价格未填（不影响考试）");
+  text($("savedLine"), state && state.saved.includes(endpointId(p.base_url)) ? "这个地址之前记住过 key，不填就用记住的。" : "");
+  $("forget").style.display = state && state.saved.includes(endpointId(p.base_url)) ? "" : "none";
+}
+async function scanLocal() {
+  const sel = $("localModels"); sel.innerHTML = "";
+  try {
+    const r = await api("/api/local-models", {base_url: $("base").value.trim(), key: $("key").value});
+    if (!r.models.length) { sel.append(make("option", "（没读到已加载的模型，请在本地软件里先加载一个）")); return; }
+    for (const m of r.models) { const o = make("option", m); o.value = m; sel.append(o); }
+    $("model").value = r.models[0]; describe();
+  } catch (e) { sel.append(make("option", "读不到：本地软件开着吗？服务开了吗？")); }
+}
+function fillPresets() {
+  const sel = $("preset"); models.all = {};
+  const g1 = make("optgroup"); g1.label = "本机模型（免费）";
+  const g2 = make("optgroup"); g2.label = `云端模型（价格为 ${models.as_of} 公开价，可改 w1pub/models.json）`;
+  const g3 = make("optgroup"); g3.label = "其他";
+  let i = 0;
+  for (const m of models.local) { const o = make("option", m.name); o.value = "p" + i; models.all["p" + i++] = m; g1.append(o); }
+  for (const m of models.cloud) { const o = make("option", m.name + (m.price ? "" : "（价格未填）")); o.value = "p" + i; models.all["p" + i++] = m; g2.append(o); }
+  const o = make("option", "自己填（接口地址 + 模型名 + key）"); o.value = "custom"; g3.append(o);
+  sel.append(g1, g2, g3);
+  sel.onchange = () => {
+    const p = models.all[sel.value];
+    if (p) { $("base").value = p.base_url; $("model").value = p.model || ""; }
+    else { $("base").value = ""; $("model").value = ""; }
+    $("key").value = "";   // 换了服务就清掉 key，免得把这家的 key 发给另一家
+    $("localPick").style.display = p && p.local ? "" : "none";
+    if (p && p.local) scanLocal();
+    describe();
+  };
+  sel.onchange();
+}
+function showDocker(d) {
+  const el = $("docker"); el.className = d.ok ? "ok" : "warn";
+  text(el, d.text + (d.ok ? "" : "（其余 58 道题照常考，不受影响）"));
+  $("prepare").style.display = d.ok ? "none" : "";
+}
+async function refresh() {
+  state = await api("/api/state");
+  if (!models) { models = state.models; fillPresets(); }
+  showDocker(state.docker);
+  const job = state.job, pr = state.progress;
+  const running = job && job.running;
+  $("live").style.display = running ? "" : "none";
+  $("start").disabled = !!running;
+  if (running && pr) {
+    $("barFill").style.width = (100 * (pr.n - 1) / pr.total) + "%";
+    text($("liveLine"), `第 ${pr.n} / ${pr.total} 题：${pr.item}　（不限时，模型在想就一直等）`);
+    text($("tail"), pr.tail || "等模型开口…");
+  }
+  if (job && !running && job.message) text($("startMsg"), job.message);
+  const box = $("runs"); box.innerHTML = "";
+  if (!state.runs.length) box.textContent = "还没有。";
+  for (const r of state.runs) {
+    const line = make("div"); line.style.margin = "6px 0";
+    const a = make("a", `${r.info.name}`); a.onclick = () => openResult(r.id);
+    line.append(a, make("span", `　${r.info.local ? "本地" : "云端"}　${r.info.started.replace("T", " ")}　${r.done}/${r.total} 题　` +
+      (r.score != null ? `卷面 ${r.score}` : r.info.status), "muted"));
+    if (!running && r.done < r.total && r.score == null) {
+      const b = make("button", "接着考", "ghost"); b.style.marginLeft = "8px"; b.style.padding = "3px 10px";
+      // 只有输入框里的地址就是这场的地址，才把框里的 key 带上；否则用这场地址记住的 key
+      b.onclick = async () => { try { await api("/api/resume", {id: r.id, key: endpointId($("base").value) === endpointId(r.info.endpoint) ? $("key").value : ""}); current = r.id; refresh(); } catch (e) { alert(e.message); } };
+      line.append(b);
+    }
+    if (!running && r.done >= r.total && r.score == null) {
+      const b = make("button", "判分", "ghost"); b.style.marginLeft = "8px"; b.style.padding = "3px 10px";
+      b.onclick = async () => { b.disabled = true; b.textContent = "判分中…"; try { await api("/api/regrade", {id: r.id}); openResult(r.id); } catch (e) { alert(e.message); } refresh(); };
+      line.append(b);
+    }
+    box.append(line);
+  }
+  if (current && wasRunning && !running) openResult(current, true);
+  wasRunning = !!running;
+}
+async function openResult(id, quiet) {
+  current = id;
+  const r = await api("/api/result?id=" + encodeURIComponent(id));
+  const box = $("result"); box.style.display = ""; box.innerHTML = "";
+  const i = r.info, s = r.score;
+  box.append(make("h2", i.name));
+  const tags = make("p");
+  for (const t of [i.local ? "本地模型" : "云端模型", "不限时", "只算卷面", i.edition]) tags.append(make("span", t, "pill"));
+  box.append(tags, make("p", `接口 ${i.endpoint}　模型 ${i.model}　开始 ${i.started.replace("T", " ")}`, "muted"));
+  if (!s) { box.append(make("p", "还没交卷。" + (i.status || ""), "muted")); return; }
+  box.append(make("div", s["卷面分"], "big"), make("p", "卷面分（满分 100）。" + s["说明"], "muted"));
+  if (s["未判题数"]) box.append(make("p", `有 ${s["未判题数"]} 道题没判（多半是 Docker 没准备好），先按 0 计。准备好后点「重新判分」。`, "warn"));
+  const secs = make("div", undefined, "secs");
+  for (const [k, v] of Object.entries(s["分区"])) { const d = make("div"); d.append(make("div", k, "muted"), make("b", `${v["百分比"]}%`), make("div", `${v["得分"]} / ${v["满分"]}`, "muted")); secs.append(d); }
+  box.append(secs);
+  const u = s["用量"];
+  box.append(make("p", `用量（只记录，不算分）：输入 ${u["输入token"].toLocaleString()} token，输出 ${u["输出token"].toLocaleString()} token，用时 ${(u["用时秒"] / 60).toFixed(1)} 分钟。`, "muted"));
+  // 人工终审
+  const rv = make("div"); rv.style.margin = "14px 0"; rv.append(make("h2", "人工终审（0–100）"));
+  const sc = make("input"); sc.type = "number"; sc.min = 0; sc.max = 100; sc.placeholder = "你给的分";
+  const cm = make("textarea"); cm.placeholder = "一句评语：哪里好、哪里翻车";
+  if (s["人工终审"]) { sc.value = s["人工终审"]["分数"]; cm.value = s["人工终审"]["评语"]; }
+  const save = make("button", "保存终审");
+  save.onclick = async () => { if (sc.value.trim() === "") { alert("先填分数（0–100）"); return; } try { await api("/api/review", {id, score: Number(sc.value), comment: cm.value}); openResult(id); } catch (e) { alert(e.message); } };
+  const rg = make("button", "重新判分", "ghost"); rg.style.marginLeft = "8px";
+  rg.onclick = async () => { await api("/api/regrade", {id}); openResult(id); };
+  rv.append(sc, make("div", "", ""), cm, make("div"), save, rg);
+  box.append(rv);
+  const tot = make("p");
+  tot.append(make("b", "合计："), document.createTextNode(s["合计"] != null ? `${s["合计"]}（卷面 × ½ + 人工终审 × ½）` : "填了人工终审后出现（卷面 × ½ + 人工终审 × ½）"));
+  box.append(tot, make("p", "官方参考分：待定", "muted"));
+  box.append(baselineLine(i));
+  // 逐题
+  const tb = make("table"); const hd = make("tr");
+  for (const h of ["题", "分值", "得分率", "用时", "输出 token", "说明"]) hd.append(make("th", h));
+  tb.append(hd);
+  for (const q of s["逐题"]) {
+    const tr = make("tr");
+    tr.append(make("td", `${q.id} ${q.title}`), make("td", frac(q.weight).toFixed(2)),
+      make("td", (q.ratio * 100).toFixed(0) + "%", q.ratio >= .999 ? "ok" : q.ratio > 0 ? "warn" : "bad"),
+      make("td", q.seconds != null ? q.seconds.toFixed(0) + " 秒" : ""), make("td", q.output_tokens ?? ""),
+      make("td", [q.tags.join("、"), q.reason].filter(Boolean).join("：").slice(0, 300)));
+    tb.append(tr);
+  }
+  box.append(make("h2", "逐题"), tb);
+  if (!quiet) box.scrollIntoView({behavior: "smooth"});
+}
+$("base").oninput = $("model").oninput = describe;
+$("scan").onclick = scanLocal;
+$("forget").onclick = async () => { await api("/api/forget", {base_url: $("base").value.trim()}); state = await api("/api/state"); describe(); };
+$("recheck").onclick = async () => showDocker(await api("/api/docker/check", {}));
+$("prepare").onclick = async () => { text($("docker"), "正在准备判卷镜像（要联网，可能几分钟）…"); const r = await api("/api/docker/prepare", {}); alert(r.text); showDocker(r.docker); };
+$("stop").onclick = async () => { await api("/api/stop", {}); text($("liveLine"), "正在暂停：等这一题断开就停。这一题不算，下次接着考时重答。"); };
+$("start").onclick = async () => {
+  const p = profile();
+  if (!p.base_url || !p.model) { text($("startMsg"), "先选模型：地址和模型名都要有。"); return; }
+  try {
+    const est = await api("/api/estimate", {profile: p});
+    if (est.paid && !confirm(est.text)) return;
+    const r = await api("/api/start", {profile: p, key: $("key").value, remember: $("remember").checked});
+    current = r.id; text($("startMsg"), "开始了。可以关掉浏览器，别关黑色窗口；回来刷新页面就能看到进度。");
+    refresh();
+  } catch (e) { text($("startMsg"), e.message); }
+};
+// 地址后面带 #run=<场次文件夹名> 就直接打开那一场的成绩（方便收藏和截图）
+refresh().then(() => { const m = location.hash.match(/^#run=(.+)$/); if (m) openResult(decodeURIComponent(m[1]), true); });
+setInterval(refresh, 2000);
+</script>
+</body>
+</html>

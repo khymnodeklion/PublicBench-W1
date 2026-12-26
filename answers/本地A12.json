@@ -1,0 +1,48 @@
+{
+ "id": "本地A12",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "OUT": {
+    "final": "最终各课对应的学号数组（学号升序）；没有学生的课也写空数组",
+    "promoted": "第二轮获得席位的学号数组",
+    "unplaced": "两轮后未录且未退出的学号数组"
+   },
+   "SETS": [
+    "promoted",
+    "unplaced"
+   ]
+  },
+  "spec": {
+   "id": "M15",
+   "answer": {
+    "final": {
+     "国画": [
+      86,
+      90
+     ],
+     "测绘": [
+      97
+     ],
+     "文学": [
+      29
+     ]
+    },
+    "promoted": [
+     97
+    ],
+    "unplaced": [
+     33,
+     83
+    ]
+   }
+  }
+ }
+}

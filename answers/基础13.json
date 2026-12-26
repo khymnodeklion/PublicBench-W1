@@ -1,0 +1,45 @@
+{
+ "id": "基础13",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "OUT": {
+    "new_ids": "适用新保留比例的批号数组",
+    "amounts": "各批应付，键为批号，值为分",
+    "total": "应付合计（分）"
+   },
+   "SETS": [
+    "new_ids"
+   ],
+   "WEIGHTS": {
+    "new_ids": 2,
+    "amounts": 4,
+    "total": 2
+   }
+  },
+  "spec": {
+   "id": "M03",
+   "answer": {
+    "new_ids": [
+     "B",
+     "C",
+     "F"
+    ],
+    "amounts": {
+     "C": 1215,
+     "F": 1087,
+     "B": 874,
+     "G": 881
+    },
+    "total": 4057
+   }
+  }
+ }
+}

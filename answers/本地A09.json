@@ -1,0 +1,38 @@
+{
+ "id": "本地A09",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "OUT": {
+    "early": "在前 horizon-1 轮成功的概率",
+    "success": "在前 horizon 轮成功的概率",
+    "unresolved": "第 horizon 轮后从未出现任一串的概率"
+   },
+   "RAT": [
+    "early",
+    "success",
+    "unresolved"
+   ],
+   "WEIGHTS": {
+    "early": 2,
+    "success": 4,
+    "unresolved": 2
+   }
+  },
+  "spec": {
+   "id": "Q11",
+   "answer": {
+    "early": "203569744/556115625",
+    "success": "3320129008/8341734375",
+    "unresolved": "26746932175637/238248275484375"
+   }
+  }
+ }
+}

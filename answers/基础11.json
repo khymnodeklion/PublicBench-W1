@@ -1,0 +1,28 @@
+{
+ "id": "基础11",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "OUT": {
+    "sku": "货号字符串",
+    "name": "品名字符串",
+    "size": "规格字符串"
+   }
+  },
+  "spec": {
+   "id": "B07",
+   "answer": {
+    "sku": "R646",
+    "name": "可可, \"云,岚\"",
+    "size": "1.575 kg, 单包"
+   }
+  }
+ }
+}

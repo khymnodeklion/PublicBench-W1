@@ -1,0 +1,58 @@
+{
+ "id": "基础07",
+ "family": "c_spec",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "spec": {
+   "type": "claude-items.specdiff",
+   "truth": [
+    {
+     "site": "age",
+     "clause": "5.1",
+     "function": "too_old",
+     "clauses": [
+      "5.1"
+     ],
+     "functions": [
+      "too_old"
+     ],
+     "variant": "ge"
+    },
+    {
+     "site": "conv_date",
+     "clause": "2.1",
+     "function": "to_cny",
+     "clauses": [
+      "2.1"
+     ],
+     "functions": [
+      "to_cny"
+     ],
+     "variant": "booked"
+    },
+    {
+     "site": "meal_day",
+     "clause": "3.1",
+     "function": "meal_total",
+     "clauses": [
+      "3.1"
+     ],
+     "functions": [
+      "meal_total"
+     ],
+     "variant": "per_receipt"
+    }
+   ],
+   "decoys": [
+    "allowance",
+    "approve_edge",
+    "receipt",
+    "taxi"
+   ],
+   "notes": [
+    "nights"
+   ]
+  }
+ }
+}

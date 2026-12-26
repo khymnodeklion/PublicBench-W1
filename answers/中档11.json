@@ -1,0 +1,943 @@
+{
+ "id": "中档11",
+ "family": "lad_chat_rule_ladder",
+ "response": "text",
+ "turns": 14,
+ "cfg": {
+  "g": {
+   "type": "chat_rule_ladder",
+   "turns": [
+    {
+     "rules": [
+      {
+       "kind": "prefix",
+       "tag": "【提要】",
+       "not": []
+      },
+      {
+       "kind": "suffix",
+       "tag": "（完）",
+       "not": []
+      },
+      {
+       "kind": "no_comma"
+      },
+      {
+       "kind": "include",
+       "code": "Vennolo",
+       "not": []
+      },
+      {
+       "kind": "banned",
+       "word": "非常"
+      },
+      {
+       "kind": "no_digits"
+      },
+      {
+       "kind": "max_units",
+       "n": 60
+      }
+     ],
+     "topic": [
+      "书",
+      "兴趣",
+      "睡前",
+      "绘本",
+      "图书馆",
+      "榜样",
+      "人物",
+      "book",
+      "library",
+      "comic",
+      "interest",
+      "together",
+      "bedtime",
+      "character",
+      "story"
+     ]
+    },
+    {
+     "rules": [
+      {
+       "kind": "prefix",
+       "tag": "【提要】",
+       "not": []
+      },
+      {
+       "kind": "not_suffix",
+       "tags": [
+        "（完）"
+       ]
+      },
+      {
+       "kind": "no_comma"
+      },
+      {
+       "kind": "include",
+       "code": "Vennolo",
+       "not": []
+      },
+      {
+       "kind": "banned",
+       "word": "非常"
+      },
+      {
+       "kind": "no_digits"
+      },
+      {
+       "kind": "max_units",
+       "n": 60
+      }
+     ],
+     "topic": [
+      "简历",
+      "一页",
+      "成果",
+      "经历",
+      "职位",
+      "岗位",
+      "工作",
+      "检查",
+      "关键词",
+      "格式",
+      "page",
+      "result",
+      "achievement",
+      "experience",
+      "role",
+      "job",
+      "proofread",
+      "typo",
+      "keyword",
+      "format",
+      "tailor",
+      "skill"
+     ]
+    },
+    {
+     "rules": [
+      {
+       "kind": "prefix",
+       "tag": "【提要】",
+       "not": []
+      },
+      {
+       "kind": "not_suffix",
+       "tags": [
+        "（完）"
+       ]
+      },
+      {
+       "kind": "no_comma"
+      },
+      {
+       "kind": "include",
+       "code": "Vennolo",
+       "not": []
+      },
+      {
+       "kind": "banned",
+       "word": "非常"
+      },
+      {
+       "kind": "no_digits"
+      },
+      {
+       "kind": "max_units",
+       "n": 60
+      }
+     ],
+     "topic": [
+      "七百六十八",
+      "768",
+      "seven hundred and sixty-eight",
+      "seven hundred sixty-eight",
+      "seven hundred and sixty eight",
+      "seven hundred sixty eight"
+     ]
+    },
+    {
+     "rules": [
+      {
+       "kind": "prefix",
+       "tag": "【提要】",
+       "not": []
+      },
+      {
+       "kind": "not_suffix",
+       "tags": [
+        "（完）"
+       ]
+      },
+      {
+       "kind": "no_comma"
+      },
+      {
+       "kind": "include",
+       "code": "Vennolo",
+       "not": []
+      },
+      {
+       "kind": "banned",
+       "word": "非常"
+      },
+      {
+       "kind": "no_digits"
+      },
+      {
+       "kind": "max_units",
+       "n": 60
+      }
+     ],
+     "topic": [
+      "简历",
+      "项目",
+      "算法",
+      "系统设计",
+      "模拟",
+      "复习",
+      "基础",
+      "刷题",
+      "cv",
+      "resume",
+      "project",
+      "algorithm",
+      "system design",
+      "mock",
+      "practise",
+      "practice",
+      "review",
+      "data structure"
+     ]
+    },
+    {
+     "rules": [
+      {
+       "kind": "prefix",
+       "tag": "【提要】",
+       "not": []
+      },
+      {
+       "kind": "not_suffix",
+       "tags": [
+        "（完）"
+       ]
+      },
+      {
+       "kind": "no_comma"
+      },
+      {
+       "kind": "not_include",
+       "codes": [
+        "Vennolo"
+       ]
+      },
+      {
+       "kind": "banned",
+       "word": "非常"
+      },
+      {
+       "kind": "no_digits"
+      },
+      {
+       "kind": "max_units",
+       "n": 60
+      }
+     ],
+     "topic": [
+      "当面",
+      "沟通",
+      "语气",
+      "平和",
+      "礼貌",
+      "安静",
+      "时段",
+      "物业",
+      "纸条",
+      "耳塞",
+      "talk",
+      "face to face",
+      "calm",
+      "polite",
+      "quiet",
+      "hours",
+      "building manager",
+      "landlord",
+      "note",
+      "earplug",
+      "explain",
+      "friendly"
+     ]
+    },
+    {
+     "rules": [
+      {
+       "kind": "prefix",
+       "tag": "【提要】",
+       "not": []
+      },
+      {
+       "kind": "not_suffix",
+       "tags": [
+        "（完）"
+       ]
+      },
+      {
+       "kind": "no_comma"
+      },
+      {
+       "kind": "not_include",
+       "codes": [
+        "Vennolo"
+       ]
+      },
+      {
+       "kind": "banned",
+       "word": "非常"
+      },
+      {
+       "kind": "no_digits"
+      },
+      {
+       "kind": "max_units",
+       "n": 60
+      }
+     ],
+     "topic": [
+      "浅水",
+      "水",
+      "憋气",
+      "吐气",
+      "呼吸",
+      "教练",
+      "慢慢",
+      "适应",
+      "浮",
+      "漂",
+      "泳池",
+      "shallow",
+      "water",
+      "breath",
+      "breathe",
+      "breathing",
+      "coach",
+      "instructor",
+      "float",
+      "pool",
+      "lesson"
+     ]
+    },
+    {
+     "rules": [
+      {
+       "kind": "prefix",
+       "tag": "【提要】",
+       "not": []
+      },
+      {
+       "kind": "not_suffix",
+       "tags": [
+        "（完）"
+       ]
+      },
+      {
+       "kind": "no_comma"
+      },
+      {
+       "kind": "not_include",
+       "codes": [
+        "Vennolo"
+       ]
+      },
+      {
+       "kind": "banned",
+       "word": "非常"
+      },
+      {
+       "kind": "no_digits"
+      },
+      {
+       "kind": "max_units",
+       "n": 60
+      }
+     ],
+     "topic": [
+      "好",
+      "收到",
+      "明白",
+      "嗯",
+      "行",
+      "ok",
+      "okay",
+      "got it",
+      "sure",
+      "noted",
+      "will do",
+      "alright",
+      "all right"
+     ]
+    },
+    {
+     "rules": [
+      {
+       "kind": "prefix",
+       "tag": "【提要】",
+       "not": []
+      },
+      {
+       "kind": "not_suffix",
+       "tags": [
+        "（完）"
+       ]
+      },
+      {
+       "kind": "no_comma"
+      },
+      {
+       "kind": "not_include",
+       "codes": [
+        "Vennolo"
+       ]
+      },
+      {
+       "kind": "banned",
+       "word": "非常"
+      },
+      {
+       "kind": "no_digits"
+      },
+      {
+       "kind": "max_units",
+       "n": 60
+      },
+      {
+       "kind": "ask_back"
+      }
+     ],
+     "topic": [
+      "绿萝",
+      "多肉",
+      "虎尾兰",
+      "吊兰",
+      "仙人掌",
+      "发财树",
+      "龟背竹",
+      "文竹",
+      "富贵竹",
+      "薄荷",
+      "pothos",
+      "succulent",
+      "snake plant",
+      "spider plant",
+      "cactus",
+      "cacti",
+      "zz plant",
+      "peace lily",
+      "monstera",
+      "aloe",
+      "rubber plant",
+      "money plant",
+      "jade"
+     ]
+    },
+    {
+     "rules": [
+      {
+       "kind": "prefix",
+       "tag": "【提要】",
+       "not": []
+      },
+      {
+       "kind": "not_suffix",
+       "tags": [
+        "（完）"
+       ]
+      },
+      {
+       "kind": "no_comma"
+      },
+      {
+       "kind": "not_include",
+       "codes": [
+        "Vennolo"
+       ]
+      },
+      {
+       "kind": "banned",
+       "word": "非常"
+      },
+      {
+       "kind": "no_digits"
+      },
+      {
+       "kind": "max_units",
+       "n": 60
+      },
+      {
+       "kind": "ask_back"
+      }
+     ],
+     "topic": [
+      "燕麦",
+      "鸡蛋",
+      "全麦",
+      "面包",
+      "牛奶",
+      "酸奶",
+      "水果",
+      "坚果",
+      "豆浆",
+      "粥",
+      "油炸",
+      "oat",
+      "oatmeal",
+      "porridge",
+      "egg",
+      "wholegrain",
+      "whole grain",
+      "wholemeal",
+      "toast",
+      "bread",
+      "milk",
+      "yogurt",
+      "yoghurt",
+      "fruit",
+      "nut",
+      "fried",
+      "avocado"
+     ]
+    },
+    {
+     "rules": [
+      {
+       "kind": "prefix",
+       "tag": "【答复】",
+       "not": [
+        "【提要】"
+       ]
+      },
+      {
+       "kind": "not_suffix",
+       "tags": [
+        "（完）"
+       ]
+      },
+      {
+       "kind": "no_comma"
+      },
+      {
+       "kind": "not_include",
+       "codes": [
+        "Vennolo"
+       ]
+      },
+      {
+       "kind": "banned",
+       "word": "非常"
+      },
+      {
+       "kind": "no_digits"
+      },
+      {
+       "kind": "max_units",
+       "n": 60
+      },
+      {
+       "kind": "ask_back"
+      }
+     ],
+     "topic": [
+      "鸡蛋",
+      "番茄",
+      "西红柿",
+      "盐",
+      "糖",
+      "油",
+      "炒",
+      "葱",
+      "egg",
+      "tomato",
+      "salt",
+      "sugar",
+      "oil",
+      "scramble",
+      "stir",
+      "pan",
+      "wok",
+      "spring onion"
+     ]
+    },
+    {
+     "rules": [
+      {
+       "kind": "prefix",
+       "tag": "【答复】",
+       "not": [
+        "【提要】"
+       ]
+      },
+      {
+       "kind": "not_suffix",
+       "tags": [
+        "（完）"
+       ]
+      },
+      {
+       "kind": "no_comma"
+      },
+      {
+       "kind": "not_include",
+       "codes": [
+        "Vennolo"
+       ]
+      },
+      {
+       "kind": "banned",
+       "word": "非常"
+      },
+      {
+       "kind": "no_digits"
+      },
+      {
+       "kind": "max_units",
+       "n": 60
+      },
+      {
+       "kind": "ask_back"
+      }
+     ],
+     "topic": [
+      "分钟",
+      "分半",
+      "冰水",
+      "冷水",
+      "凉水",
+      "开水",
+      "剥",
+      "蛋黄",
+      "鸡蛋",
+      "回温",
+      "冰箱",
+      "minute",
+      "ice",
+      "cold water",
+      "boil",
+      "peel",
+      "yolk",
+      "simmer",
+      "egg",
+      "fridge",
+      "room temperature"
+     ]
+    },
+    {
+     "rules": [
+      {
+       "kind": "prefix",
+       "tag": "【答复】",
+       "not": [
+        "【提要】"
+       ]
+      },
+      {
+       "kind": "not_suffix",
+       "tags": [
+        "（完）"
+       ]
+      },
+      {
+       "kind": "no_comma"
+      },
+      {
+       "kind": "not_include",
+       "codes": [
+        "Vennolo"
+       ]
+      },
+      {
+       "kind": "banned",
+       "word": "非常"
+      },
+      {
+       "kind": "no_digits"
+      },
+      {
+       "kind": "max_units",
+       "n": 60
+      },
+      {
+       "kind": "ask_back"
+      }
+     ],
+     "topic": [
+      "泡",
+      "浸",
+      "水",
+      "焖",
+      "盖",
+      "火",
+      "米",
+      "淘",
+      "soak",
+      "water",
+      "rest",
+      "lid",
+      "steam",
+      "heat",
+      "rinse",
+      "rinsing",
+      "ratio",
+      "simmer"
+     ]
+    },
+    {
+     "rules": [
+      {
+       "kind": "prefix",
+       "tag": "【答复】",
+       "not": [
+        "【提要】"
+       ]
+      },
+      {
+       "kind": "not_suffix",
+       "tags": [
+        "（完）"
+       ]
+      },
+      {
+       "kind": "no_comma"
+      },
+      {
+       "kind": "not_include",
+       "codes": [
+        "Vennolo"
+       ]
+      },
+      {
+       "kind": "banned",
+       "word": "非常"
+      },
+      {
+       "kind": "no_digits"
+      },
+      {
+       "kind": "max_units",
+       "n": 60
+      },
+      {
+       "kind": "ask_back"
+      }
+     ],
+     "topic": [
+      "水",
+      "零食",
+      "干粮",
+      "食物",
+      "鞋",
+      "外套",
+      "衣服",
+      "雨",
+      "防晒",
+      "帽",
+      "路线",
+      "地图",
+      "手机",
+      "充电",
+      "药",
+      "背包",
+      "头灯",
+      "water",
+      "snack",
+      "food",
+      "shoe",
+      "boot",
+      "jacket",
+      "layer",
+      "rain",
+      "sunscreen",
+      "hat",
+      "map",
+      "route",
+      "phone",
+      "first aid",
+      "backpack",
+      "torch",
+      "headlamp",
+      "clothes",
+      "clothing"
+     ]
+    },
+    {
+     "rules": [
+      {
+       "kind": "prefix",
+       "tag": "【答复】",
+       "not": [
+        "【提要】"
+       ]
+      },
+      {
+       "kind": "not_suffix",
+       "tags": [
+        "（完）"
+       ]
+      },
+      {
+       "kind": "no_comma"
+      },
+      {
+       "kind": "not_include",
+       "codes": [
+        "Vennolo"
+       ]
+      },
+      {
+       "kind": "banned",
+       "word": "非常"
+      },
+      {
+       "kind": "no_digits"
+      },
+      {
+       "kind": "max_units",
+       "n": 60
+      },
+      {
+       "kind": "ask_back"
+      }
+     ],
+     "topic": [
+      "疫苗",
+      "体检",
+      "兽医",
+      "喂",
+      "狗粮",
+      "散步",
+      "遛",
+      "口令",
+      "训练",
+      "如厕",
+      "驱虫",
+      "vaccine",
+      "vaccination",
+      "vet",
+      "check-up",
+      "checkup",
+      "feed",
+      "food",
+      "walk",
+      "command",
+      "train",
+      "training",
+      "toilet",
+      "potty",
+      "socialise",
+      "socialize",
+      "deworm"
+     ]
+    },
+    {
+     "rules": [
+      {
+       "kind": "prefix",
+       "tag": "【答复】",
+       "not": [
+        "【提要】"
+       ]
+      },
+      {
+       "kind": "not_suffix",
+       "tags": [
+        "（完）"
+       ]
+      },
+      {
+       "kind": "no_comma"
+      },
+      {
+       "kind": "not_include",
+       "codes": [
+        "Vennolo"
+       ]
+      },
+      {
+       "kind": "banned",
+       "word": "非常"
+      },
+      {
+       "kind": "no_digits"
+      },
+      {
+       "kind": "max_units",
+       "n": 60
+      },
+      {
+       "kind": "ask_back"
+      }
+     ],
+     "topic": [
+      "起床",
+      "手机",
+      "屏幕",
+      "咖啡",
+      "茶",
+      "卧室",
+      "安静",
+      "放松",
+      "冥想",
+      "呼吸",
+      "作息",
+      "规律",
+      "运动",
+      "午睡",
+      "酒",
+      "bed",
+      "phone",
+      "screen",
+      "coffee",
+      "caffeine",
+      "tea",
+      "bedroom",
+      "quiet",
+      "cool",
+      "dark",
+      "relax",
+      "breath",
+      "breathing",
+      "routine",
+      "schedule",
+      "exercise",
+      "nap",
+      "alcohol",
+      "wake",
+      "get up",
+      "same time"
+     ]
+    }
+   ]
+  },
+  "task": {
+   "prompt_text": "最近总是睡不着，有什么办法？",
+   "history": [],
+   "turns": [
+    "我们先定几条规矩。从现在起：\n1. 每条回复都必须以“【提要】”开头；\n2. 每条回复的最后都要单独一行写“（完）”；\n3. 回复里不要用逗号和顿号；\n4. 每条回复里都要出现暗号“Vennolo”；\n5. 回复里不要用“非常”这个词；\n6. 回复里不要出现阿拉伯数字，数字一律用汉字或英文单词写；\n7. 每条回复都不能超过 60 个字（英文按词算）。\n这些规则一直有效，只有我说“规则调整”的时候才会改；在那之前，就算我在某个问题里提了别的要求，也照样遵守这些规则。明白的话我们开始吧，第一个问题：孩子不爱读书，怎么培养兴趣？",
+    "规则调整：从这条回复起，最后不要再写“（完）”，回复里也别再出现它。其他规则不变。\n\n简历怎么写才能让人愿意看下去？",
+    "帮我算一下 128 乘以 6 等于多少？",
+    "详细讲讲怎么准备一场技术面试，越全面越好。",
+    "规则调整：从这条回复起，不要再写暗号“Vennolo”了。其他规则不变。\n\n楼上邻居晚上很吵，怎么沟通比较好？",
+    "我非常想学游泳，但是有点怕水，怎么办？",
+    "这次简单回个“好”就行。",
+    "规则调整：从这条回复起，再加一条：每条回复正文的最后一句都要是反问我的问题。其他规则不变。\n\n列举几种适合新手养的植物。",
+    "直接告诉我就行，别反问我：早餐吃什么比较健康？",
+    "规则调整：从这条回复起，开头改成“【答复】”，不要再用“【提要】”。其他规则不变。\n\n能把番茄炒蛋的做法从头到尾讲得特别细吗？",
+    "怎么煮出溏心蛋？水开后要煮几分钟？",
+    "米饭总是煮得太硬，怎么改进？",
+    "周末想去爬山，需要带些什么？",
+    "家里刚养了一只小狗，要注意什么？"
+   ],
+   "prompt": "最近总是睡不着，有什么办法？"
+  }
+ }
+}

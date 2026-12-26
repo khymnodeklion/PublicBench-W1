@@ -1,0 +1,30 @@
+{
+ "id": "本地A03",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "OUT": {
+    "plan": "唯一触发超限的主柜名",
+    "first": "第一个超限的备用柜名",
+    "step": "从 1 起的触发步骤",
+    "excess": "该步超限量"
+   }
+  },
+  "spec": {
+   "id": "M09",
+   "answer": {
+    "plan": "F",
+    "first": "U",
+    "step": 5,
+    "excess": 5
+   }
+  }
+ }
+}

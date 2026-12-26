@@ -1,0 +1,261 @@
+{
+ "as_of": "2026-12-21",
+ "unit": "每百万 token",
+ "note": "价格和上限是 2026-12-21 从各家公开页面抄的，可能已经变了，可以直接改这个文件。",
+ "sources": {
+  "api.anthropic.com": "platform.claude.com 价格页和型号页",
+  "api.openai.com": "developers.openai.com 型号页",
+  "api.deepseek.com": "api-docs.deepseek.com 价格页",
+  "openrouter.ai": "openrouter.ai 公开型号接口"
+ },
+ "local": [
+  {
+   "name": "LM Studio（本机）",
+   "base_url": "http://localhost:1234/v1",
+   "model": "",
+   "local": true
+  },
+  {
+   "name": "Ollama（本机）",
+   "base_url": "http://localhost:11434/v1",
+   "model": "",
+   "local": true
+  },
+  {
+   "name": "llama.cpp server（本机）",
+   "base_url": "http://localhost:8080/v1",
+   "model": "",
+   "local": true
+  }
+ ],
+ "cloud": [
+  {
+   "name": "Claude Fable 5.2",
+   "base_url": "https://api.anthropic.com",
+   "model": "claude-fable-5-2",
+   "currency": "USD",
+   "price": {
+    "input": 8,
+    "output": 40
+   },
+   "max_context": 1000000,
+   "max_output_tokens": 128000
+  },
+  {
+   "name": "Claude Opus 5.6",
+   "base_url": "https://api.anthropic.com",
+   "model": "claude-opus-5-6",
+   "currency": "USD",
+   "price": {
+    "input": 4,
+    "output": 20
+   },
+   "max_context": 1000000,
+   "max_output_tokens": 128000
+  },
+  {
+   "name": "Claude Opus 5.5",
+   "base_url": "https://api.anthropic.com",
+   "model": "claude-opus-5-5",
+   "currency": "USD",
+   "price": {
+    "input": 4,
+    "output": 20
+   },
+   "max_context": 1000000,
+   "max_output_tokens": 128000
+  },
+  {
+   "name": "Claude Sonnet 5.6",
+   "base_url": "https://api.anthropic.com",
+   "model": "claude-sonnet-5-6",
+   "currency": "USD",
+   "price": {
+    "input": 2,
+    "output": 10
+   },
+   "max_context": 1000000,
+   "max_output_tokens": 128000
+  },
+  {
+   "name": "Claude Sonnet 5.5",
+   "base_url": "https://api.anthropic.com",
+   "model": "claude-sonnet-5-5",
+   "currency": "USD",
+   "price": {
+    "input": 2,
+    "output": 10
+   },
+   "max_context": 1000000,
+   "max_output_tokens": 128000
+  },
+  {
+   "name": "Claude Haiku 5.5",
+   "base_url": "https://api.anthropic.com",
+   "model": "claude-haiku-5-5",
+   "currency": "USD",
+   "price": {
+    "input": 0.1,
+    "output": 0.5
+   },
+   "max_context": 1000000,
+   "max_output_tokens": 128000
+  },
+  {
+   "name": "GPT-6.3 Astra",
+   "base_url": "https://api.openai.com/v1",
+   "model": "gpt-6.3-astra",
+   "currency": "USD",
+   "price": {
+    "input": 8,
+    "output": 40
+   },
+   "max_context": 1050000,
+   "max_output_tokens": 128000
+  },
+  {
+   "name": "GPT-6.2 Astra",
+   "base_url": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "currency": "USD",
+   "price": {
+    "input": 8,
+    "output": 40
+   },
+   "max_context": 1050000,
+   "max_output_tokens": 128000
+  },
+  {
+   "name": "GPT-6.2 Sol",
+   "base_url": "https://api.openai.com/v1",
+   "model": "gpt-6.2-sol",
+   "currency": "USD",
+   "price": {
+    "input": 2,
+    "output": 10
+   },
+   "max_context": 1050000,
+   "max_output_tokens": 128000
+  },
+  {
+   "name": "GPT-6 Luna",
+   "base_url": "https://api.openai.com/v1",
+   "model": "gpt-6-luna",
+   "currency": "USD",
+   "price": {
+    "input": 0.1,
+    "output": 0.5
+   },
+   "max_context": 1050000,
+   "max_output_tokens": 128000
+  },
+  {
+   "name": "DeepSeek Flash",
+   "base_url": "https://api.deepseek.com/v1",
+   "model": "deepseek-flash",
+   "currency": "CNY",
+   "price": {
+    "input": 1,
+    "output": 4
+   },
+   "max_context": 1000000,
+   "max_output_tokens": 384000
+  },
+  {
+   "name": "DeepSeek V4 Pro",
+   "base_url": "https://api.deepseek.com/v1",
+   "model": "deepseek-v4-pro",
+   "currency": "CNY",
+   "price": {
+    "input": 4.5,
+    "output": 13.5
+   },
+   "max_context": 1000000,
+   "max_output_tokens": 384000
+  },
+  {
+   "name": "GLM-5.3 Flash",
+   "base_url": "https://openrouter.ai/api/v1",
+   "model": "z-ai/glm-5.3-flash",
+   "currency": "USD",
+   "price": {
+    "input": 0.042,
+    "output": 0.184
+   },
+   "max_context": 1048576,
+   "max_output_tokens": 943718
+  },
+  {
+   "name": "Particle-1",
+   "base_url": "https://openrouter.ai/api/v1",
+   "model": "particle-ai/particle-1",
+   "currency": "USD",
+   "price": {
+    "input": 0.07,
+    "output": 0.5
+   },
+   "max_context": 1048576,
+   "max_output_tokens": 943718
+  },
+  {
+   "name": "Qwen4 35B A3B",
+   "base_url": "https://openrouter.ai/api/v1",
+   "model": "qwen/qwen4-35b-a3b",
+   "currency": "USD",
+   "price": {
+    "input": 0.02,
+    "output": 0.15
+   },
+   "max_context": 500000,
+   "max_output_tokens": 65536
+  },
+  {
+   "name": "Solar Mini 4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "model": "upstage/solar-mini-4-5",
+   "currency": "USD",
+   "price": {
+    "input": 0.03,
+    "output": 0.12
+   },
+   "max_context": 524288,
+   "max_output_tokens": 131072
+  },
+  {
+   "name": "Nemotron 3 Ultra（免费）",
+   "base_url": "https://openrouter.ai/api/v1",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "currency": "USD",
+   "price": {
+    "input": 0,
+    "output": 0
+   },
+   "max_context": 1000000,
+   "max_output_tokens": 65536
+  },
+  {
+   "name": "Nemotron 3.5 Super VL（免费）",
+   "base_url": "https://openrouter.ai/api/v1",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "currency": "USD",
+   "price": {
+    "input": 0,
+    "output": 0
+   },
+   "max_context": 1000000,
+   "max_output_tokens": 131072
+  },
+  {
+   "name": "Particle-1（免费）",
+   "base_url": "https://openrouter.ai/api/v1",
+   "model": "particle-ai/particle-1:free",
+   "currency": "USD",
+   "price": {
+    "input": 0,
+    "output": 0
+   },
+   "max_context": 1048576,
+   "max_output_tokens": 943718
+  }
+ ]
+}

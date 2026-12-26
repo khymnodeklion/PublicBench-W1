@@ -1,0 +1,70 @@
+{
+ "id": "本地A08",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "OUT": {
+    "minimum": "完成订单的最少原板数；本项须同时给出用该最少板数的合法切法才得分",
+    "layout": "一份用最少原板的切法，外层数组每项是该板的各件长度，顺序不限"
+   },
+   "REQUIRES": {
+    "minimum": "layout"
+   },
+   "WEIGHTS": {
+    "minimum": 2,
+    "layout": 3
+   },
+   "WITNESS": [
+    "layout"
+   ]
+  },
+  "spec": {
+   "id": "M11",
+   "answer": {
+    "minimum": 5,
+    "layout": [
+     [
+      210
+     ],
+     [
+      185,
+      117
+     ],
+     [
+      173,
+      127
+     ],
+     [
+      117,
+      117
+     ],
+     [
+      100
+     ]
+    ]
+   },
+   "data": {
+    "stock": 312,
+    "kerf": 5,
+    "need": [
+     173,
+     210,
+     127,
+     185,
+     117,
+     117,
+     100,
+     117
+    ]
+   }
+  },
+  "witness": "dot_w_M11"
+ }
+}

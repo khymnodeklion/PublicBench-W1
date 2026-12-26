@@ -1,0 +1,111 @@
+{
+ "id": "中档26",
+ "family": "finance",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "sites": {
+   "J/总/REC": "录入",
+   "J/总/BUY": "录入",
+   "J/总/USE": "录入",
+   "J/总/PAY": "录入",
+   "J/总/WAGE": "录入",
+   "J/总/CAPEX": "录入",
+   "J/总/DEBT": "录入",
+   "J/浦/REC": "录入",
+   "J/浦/BUY": "录入",
+   "J/浦/USE": "录入",
+   "J/浦/PAY": "录入",
+   "J/浦/WAGE": "录入",
+   "J/浦/CAPEX": "录入",
+   "J/浦/DEBT": "录入",
+   "P/总/REV": "口径",
+   "P/总/FX": "口径",
+   "P/总/DEP": "口径",
+   "P/浦/REV": "口径",
+   "P/浦/FX": "口径",
+   "P/浦/DEP": "口径",
+   "E/浦/LOAN_A": "抵销",
+   "E/浦/LOAN_L": "抵销",
+   "E/浦/HOLD_A": "抵销",
+   "E/浦/HOLD_E": "抵销",
+   "R/CF_AR": "显示",
+   "R/CF_AP": "显示",
+   "R/CF_DEP": "显示",
+   "R/PL_COST": "显示",
+   "R/PL_SALES_W": "显示"
+  },
+  "truth": [
+   "E/浦/LOAN_A",
+   "J/浦/DEBT",
+   "P/浦/REV",
+   "R/PL_SALES_W"
+  ],
+  "keys": [
+   [
+    "PL_NET",
+    "BS_ASSETS",
+    "CF_END",
+    "TB_CR",
+    "PL_SALES_W"
+   ],
+   [
+    "BS_ASSETS",
+    "CF_END",
+    "TB_CR",
+    "PL_SALES_W",
+    "CF_AR"
+   ]
+  ],
+  "want": [
+   {
+    "PL_NET": "46738",
+    "BS_ASSETS": "624064",
+    "CF_END": "351310",
+    "TB_CR": "663142",
+    "PL_SALES_W": "8.6"
+   },
+   {
+    "BS_ASSETS": "676932",
+    "CF_END": "364615",
+    "TB_CR": "719364",
+    "PL_SALES_W": "7.4",
+    "CF_AR": "-28184"
+   }
+  ],
+  "policies": {
+   "REV": [
+    "ship",
+    "accept"
+   ],
+   "FX": [
+    "invoice",
+    "service"
+   ],
+   "DEP": [
+    "straight",
+    "usage"
+   ]
+  },
+  "other_debit": [
+   "BUY",
+   "CAPEX",
+   "USE",
+   "WAGE"
+  ],
+  "passing": [
+   {
+    "E/浦/LOAN_A": "full",
+    "J/浦/DEBT": "source",
+    "P/浦/REV": "accept",
+    "R/PL_SALES_W": "standard"
+   }
+  ],
+  "rule_keys": [
+   "E/浦/LOAN_A",
+   "J/浦/DEBT",
+   "P/浦/REV",
+   "R/PL_SALES_W"
+  ]
+ }
+}

@@ -1,0 +1,883 @@
+{
+ "id": "中档25",
+ "family": "pathfinding",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "required": [
+   "index.html",
+   "app.js",
+   "style.css",
+   "README.md"
+  ],
+  "cases": [
+   {
+    "id": "route.open",
+    "input": {
+     "initial": {
+      "width": 4,
+      "height": 4,
+      "start": [
+       0,
+       0
+      ],
+      "goal": [
+       3,
+       3
+      ],
+      "walls": []
+     },
+     "actions": [
+      {
+       "op": "reset"
+      }
+     ]
+    },
+    "purpose": "接受任意同长最短路",
+    "points": 10,
+    "expected": {
+     "snapshots": [
+      {
+       "width": 4,
+       "height": 4,
+       "start": [
+        0,
+        0
+       ],
+       "goal": [
+        3,
+        3
+       ],
+       "walls": [],
+       "distance": 6,
+       "error": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "route.detour",
+    "input": {
+     "initial": {
+      "width": 5,
+      "height": 3,
+      "start": [
+       0,
+       0
+      ],
+      "goal": [
+       4,
+       0
+      ],
+      "walls": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     },
+     "actions": [
+      {
+       "op": "reset"
+      }
+     ]
+    },
+    "purpose": "绕行障碍时仍须最短",
+    "points": 10,
+    "expected": {
+     "snapshots": [
+      {
+       "width": 5,
+       "height": 3,
+       "start": [
+        0,
+        0
+       ],
+       "goal": [
+        4,
+        0
+       ],
+       "walls": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         3,
+         2
+        ]
+       ],
+       "distance": 8,
+       "error": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "edit.wall",
+    "input": {
+     "initial": {
+      "width": 4,
+      "height": 4,
+      "start": [
+       0,
+       0
+      ],
+      "goal": [
+       3,
+       3
+      ],
+      "walls": []
+     },
+     "actions": [
+      {
+       "op": "toggle_wall",
+       "cell": [
+        1,
+        0
+       ]
+      },
+      {
+       "op": "toggle_wall",
+       "cell": [
+        0,
+        1
+       ]
+      },
+      {
+       "op": "toggle_wall",
+       "cell": [
+        1,
+        0
+       ]
+      }
+     ]
+    },
+    "purpose": "增删障碍后更新路线",
+    "points": 5,
+    "expected": {
+     "snapshots": [
+      {
+       "width": 4,
+       "height": 4,
+       "start": [
+        0,
+        0
+       ],
+       "goal": [
+        3,
+        3
+       ],
+       "walls": [
+        [
+         1,
+         0
+        ]
+       ],
+       "distance": 6,
+       "error": null
+      },
+      {
+       "width": 4,
+       "height": 4,
+       "start": [
+        0,
+        0
+       ],
+       "goal": [
+        3,
+        3
+       ],
+       "walls": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         1
+        ]
+       ],
+       "distance": null,
+       "error": null
+      },
+      {
+       "width": 4,
+       "height": 4,
+       "start": [
+        0,
+        0
+       ],
+       "goal": [
+        3,
+        3
+       ],
+       "walls": [
+        [
+         0,
+         1
+        ]
+       ],
+       "distance": 6,
+       "error": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "edit.endpoints",
+    "input": {
+     "initial": {
+      "width": 4,
+      "height": 4,
+      "start": [
+       0,
+       0
+      ],
+      "goal": [
+       3,
+       3
+      ],
+      "walls": []
+     },
+     "actions": [
+      {
+       "op": "move_start",
+       "cell": [
+        2,
+        0
+       ]
+      },
+      {
+       "op": "move_goal",
+       "cell": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    "purpose": "移动端点",
+    "points": 5,
+    "expected": {
+     "snapshots": [
+      {
+       "width": 4,
+       "height": 4,
+       "start": [
+        2,
+        0
+       ],
+       "goal": [
+        3,
+        3
+       ],
+       "walls": [],
+       "distance": 4,
+       "error": null
+      },
+      {
+       "width": 4,
+       "height": 4,
+       "start": [
+        2,
+        0
+       ],
+       "goal": [
+        2,
+        3
+       ],
+       "walls": [],
+       "distance": 3,
+       "error": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "edit.invalid",
+    "input": {
+     "initial": {
+      "width": 3,
+      "height": 3,
+      "start": [
+       0,
+       1
+      ],
+      "goal": [
+       2,
+       1
+      ],
+      "walls": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     "actions": [
+      {
+       "op": "toggle_wall",
+       "cell": [
+        0,
+        1
+       ]
+      },
+      {
+       "op": "move_goal",
+       "cell": [
+        1,
+        0
+       ]
+      },
+      {
+       "op": "toggle_wall",
+       "cell": [
+        -1,
+        0
+       ]
+      },
+      {
+       "op": "move_start",
+       "cell": [
+        true,
+        1
+       ]
+      },
+      {
+       "op": "unknown"
+      }
+     ]
+    },
+    "purpose": "非法编辑保持原地图",
+    "points": 5,
+    "expected": {
+     "snapshots": [
+      {
+       "width": 3,
+       "height": 3,
+       "start": [
+        0,
+        1
+       ],
+       "goal": [
+        2,
+        1
+       ],
+       "walls": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "distance": 2,
+       "error": "invalid_action"
+      },
+      {
+       "width": 3,
+       "height": 3,
+       "start": [
+        0,
+        1
+       ],
+       "goal": [
+        2,
+        1
+       ],
+       "walls": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "distance": 2,
+       "error": "invalid_action"
+      },
+      {
+       "width": 3,
+       "height": 3,
+       "start": [
+        0,
+        1
+       ],
+       "goal": [
+        2,
+        1
+       ],
+       "walls": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "distance": 2,
+       "error": "invalid_action"
+      },
+      {
+       "width": 3,
+       "height": 3,
+       "start": [
+        0,
+        1
+       ],
+       "goal": [
+        2,
+        1
+       ],
+       "walls": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "distance": 2,
+       "error": "invalid_action"
+      },
+      {
+       "width": 3,
+       "height": 3,
+       "start": [
+        0,
+        1
+       ],
+       "goal": [
+        2,
+        1
+       ],
+       "walls": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "distance": 2,
+       "error": "invalid_action"
+      }
+     ]
+    }
+   },
+   {
+    "id": "blocked.sealed",
+    "input": {
+     "initial": {
+      "width": 3,
+      "height": 3,
+      "start": [
+       0,
+       1
+      ],
+      "goal": [
+       2,
+       1
+      ],
+      "walls": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     "actions": [
+      {
+       "op": "toggle_wall",
+       "cell": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    "purpose": "不可达时清除旧路线",
+    "points": 5,
+    "expected": {
+     "snapshots": [
+      {
+       "width": 3,
+       "height": 3,
+       "start": [
+        0,
+        1
+       ],
+       "goal": [
+        2,
+        1
+       ],
+       "walls": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "distance": null,
+       "error": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "blocked.reopen",
+    "input": {
+     "initial": {
+      "width": 3,
+      "height": 3,
+      "start": [
+       0,
+       1
+      ],
+      "goal": [
+       2,
+       1
+      ],
+      "walls": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     "actions": [
+      {
+       "op": "toggle_wall",
+       "cell": [
+        1,
+        1
+       ]
+      },
+      {
+       "op": "toggle_wall",
+       "cell": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    "purpose": "重新连通后恢复路线",
+    "points": 5,
+    "expected": {
+     "snapshots": [
+      {
+       "width": 3,
+       "height": 3,
+       "start": [
+        0,
+        1
+       ],
+       "goal": [
+        2,
+        1
+       ],
+       "walls": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "distance": null,
+       "error": null
+      },
+      {
+       "width": 3,
+       "height": 3,
+       "start": [
+        0,
+        1
+       ],
+       "goal": [
+        2,
+        1
+       ],
+       "walls": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "distance": 2,
+       "error": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "blocked.same",
+    "input": {
+     "initial": {
+      "width": 4,
+      "height": 4,
+      "start": [
+       0,
+       0
+      ],
+      "goal": [
+       3,
+       3
+      ],
+      "walls": []
+     },
+     "actions": [
+      {
+       "op": "move_goal",
+       "cell": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    "purpose": "相同端点为零步路径",
+    "points": 5,
+    "expected": {
+     "snapshots": [
+      {
+       "width": 4,
+       "height": 4,
+       "start": [
+        0,
+        0
+       ],
+       "goal": [
+        0,
+        0
+       ],
+       "walls": [],
+       "distance": 0,
+       "error": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "state.reset",
+    "input": {
+     "initial": {
+      "width": 3,
+      "height": 3,
+      "start": [
+       0,
+       1
+      ],
+      "goal": [
+       2,
+       1
+      ],
+      "walls": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     "actions": [
+      {
+       "op": "toggle_wall",
+       "cell": [
+        1,
+        1
+       ]
+      },
+      {
+       "op": "move_start",
+       "cell": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "reset"
+      },
+      {
+       "op": "reset"
+      }
+     ]
+    },
+    "purpose": "完整重置与重复重置",
+    "points": 10,
+    "expected": {
+     "snapshots": [
+      {
+       "width": 3,
+       "height": 3,
+       "start": [
+        0,
+        1
+       ],
+       "goal": [
+        2,
+        1
+       ],
+       "walls": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "distance": null,
+       "error": null
+      },
+      {
+       "width": 3,
+       "height": 3,
+       "start": [
+        0,
+        0
+       ],
+       "goal": [
+        2,
+        1
+       ],
+       "walls": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "distance": null,
+       "error": null
+      },
+      {
+       "width": 3,
+       "height": 3,
+       "start": [
+        0,
+        1
+       ],
+       "goal": [
+        2,
+        1
+       ],
+       "walls": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "distance": 2,
+       "error": null
+      },
+      {
+       "width": 3,
+       "height": 3,
+       "start": [
+        0,
+        1
+       ],
+       "goal": [
+        2,
+        1
+       ],
+       "walls": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "distance": 2,
+       "error": null
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

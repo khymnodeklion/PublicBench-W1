@@ -1,0 +1,62 @@
+{
+ "id": "难题样题3",
+ "family": "sp_rules",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "target": {
+   "findings": [
+    {
+     "type": "顺拨校准",
+     "where": "u=6688",
+     "why": "用含后续顺拨的回执交叉核对。"
+    },
+    {
+     "type": "换面校准",
+     "where": "v=681",
+     "why": "将顺拨常数代回换面回执。"
+    },
+    {
+     "type": "抄录",
+     "where": "bad=D",
+     "why": "只有这张回执与复算的终读数不同。"
+    }
+   ],
+   "evidence": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "fixed": {
+    "corrected": 1954,
+    "I": 4923,
+    "J": 3839
+   },
+   "next": {
+    "K": 7343,
+    "L": 1514
+   },
+   "checks": {
+    "keep": 639
+   }
+  },
+  "tolerance": {},
+  "report": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "choices": [
+   [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  ]
+ }
+}

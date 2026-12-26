@@ -1,0 +1,36 @@
+{
+ "id": "中档28",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "OUT": {
+    "count": "所有闸都可过的整数出发时刻数",
+    "earliest": "最早出发时刻",
+    "latest": "最晚出发时刻",
+    "phase_count": "以所有 period 的最小公倍数为一周期，其中合法余数的个数"
+   },
+   "WEIGHTS": {
+    "count": 3,
+    "earliest": 3,
+    "latest": 3,
+    "phase_count": 1
+   }
+  },
+  "spec": {
+   "id": "Q03",
+   "answer": {
+    "count": 11,
+    "earliest": 67,
+    "latest": 165,
+    "phase_count": 36
+   }
+  }
+ }
+}

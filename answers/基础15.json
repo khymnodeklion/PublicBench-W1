@@ -1,0 +1,26 @@
+{
+ "id": "基础15",
+ "family": "fold",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "totals": {
+   "stack_sites": 15,
+   "original": 35,
+   "max_stack": 4
+  },
+  "proof": {
+   "落点": [
+    2,
+    2
+   ],
+   "层数": 2,
+   "框内孔数": 2
+  },
+  "links": {
+   "stack_sites": "落点",
+   "max_stack": "层数",
+   "original": "框内孔数"
+  }
+ }
+}

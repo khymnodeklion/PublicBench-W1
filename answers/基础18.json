@@ -1,0 +1,45 @@
+{
+ "id": "基础18",
+ "family": "dot",
+ "response": "json",
+ "turns": 0,
+ "cfg": {
+  "attrs": {
+   "HINTS": [
+    "",
+    "",
+    ""
+   ],
+   "OUT": {
+    "effective": "指定页面的完整生效字段对象",
+    "cleared": "最终值为 null 的字段名数组"
+   },
+   "SETS": [
+    "cleared"
+   ]
+  },
+  "spec": {
+   "id": "B24",
+   "answer": {
+    "effective": {
+     "theme": 194,
+     "icon": 142,
+     "color": 187,
+     "rows": 80,
+     "footer": null,
+     "font": null,
+     "logo": null,
+     "nav": null,
+     "border": null
+    },
+    "cleared": [
+     "border",
+     "font",
+     "footer",
+     "logo",
+     "nav"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,615 @@
+{
+ "edition": "W1 公开版 v0.2",
+ "items": [
+  {
+   "id": "基础01",
+   "section": "基础",
+   "title": "权限规则判断",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "基础02",
+   "section": "基础",
+   "title": "跨文件核对",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "基础03",
+   "section": "基础",
+   "title": "看图表答题",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "基础04",
+   "section": "基础",
+   "title": "看单据图片答题",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "基础05",
+   "section": "基础",
+   "title": "修 bug（隐藏测试判）",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": true
+  },
+  {
+   "id": "基础06",
+   "section": "基础",
+   "title": "长文多跳查找",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "基础07",
+   "section": "基础",
+   "title": "规格对代码",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "基础08",
+   "section": "基础",
+   "title": "SQL 取数",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": true
+  },
+  {
+   "id": "基础09",
+   "section": "基础",
+   "title": "响应式布局",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": true
+  },
+  {
+   "id": "基础10",
+   "section": "基础",
+   "title": "品牌规范页",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": true
+  },
+  {
+   "id": "基础11",
+   "section": "基础",
+   "title": "商品导入：还原带逗号的字段",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "基础12",
+   "section": "基础",
+   "title": "图纸审签：连续修改块",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "基础13",
+   "section": "基础",
+   "title": "采购合同：按验收日确定保留比例",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "基础14",
+   "section": "基础",
+   "title": "包装条码：两条校验找出磨损位",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "基础15",
+   "section": "基础",
+   "title": "折纸冲孔：原纸上的孔",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "基础16",
+   "section": "基础",
+   "title": "洗衣交付：找不到共同温度",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "基础17",
+   "section": "基础",
+   "title": "车辆派单：三轴都要装得下",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "基础18",
+   "section": "基础",
+   "title": "网站配置：缺字段和显式清空",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "基础19",
+   "section": "基础",
+   "title": "录音校时：偏移和线性漂移",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "基础20",
+   "section": "基础",
+   "title": "织物打样：先找花带方向和相位",
+   "weight": "1/2",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档01",
+   "section": "中档",
+   "title": "客服交班后先回哪一句",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档02",
+   "section": "中档",
+   "title": "成人识字班的复习页",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档03",
+   "section": "中档",
+   "title": "搬家书箱的两次点数",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档04",
+   "section": "中档",
+   "title": "邮政投递的两只周报袋",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档05",
+   "section": "中档",
+   "title": "苗圃遮阴帘的开度",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档06",
+   "section": "中档",
+   "title": "皮雕压纹板的盖色次序",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档07",
+   "section": "中档",
+   "title": "重构不改行为",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": true
+  },
+  {
+   "id": "中档08",
+   "section": "中档",
+   "title": "数据表页",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": true
+  },
+  {
+   "id": "中档09",
+   "section": "中档",
+   "title": "购物车状态 bug",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": true
+  },
+  {
+   "id": "中档10",
+   "section": "中档",
+   "title": "长文汇总统计",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档11",
+   "section": "中档",
+   "title": "15 轮对话守规矩",
+   "weight": "2/3",
+   "turns": 15,
+   "docker": false
+  },
+  {
+   "id": "中档12",
+   "section": "中档",
+   "title": "长文状态追踪",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档13",
+   "section": "中档",
+   "title": "流程故障找根因",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档14",
+   "section": "中档",
+   "title": "账本状态推演",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档15",
+   "section": "中档",
+   "title": "公益陪读的结对记录",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档16",
+   "section": "中档",
+   "title": "合唱团的分部点名",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档17",
+   "section": "中档",
+   "title": "探险游戏的三色宝匣",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档18",
+   "section": "中档",
+   "title": "杂技队的双抛落拍",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档19",
+   "section": "中档",
+   "title": "旅行集章册的联印页",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档20",
+   "section": "中档",
+   "title": "婚宴合影的姓名索引",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档21",
+   "section": "中档",
+   "title": "旧衣互助社的代领联",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档22",
+   "section": "中档",
+   "title": "弦乐分谱的换弓记号",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档23",
+   "section": "中档",
+   "title": "带一堆限制的写作",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档24",
+   "section": "中档",
+   "title": "仓库搬运",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档25",
+   "section": "中档",
+   "title": "动态网格寻路工具（做网页）",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": true
+  },
+  {
+   "id": "中档26",
+   "section": "中档",
+   "title": "母子对账",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档27",
+   "section": "中档",
+   "title": "环形灯牌：只合并保持标记集的旋转",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档28",
+   "section": "中档",
+   "title": "潮汐闸窗：行程不许等待",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "中档29",
+   "section": "中档",
+   "title": "地磅零点",
+   "weight": "2/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "本地A01",
+   "section": "本地A",
+   "title": "生产追溯：在两次混合之间留样",
+   "weight": "5/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "本地A02",
+   "section": "本地A",
+   "title": "字体排印：最少行与所有首行断点",
+   "weight": "5/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "本地A03",
+   "section": "本地A",
+   "title": "机房容量：分批切入备用柜",
+   "weight": "5/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "本地A04",
+   "section": "本地A",
+   "title": "设备接线巡检：错接与空端",
+   "weight": "5/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "本地A05",
+   "section": "本地A",
+   "title": "翻译项目：找出哪些段落需要重签",
+   "weight": "5/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "本地A06",
+   "section": "本地A",
+   "title": "售后登记：换新是否重置保修",
+   "weight": "5/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "本地A07",
+   "section": "本地A",
+   "title": "胶片扫描：反装不改底片号",
+   "weight": "5/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "本地A08",
+   "section": "本地A",
+   "title": "包材设计：锯缝也占板长",
+   "weight": "5/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "本地A09",
+   "section": "本地A",
+   "title": "转盘停时：目标串和禁串抢先",
+   "weight": "5/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "本地A10",
+   "section": "本地A",
+   "title": "前台交班：漏登的钥匙",
+   "weight": "5/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "本地A11",
+   "section": "本地A",
+   "title": "展签校对：追溯换号",
+   "weight": "5/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "本地A12",
+   "section": "本地A",
+   "title": "校园选课：退选空位只递补候补",
+   "weight": "5/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "本地A13",
+   "section": "本地A",
+   "title": "剧团换景：遮挡决定前后顺序",
+   "weight": "5/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "本地A14",
+   "section": "本地A",
+   "title": "抽检复核：合并报告掩盖了抽样分支",
+   "weight": "5/3",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "进阶01",
+   "section": "进阶",
+   "title": "依赖版本解析",
+   "weight": "1",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "进阶02",
+   "section": "进阶",
+   "title": "日志对时",
+   "weight": "1",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "进阶03",
+   "section": "进阶",
+   "title": "限量券超发复盘",
+   "weight": "1",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "进阶04",
+   "section": "进阶",
+   "title": "还原混淆矩阵",
+   "weight": "1",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "进阶05",
+   "section": "进阶",
+   "title": "备份恢复链",
+   "weight": "1",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "进阶06",
+   "section": "进阶",
+   "title": "跨季投递",
+   "weight": "1",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "进阶07",
+   "section": "进阶",
+   "title": "迁移名单",
+   "weight": "1",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "进阶08",
+   "section": "进阶",
+   "title": "合写校样",
+   "weight": "1",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "进阶09",
+   "section": "进阶",
+   "title": "告警出声",
+   "weight": "1",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "进阶10",
+   "section": "进阶",
+   "title": "图册路由",
+   "weight": "1",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "难题样题1",
+   "section": "难题样题",
+   "title": "从结果反推业务设定",
+   "weight": "1",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "难题样题2",
+   "section": "难题样题",
+   "title": "最省的抽检",
+   "weight": "1",
+   "turns": 1,
+   "docker": false
+  },
+  {
+   "id": "难题样题3",
+   "section": "难题样题",
+   "title": "改掉的常识规则",
+   "weight": "1",
+   "turns": 1,
+   "docker": false
+  }
+ ],
+ "chars": 363656,
+ "full": "197/3"
+}
